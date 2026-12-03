@@ -1635,6 +1635,7 @@
  "ps2.ingame.transparent": "Transparent",
  "ps2.keepCardIn": "No treguis la targeta de memòria.",
  "ps2.media.cantImport": "No s'ha pogut afegir aquest fitxer.",
+ "ps2.media.cantDelete": "No s'ha pogut esborrar.",
  "ps2.media.importSongs": "Importa cançons",
  "ps2.media.importVideos": "Importa vídeos",
  "ps2.media.plays": "Fitxers compatibles: %s",

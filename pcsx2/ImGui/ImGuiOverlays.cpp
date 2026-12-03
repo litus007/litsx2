@@ -582,6 +582,7 @@ __ri void ImGuiManager::DrawPerformanceOverlay(float& position_y, float scale, f
 				const std::string app_version = Host::GetAppVersion();
 				s_speed_line.append_format("{}Litsx2 {}", s_speed_line.empty() ? "" : " | ",
 					app_version.empty() ? std::string(BuildVersion::GitRev) : app_version);
+
 #else
 				s_speed_line.append_format("{}PCSX2 {}", s_speed_line.empty() ? "" : " | ", BuildVersion::GitRev);
 #endif

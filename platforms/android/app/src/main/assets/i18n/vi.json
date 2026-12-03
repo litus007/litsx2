@@ -2405,5 +2405,6 @@
   "ps2.browser.askLeave": "Hỏi trước khi rời",
   "ps2.browser.askLeave.desc": "Hỏi trước khi bạn rời Trình duyệt về menu chính.",
   "ps2.ingame.transparent": "Trong suốt",
-  "ps2.ingame.icon": "Biểu tượng"
+  "ps2.ingame.icon": "Biểu tượng",
+  "ps2.media.cantDelete": "Không thể xóa mục này."
 }
