@@ -43,7 +43,6 @@ import com.armsx2.ui.settings.ControllerAutoScroll
 import com.armsx2.ui.settings.LocalSettingsScrollState
 import com.armsx2.ui.settings.controllerFocusable
 
-private const val RepositoryUrl = "https://github.com/ARMSX2/ARMSX2"
 private const val Pcsx2RepositoryUrl = "https://github.com/PCSX2/pcsx2"
 
 @Composable
@@ -119,15 +118,10 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                             }
                             hardware(Modifier.fillMaxWidth())
                         }
+                        // No card for the project this is forked from: it would put its name on
+                        // the page and its download link one tap away from a Litsx2 build. The
+                        // upstream credit stays in the licence text below.
                         if (compact) {
-                            ProjectCard(
-                                title = str("about.repository.title"),
-                                repository = "ARMSX2/ARMSX2",
-                                description = str("about.repository.description"),
-                                glyph = "⌘",
-                                controllerId = "about.repository",
-                                onOpen = { uriHandler.openUri(RepositoryUrl) },
-                            )
                             ProjectCard(
                                 title = str("about.pcsx2.title"),
                                 repository = "PCSX2/pcsx2",
@@ -138,29 +132,18 @@ fun AboutScreen(onBack: () -> Unit, viewModel: AboutViewModel = viewModel()) {
                                 onOpen = { uriHandler.openUri(Pcsx2RepositoryUrl) },
                             )
                         } else {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                ProjectCard(
-                                    title = str("about.repository.title"),
-                                    repository = "ARMSX2/ARMSX2",
-                                    description = str("about.repository.description"),
-                                    glyph = "⌘",
-                                    modifier = Modifier.weight(1f),
-                                    controllerId = "about.repository",
-                                    onOpen = { uriHandler.openUri(RepositoryUrl) },
-                                )
-                                ProjectCard(
-                                    title = str("about.pcsx2.title"),
-                                    repository = "PCSX2/pcsx2",
-                                    description = str("about.pcsx2.description"),
-                                    glyph = "PS2",
-                                    modifier = Modifier.weight(1f),
-                                    secondary = true,
-                                    controllerId = "about.pcsx2",
-                                    onOpen = { uriHandler.openUri(Pcsx2RepositoryUrl) },
-                                )
-                            }
+                            ProjectCard(
+                                title = str("about.pcsx2.title"),
+                                repository = "PCSX2/pcsx2",
+                                description = str("about.pcsx2.description"),
+                                glyph = "PS2",
+                                modifier = Modifier.fillMaxWidth(),
+                                secondary = true,
+                                controllerId = "about.pcsx2",
+                                onOpen = { uriHandler.openUri(Pcsx2RepositoryUrl) },
+                            )
                         }
-                        // The GPL asks for ARMSX2's own license in the app (copyright, no warranty, where to
+                        // The GPL asks for the licence in the app (copyright, no warranty, where to
                         // read it), and the libraries' licenses ask for their notices to come with it.
                         val license: @Composable (Modifier) -> Unit = { cardModifier ->
                             ProjectCard(

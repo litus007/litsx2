@@ -52,7 +52,7 @@ data class OnboardingUiState(
     val gameFolders: List<String> = emptyList(),
     /** Automatic performance tuning (EmuCore/AutoTune). Off unless the player turned it on before. */
     val autoTune: Boolean = false,
-    /** Name of the driver source offered on the driver page ("ARMSX2 · MaliSX2"); empty when the page is not shown. */
+    /** Name of the driver source offered on the driver page ("Litsx2 · MaliSX2"); empty when the page is not shown. */
     val driverSource: String = "",
     /** The offered driver is malisx2, which has a kernel requirement worth telling the player about. */
     val driverIsMali: Boolean = false,

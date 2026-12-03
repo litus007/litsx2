@@ -23,6 +23,9 @@ sealed interface AppRoute {
     data object PatchManager : AppRoute
     data object TextureManager : AppRoute
     data object Arcade : AppRoute
+    // Game folders on the LAN (SMB/WebDAV): they are managed as shares here and then join the
+    // library like any picked folder, so playing from a NAS needs no file copied to the device.
+    data object Network : AppRoute
     data object Achievements : AppRoute
     data object Language : AppRoute
     data object News : AppRoute

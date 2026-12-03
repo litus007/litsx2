@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Themed-icon layer: the tower alone, one flat shape with its three faces cut apart, framed exactly
-  like ic_launcher_foreground. A launcher keeps only this layer's alpha and paints it in the theme
-  colour, so it has to be transparent everywhere the tower isn't. The full-colour foreground used to
-  stand in for it, and that artwork is opaque edge to edge, so themed icons (Material 3 Expressive)
-  showed ARMSX2 as a plain disc. The art is derived from savetowerforeground (same 1024px frame).
--->
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:inset="18%">
-    <bitmap
-        android:antialias="true"
-        android:gravity="fill"
-        android:src="@drawable/ic_launcher_monochrome_art" />
-</inset>
+<!-- Versió d'un sol color (icones temàtiques d'Android 13+): la L i les flames, el sistema les tinta. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="43"
+        android:scaleX="0.85"
+        android:scaleY="0.85"
+        android:translateY="11">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M36,38 C29,31 33,22 39,16 C38,23 43,25 44,30 C44,22 47,16 46,8 C56,15 58,25 54,31 C56,28 58,26 58,22 C63,28 62,35 56,38 Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M66,70 C62,66 63,60 67,55 C67,60 71,62 72,67 C74,64 75,61 74,57 C79,62 78,69 74,72 Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M38,36 Q38,33 41,33 L49,33 Q52,33 52,36 L52,65 L68,65 Q71,65 71,68 L71,75 Q71,78 68,78 L41,78 Q38,78 38,75 Z" />
+    </group>
+</vector>

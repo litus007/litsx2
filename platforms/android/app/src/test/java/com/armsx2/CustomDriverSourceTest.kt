@@ -113,9 +113,9 @@ class CustomDriverSourceTest {
     @Test
     fun setupOffersOurDriverForTheGpuAndNothingElse() {
         for (r in valhallV9 + valhallV10 + valhallV11 + bifrostV7)
-            assertEquals(r, "ARMSX2 · MaliSX2", CustomDriver.setupOfferLabel(r))
+            assertEquals(r, "Litsx2 · MaliSX2", CustomDriver.setupOfferLabel(r))
         for (r in adrenoTurnipTarget)
-            assertEquals(r, "ARMSX2 · turnip", CustomDriver.setupOfferLabel(r))
+            assertEquals(r, "Litsx2 · turnip", CustomDriver.setupOfferLabel(r))
         val nothingOffered = listOf(
             null, "", "Adreno", "Adreno (TM) 506", "Adreno (TM) 825", "Adreno (TM) 850", "Adreno (TM) 900", "Adreno (TM) 6500",
             "Mali-G72 MP3", "Mali-G720 MC7", "PowerVR B-Series BXM-8-256", "Xclipse 940",
@@ -128,8 +128,8 @@ class CustomDriverSourceTest {
 
     // Every source, in display order (DRIVER_SOURCES). Updated together with that list.
     private val allSources = listOf(
-        "ARMSX2 · MaliSX2",
-        "ARMSX2 · turnip",
+        "Litsx2 · MaliSX2",
+        "Litsx2 · turnip",
         "AdrenoToolsDrivers",
         "MrPurple · purple-turnip",
         "StevenMXZ · Adreno-Tools",
@@ -140,7 +140,7 @@ class CustomDriverSourceTest {
     )
     // Every Adreno source: our Turnip and the five third-party Turnip / Adreno Tools repos.
     private val adrenoSources = listOf(
-        "ARMSX2 · turnip",
+        "Litsx2 · turnip",
         "AdrenoToolsDrivers",
         "MrPurple · purple-turnip",
         "StevenMXZ · Adreno-Tools",
@@ -151,7 +151,7 @@ class CustomDriverSourceTest {
     @Test
     fun maliIsOfferedMaliSX2AndNoAdrenoPack() {
         for (r in valhallV9 + valhallV10 + valhallV11 + bifrostV7)
-            assertEquals(r, listOf("ARMSX2 · MaliSX2"), CustomDriver.sourceLabelsFor(r))
+            assertEquals(r, listOf("Litsx2 · MaliSX2"), CustomDriver.sourceLabelsFor(r))
     }
 
     @Test

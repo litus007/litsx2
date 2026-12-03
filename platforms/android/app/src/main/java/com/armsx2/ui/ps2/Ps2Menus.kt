@@ -710,7 +710,7 @@ internal fun ps2VersionNode(): Ps2Node.Folder {
     val consoleWord = str("ps2.console")
     return Ps2Node.Folder("version", title, layout = Ps2Layout.VERSION) {
         listOf(
-            Ps2Node.Action("version.app", consoleWord, sub = "ARMSX2 $version") {},
+            Ps2Node.Action("version.app", consoleWord, sub = "Litsx2 $version") {},
             Ps2Node.Action("version.bios", biosWord, sub = bios) {},
             Ps2Node.Action(VERSION_ABOUT, about) { UiNavigator.navigate(AppRoute.About) },
         )

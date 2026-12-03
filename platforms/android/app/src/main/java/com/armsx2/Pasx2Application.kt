@@ -69,7 +69,7 @@ class Pasx2Application : Application(), ImageLoaderFactory {
 				runCatching {
 					File(logDir, "crash-${System.currentTimeMillis()}.txt").writeText(
 						buildString {
-							appendLine("ARMSX2 crash log")
+							appendLine("Litsx2 crash log")
 							appendLine("time=${System.currentTimeMillis()}")
 							appendLine("thread=${thread.name}")
 							appendLine(

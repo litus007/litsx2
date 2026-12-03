@@ -17,7 +17,7 @@ class GpuInfoRecommendationTest {
             "Adreno (TM) 702", "Adreno (TM) 730", "Adreno (TM) 740", "Adreno (TM) 750",
             "Adreno (TM) 810", "Adreno (TM) 829", "Adreno (TM) 830", "Adreno (TM) 840",
         )) {
-            assertEquals(r, "ARMSX2 Turnip", GpuInfo.recommendation(r)?.sourceLabel)
+            assertEquals(r, "Litsx2 Turnip", GpuInfo.recommendation(r)?.sourceLabel)
             assertTrue(r, CustomDriver.isArmsx2TurnipPart(r))
         }
     }
@@ -25,7 +25,7 @@ class GpuInfoRecommendationTest {
     // The Anbernic RG 55G1's Adreno 613, which Qualcomm's GL driver names by its marketing name.
     @Test
     fun theAdrenoA12IsRecommendedOurTurnipAsTheAdreno613() {
-        assertEquals("ARMSX2 Turnip", GpuInfo.recommendation("Adreno (TM) A12")?.sourceLabel)
+        assertEquals("Litsx2 Turnip", GpuInfo.recommendation("Adreno (TM) A12")?.sourceLabel)
     }
 
     // Marketing names nobody has identified on a device are not guessed at.
@@ -62,7 +62,7 @@ class GpuInfoRecommendationTest {
             "Mali-G57 MC2", "Mali-G78AE MC20", "Mali-G310 MC1", "Mali-G510 MC2", "Mali-G610 MC4", "Mali-G710 MC10",
             "Mali-G615 MC6", "Mali-G715-Immortalis MC11", "Mali-G31 MP2", "Mali-G51 MP4", "Mali-G52 MC2", "Mali-G76 MC4",
         ))
-            assertEquals(r, "ARMSX2 · MaliSX2", GpuInfo.recommendation(r)?.sourceLabel)
+            assertEquals(r, "Litsx2 · MaliSX2", GpuInfo.recommendation(r)?.sourceLabel)
     }
 
     @Test

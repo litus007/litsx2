@@ -114,6 +114,7 @@ fun AppNavigation() {
                 AppRoute.PatchManager -> PatchManagerScreen(onBack = UiNavigator::home)
                 AppRoute.TextureManager -> TextureManagerScreen(onBack = UiNavigator::home)
                 AppRoute.Arcade -> ArcadeScreen(onBack = UiNavigator::home)
+                AppRoute.Network -> com.armsx2.ui.network.NetworkSharesScreen(onBack = UiNavigator::home)
                 AppRoute.Achievements -> AchievementsScreen(onBack = UiNavigator::home)
                 AppRoute.Language -> LanguageScreen(
                     onBack = { UiNavigator.navigate(AppRoute.Settings(SettingsCategory.General)) },

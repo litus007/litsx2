@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fons de la icona: negre càlid amb un resplendor taronja al peu, com la brasa d'una foguera. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <gradient
-        android:angle="315"
-        android:startColor="#061021"
-        android:centerColor="#0B1D38"
-        android:endColor="#102B50" />
+        android:type="radial"
+        android:gradientRadius="75dp"
+        android:centerX="0.5"
+        android:centerY="0.62"
+        android:startColor="#2A1608"
+        android:centerColor="#120A05"
+        android:endColor="#050403" />
 </shape>

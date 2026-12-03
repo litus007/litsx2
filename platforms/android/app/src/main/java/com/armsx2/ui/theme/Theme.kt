@@ -29,7 +29,7 @@ import androidx.core.content.edit
  * NAME, so an existing user's saved "Dark" no longer matches any entry and falls through to the
  * [Blue] default in [ThemePreferences.load]: same colours, no migration step, nothing to reset.
  */
-enum class ThemeMode { System, MaterialYou, Rgb, Custom, Light, Blue, Purple, Pink, Red, Orange, Green, Teal, Cyan, Black, Oled;
+enum class ThemeMode { System, MaterialYou, Rgb, Custom, Light, Litus, Blue, Purple, Pink, Red, Orange, Green, Teal, Cyan, Black, Oled;
 
     /** Wallpaper-derived dynamic colour. Needs Android 12; the picker hides it below that. */
     val requiresDynamicColor: Boolean get() = this == MaterialYou
@@ -56,13 +56,14 @@ object ThemeBridge {
 object ThemePreferences {
     private const val PreferenceKey = "ui.theme.mode"
 
-    val mode = mutableStateOf(ThemeMode.System)
+    val mode = mutableStateOf(ThemeMode.Litus)
 
     fun load() {
         // Name-matched rather than hand-enumerated, so adding a colour needs no change here.
         // Anything unrecognised — including the legacy "Dark" — resolves to Blue, which is
         // exactly what "Dark" used to render as.
-        val stored = MainActivityRuntime.prefs.getString(PreferenceKey, ThemeMode.System.name)
+        // Instal·lació nova (res desat): tema PlayLitus (negre, taronja i or).
+        val stored = MainActivityRuntime.prefs.getString(PreferenceKey, ThemeMode.Litus.name)
         mode.value = ThemeMode.entries.firstOrNull { it.name == stored } ?: ThemeMode.Blue
         loadCustomColor()
         loadOledBase()
@@ -210,12 +211,12 @@ object LibraryBackgroundColorPreferences {
     private const val Key = "ui.library.bgColor"
 
     /** The built-in wave color (matches XmbGlView.BG_BOT), shown in the picker when unset. */
-    const val DefaultDisplayColor: Int = 0xFF2E75F5.toInt()
+    const val DefaultDisplayColor: Int = 0xFFFF7A1A.toInt()
 
     /** Quick-pick palette for the settings swatches (XMB-flavored); the RGB sliders stay for custom
      *  colors. First entry is the built-in default. */
     val PRESETS: List<Int> = listOf(
-        0xFF2E75F5.toInt(), // royal blue (default)
+        0xFFFF7A1A.toInt(), // taronja PlayLitus (per defecte)
         0xFF00B4D8.toInt(), // aqua
         0xFF19C37D.toInt(), // green
         0xFF16A085.toInt(), // teal
@@ -355,6 +356,27 @@ private val DayScheme = lightColorScheme(
 // selection highlights instead of Night's blue-tinted ones (users asked for a black, not-blue UI).
 // Black = a slightly-lifted neutral dark; Oled = true #000000 for OLED panels (deepest black, less
 // power). Only surfaces/containers/outlines change; the primary accent stays for contrast/usability.
+/**
+ * PlayLitus: negre càlid, taronja de foc i un toc d'or. És el tema per defecte d'aquest fork.
+ * Es construeix sobre Night (mateixos rols de text, error i scrim) i només canvia els rols de color.
+ */
+private val LitusScheme = NightScheme.copy(
+    primary = Color(0xFFFF8A1F),
+    onPrimary = Color(0xFF1A0B00),
+    primaryContainer = Color(0xFF6B3205),
+    onPrimaryContainer = Color(0xFFFFDCBF),
+    secondary = Color(0xFFFFC857),
+    onSecondary = Color(0xFF241800),
+    secondaryContainer = Color(0xFF5A4300),
+    onSecondaryContainer = Color(0xFFFFE9A8),
+    tertiary = Color(0xFFE5471E),
+    background = Color(0xFF0B0907),
+    surface = Color(0xFF14100C),
+    surfaceVariant = Color(0xFF211812),
+    outline = Color(0xFF4A3520),
+    outlineVariant = Color(0xFF33241A),
+)
+
 private val BlackScheme = NightScheme.copy(
     background = Color(0xFF0B0B0B),
     surface = Color(0xFF111111),
@@ -536,6 +558,7 @@ fun Armsx2Theme(content: @Composable () -> Unit) {
             isSystemInDarkTheme() -> dynamicDarkColorScheme(context)
             else -> dynamicLightColorScheme(context)
         }
+        ThemeMode.Litus -> LitusScheme
         ThemeMode.Blue -> NightScheme
         ThemeMode.Light -> DayScheme
         ThemeMode.Black -> BlackScheme

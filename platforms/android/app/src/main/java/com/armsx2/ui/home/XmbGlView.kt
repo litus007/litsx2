@@ -386,8 +386,9 @@ class XmbGlView(context: Context) : TextureView(context), TextureView.SurfaceTex
         // Gradient: a bold "eye-candy" PS3 blue. linkev's raw values (near-black -> #2559B3) read
         // as muted navy on-device, so the top is lifted to a deep blue and the bottom pushed to a
         // vivid bright royal blue. Tuned by eye against the reference on the RP6 panel.
-        private val BG_TOP = floatArrayOf(0.02f, 0.07f, 0.20f)
-        private val BG_BOT = floatArrayOf(0.18f, 0.46f, 0.96f)
+        // PlayLitus: dalt gairebé negre càlid, baix un taronja de foc.
+        private val BG_TOP = floatArrayOf(0.03f, 0.02f, 0.01f)
+        private val BG_BOT = floatArrayOf(1.00f, 0.48f, 0.10f)
         // Continuous RGB hue-cycle ("RGB" background mode): full wheel in this many seconds, matching
         // the theme's 14s RGB cycle.
         private const val RGB_CYCLE_SEC = 14f

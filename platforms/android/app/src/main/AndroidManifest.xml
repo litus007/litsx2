@@ -194,6 +194,16 @@
             </intent-filter>
         </receiver>
 
+        <!-- Game folders kept on the LAN (SMB/WebDAV). Exporting it with MANAGE_DOCUMENTS is what
+             makes the share appear in the system folder picker too; this app reaches it by UID.
+             The share itself is configured in the app (drawer -> Network). -->
+        <provider
+            android:name=".net.NetDocumentsProvider"
+            android:authorities="${applicationId}.net"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS" />
+
         <provider
             android:name=".data.library.RecentGamesContentProvider"
             android:authorities="${applicationId}.romlibrary"

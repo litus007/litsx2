@@ -33,6 +33,8 @@ namespace Host
 		const std::string_view context, const std::string_view msg);
 
 	static std::mutex s_settings_mutex;
+	static std::mutex s_app_version_mutex;
+	static std::string s_app_version;
 	static std::mutex s_secrets_settings_mutex;
 	static LayeredSettingsInterface s_layered_settings_interface;
 
@@ -205,6 +207,18 @@ std::string Host::GetHTTPUserAgent()
 	return fmt::format("PCSX2-community ({})", GetOSVersionString());
 #endif
 #endif
+}
+
+void Host::SetAppVersion(const std::string_view version)
+{
+	const std::lock_guard lock(s_app_version_mutex);
+	s_app_version = version;
+}
+
+std::string Host::GetAppVersion()
+{
+	const std::lock_guard lock(s_app_version_mutex);
+	return s_app_version;
 }
 
 std::unique_lock<std::mutex> Host::GetSettingsLock()

@@ -372,8 +372,8 @@ internal object RemotePlayProtocol {
         )
     }
 
-    private const val CODE_PREFIX = "ARMSX2-RP1."
-    private val CODE_PATTERN = Regex("ARMSX2-RP1\\.[A-Za-z0-9_-]+")
+    private const val CODE_PREFIX = "Litsx2-RP1."
+    private val CODE_PATTERN = Regex("Litsx2-RP1\\.[A-Za-z0-9_-]+")
     private const val MAX_CODE_JSON = 64 * 1024
 
     // Typical SDP text, as it appears JSON-escaped inside a code, used as the deflate dictionary:

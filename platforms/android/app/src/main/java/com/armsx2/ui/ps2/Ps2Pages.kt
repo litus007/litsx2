@@ -78,9 +78,10 @@ internal fun ps2NewsNode(): Ps2Node.Folder {
 }
 
 /**
- * About ARMSX2 as PS2 Mode pages: the build and this device as rows (Version Information's own
- * shape), the projects with their links, ARMSX2's license and every library's notice to read, and
- * the music and sound credits. The About screen's own view model and license files.
+ * About Litsx2 as PS2 Mode pages: the build and this device as rows (Version Information's own
+ * shape), PCSX2 with its link, the license and every library's notice to read, and the music and
+ * sound credits. The About screen's own view model and license files. This fork has no repository
+ * page of its own, so the upstream repository entry is not offered here.
  */
 @Composable
 internal fun ps2AboutNode(): Ps2Node.Folder {
@@ -93,8 +94,6 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
     val tagline = str("about.tagline")
     val buildTitle = str("about.build.title")
     val hardwareTitle = str("about.hardware.title")
-    val repoTitle = str("about.repository.title")
-    val repoDesc = str("about.repository.description")
     val pcsx2Title = str("about.pcsx2.title")
     val pcsx2Desc = str("about.pcsx2.description")
     val licenseTitle = str("about.license.title")
@@ -105,7 +104,6 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
     val ossPcsx2 = str("about.oss.pcsx2")
     val credits = listOf(str("app.credits.music"), str("app.credits.museumMusic"), str("app.credits.texturesMusic"), str("app.credits.sfx"))
     val discord = str("about.discord")
-    val github = str("about.github")
     val website = str("about.website")
 
     fun row(key: String, label: String, value: String) = Ps2Node.Action(key, label, sub = value) {}
@@ -144,7 +142,6 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
                     )
                 },
             )
-            add(textPage("about.repo", repoTitle, repoDesc, "https://github.com/ARMSX2/ARMSX2"))
             add(textPage("about.pcsx2", pcsx2Title, pcsx2Desc, "https://github.com/PCSX2/pcsx2"))
             add(
                 Ps2Node.Folder("about.license", licenseTitle, sub = licenseName, layout = Ps2Layout.TEXT) {
@@ -167,7 +164,6 @@ internal fun ps2AboutNode(): Ps2Node.Folder {
                 )
             }
             add(Ps2Node.Action("about.discordLink", discord) { ps2OpenUrl(context, com.armsx2.navigation.DiscordUrl) })
-            add(Ps2Node.Action("about.githubLink", github) { ps2OpenUrl(context, "https://github.com/ARMSX2/ARMSX2") })
             add(Ps2Node.Action("about.websiteLink", website) { ps2OpenUrl(context, "https://armsx2.net/") })
             credits.forEachIndexed { i, c -> add(Ps2Node.Line("about.credit$i", c, Ps2LineStyle.DIM)) }
             @Suppress("UNUSED_EXPRESSION") s

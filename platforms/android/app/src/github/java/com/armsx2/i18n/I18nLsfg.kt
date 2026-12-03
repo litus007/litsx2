@@ -26,7 +26,7 @@ internal val LSFG_EN: Map<String, String> = mapOf(
     "perf.lsfg.dll.importFailed" to "Could not read the selected file.",
     "perf.lsfg.dll.notADll" to "That file is not a readable Lossless.dll.",
     "perf.lsfg.requirements.title" to "Frame Generation requirements",
-    "perf.lsfg.requirements.body" to "Frame generation uses Lossless Scaling\u2019s own interpolation shaders. ARMSX2 does not include them: you must own Lossless Scaling and supply its Lossless.dll yourself.\n\nIt also requires the Vulkan renderer and an Adreno 7xx or newer GPU, or an Adreno 6xx running a Turnip driver. On anything else it stays off.",
+    "perf.lsfg.requirements.body" to "Frame generation uses Lossless Scaling\u2019s own interpolation shaders. Litsx2 does not include them: you must own Lossless Scaling and supply its Lossless.dll yourself.\n\nIt also requires the Vulkan renderer and an Adreno 7xx or newer GPU, or an Adreno 6xx running a Turnip driver. On anything else it stays off.",
     "perf.lsfg.requirements.accept" to "I understand",
     "perf.lsfg.unavailable.notBuilt" to "Frame generation is not included in this build.",
     "perf.lsfg.unavailable.notVulkan" to "Frame generation requires the Vulkan renderer.",

@@ -159,6 +159,42 @@ fun NetworkTab(state: MutableState<Settings>) {
             // Ordered to match what players actually do: get the devices on one network, host reads
             // out its address, guests type it in, then everyone matches port and room code.
             HelpText(str("network.localLink.help"))
+            // Per internet (Supabase Realtime): els paquets passen per un relé al núvol en lloc de
+            // anar directament pel Wi-Fi, així no cal obrir ports ni fer servir una VPN.
+            if (com.armsx2.locallink.LocalLinkOnline.available) {
+                ToggleRow(
+                    label = str("network.localLink.online"),
+                    value = s.network.localLinkOnline,
+                    description = str("network.localLink.online.desc"),
+                ) { on ->
+                    apply(
+                        s.copy(
+                            network = s.network.copy(
+                                localLinkOnline = on,
+                                // En línia l'adreça és el pont local; en desactivar-ho es neteja.
+                                localLinkAddress = if (on) s.network.localLinkAddress
+                                else s.network.localLinkAddress.takeUnless { it == "127.0.0.1" }.orEmpty(),
+                            ),
+                        ),
+                    )
+                }
+                if (s.network.localLinkOnline) {
+                    val relayState = com.armsx2.locallink.LocalLinkOnline.state.value
+                    ReadOnlyRow(
+                        label = str("network.localLink.online.status"),
+                        value = str(
+                            when (relayState) {
+                                com.armsx2.locallink.SupabaseRelayBridge.State.ONLINE -> "network.localLink.online.state.online"
+                                com.armsx2.locallink.SupabaseRelayBridge.State.CONNECTING -> "network.localLink.online.state.connecting"
+                                com.armsx2.locallink.SupabaseRelayBridge.State.RECONNECTING -> "network.localLink.online.state.reconnecting"
+                                com.armsx2.locallink.SupabaseRelayBridge.State.STOPPED -> "network.localLink.online.state.idle"
+                            },
+                        ),
+                        description = str("network.localLink.online.status.desc"),
+                    )
+                }
+                SettingsDivider()
+            }
             // First row in the section, because "which of my games can even do this?" is the first
             // question and the honest answer is a list we should not try to maintain ourselves.
             ActionRow(
@@ -182,7 +218,9 @@ fun NetworkTab(state: MutableState<Settings>) {
                 android.content.Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)
             }
             SettingsDivider()
-            if (netMode == 1) {
+            if (s.network.localLinkOnline) {
+                // Per internet: cap adreça per escriure; el pont local fa de camí.
+            } else if (netMode == 1) {
                 ReadOnlyRow(
                     label = str("network.localLink.hostAddress"),
                     value = localAddresses.joinToString(", ").ifEmpty { str("network.localLink.noAddress") },

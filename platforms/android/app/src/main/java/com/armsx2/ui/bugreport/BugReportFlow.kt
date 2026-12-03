@@ -873,7 +873,7 @@ internal fun ChoiceRow(id: String, label: String, detail: String?, selected: Boo
 
 internal fun copyCode(context: Context, code: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("ARMSX2 report code", code))
+    clipboard.setPrimaryClip(ClipData.newPlainText("Litsx2 report code", code))
     com.armsx2.ui.ps2.ps2Toast(context, I18n.get("bugreport.copied"), long = false)
 }
 

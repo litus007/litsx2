@@ -102,6 +102,11 @@ namespace Host
 	/// Returns the user agent to use for HTTP requests.
 	std::string GetHTTPUserAgent();
 
+	/// Version of the frontend app hosting the core (e.g. "2.6.1"), reported once at startup.
+	/// Empty when the frontend does not report one.
+	void SetAppVersion(const std::string_view version);
+	std::string GetAppVersion();
+
 	/// Base setting retrieval, bypasses layers.
 	std::string GetBaseStringSettingValue(const char* section, const char* key, const char* default_value = "");
 	SmallString GetBaseSmallStringSettingValue(const char* section, const char* key, const char* default_value = "");

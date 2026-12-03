@@ -196,7 +196,7 @@ class Ps2Picker internal constructor(
             out += Root(name, Entry(name, true, 0L, null, tree))
         }
         val own = runCatching { File(com.armsx2.runtime.MainActivityRuntime.assetCopyRoot(context)) }.getOrNull()
-        if (own != null && own.canRead()) out += Root("ARMSX2", Entry("ARMSX2", true, 0L, own, null))
+        if (own != null && own.canRead()) out += Root("Litsx2", Entry("Litsx2", true, 0L, own, null))
         return out
     }
 

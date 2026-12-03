@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!-- Plain HTTP is the point of the LAN game folders: a WebDAV/file server on the home network is
+         reached at http://192.168.x.y:port and has no certificate to trust. HTTPS still wins
+         wherever a server offers it (the share settings have their own switch for that). -->
+    <base-config cleartextTrafficPermitted="true" />
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">127.0.0.1</domain>
         <domain includeSubdomains="false">localhost</domain>

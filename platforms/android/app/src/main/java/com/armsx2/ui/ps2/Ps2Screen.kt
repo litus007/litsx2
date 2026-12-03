@@ -124,6 +124,9 @@ private fun Ps2Routes() {
             AppRoute.Friends -> Ps2Open.node("friends")
             AppRoute.RemotePlay -> Ps2Open.node("remoteplay")
             AppRoute.About -> Ps2Open.node("about")
+            // The LAN game folders are configured in the app's own UI only (adding a share needs
+            // text fields); PS2 Mode just returns home.
+            AppRoute.Network -> {}
         }
     }
 }

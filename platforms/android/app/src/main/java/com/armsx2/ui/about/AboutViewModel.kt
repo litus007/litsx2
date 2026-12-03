@@ -40,7 +40,8 @@ class AboutViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val details = withContext(Dispatchers.Default) { collectDeviceDetails(getApplication()) }
             state.value = state.value.copy(
-                coreVersion = runCatching { NativeApp.getBuildVersion() }.getOrDefault("—"),
+                coreVersion = runCatching { NativeApp.getBuildVersion() }.getOrNull()
+                    .takeUnless { it.isNullOrBlank() || it == "Unknown" } ?: BuildConfig.VERSION_NAME,
                 soc = details.soc,
                 gpu = details.gpu,
                 cpu = details.cpu,

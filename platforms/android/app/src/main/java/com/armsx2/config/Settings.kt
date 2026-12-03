@@ -691,6 +691,10 @@ data class NetworkSettings(
     /** DEV9/Eth/LocalLinkRoomCode — shared 4-12 char code that keys the packet authentication.
      *  Prevents crosstalk between sessions on the same Wi-Fi; it is NOT strong security. */
     val localLinkRoomCode: String = "",
+    /** DEV9/Eth/LocalLinkOnline — els paquets de Local Link van per internet a través de Supabase
+     *  Realtime (pont Kotlin, el nucli no canvia) en lloc d'anar directament pel Wi-Fi. Només és
+     *  una opció de l'app: l'adaptador natiu ignora aquesta clau. */
+    val localLinkOnline: Boolean = false,
     /** DEV9/Eth/EthDevice — "Auto" lets the sockets backend choose. */
     val dev9EthDevice: String = "Auto",
     /** DEV9/Eth/EthLogDHCP — logs DHCP packets for network debugging. */
@@ -1138,7 +1142,18 @@ data class Settings(
         put("DEV9/Eth", "EthEnable", "bool", network.dev9EthEnable.toString())
         put("DEV9/Eth", "EthApi", "string", network.dev9EthApi)
         put("DEV9/Eth", "LocalLinkHost", "bool", network.localLinkHost.toString())
-        put("DEV9/Eth", "LocalLinkAddress", "string", network.localLinkAddress)
+        // Per internet, el convidat parla amb el pont local (127.0.0.1), no amb l'adreça de l'amfitrió.
+        put("DEV9/Eth", "LocalLinkAddress", "string",
+            if (network.localLinkOnline && !network.localLinkHost) "127.0.0.1" else network.localLinkAddress)
+        put("DEV9/Eth", "LocalLinkOnline", "bool", network.localLinkOnline.toString())
+        runCatching {
+            com.armsx2.locallink.LocalLinkOnline.configure(
+                enabled = network.dev9EthEnable && network.dev9EthApi == "Local Link" && network.localLinkOnline,
+                host = network.localLinkHost,
+                port = network.localLinkPort.coerceIn(1024, 65535),
+                room = network.localLinkRoomCode,
+            )
+        }
         put("DEV9/Eth", "LocalLinkPort", "int", network.localLinkPort.coerceIn(1, 65535).toString())
         put("DEV9/Eth", "LocalLinkPeerId", "int", network.localLinkPeerId.coerceIn(1, 65533).toString())
         put("DEV9/Eth", "LocalLinkRoomCode", "string", network.localLinkRoomCode)
@@ -1581,6 +1596,7 @@ data class Settings(
                 localLinkPort = intAt("DEV9/Eth/LocalLinkPort") ?: this.network.localLinkPort,
                 localLinkPeerId = intAt("DEV9/Eth/LocalLinkPeerId") ?: this.network.localLinkPeerId,
                 localLinkRoomCode = strAt("DEV9/Eth/LocalLinkRoomCode") ?: this.network.localLinkRoomCode,
+                localLinkOnline = boolAt("DEV9/Eth/LocalLinkOnline") ?: this.network.localLinkOnline,
                 dev9EthDevice = strAt("DEV9/Eth/EthDevice") ?: this.network.dev9EthDevice,
                 dev9EthLogDhcp = boolAt("DEV9/Eth/EthLogDHCP") ?: this.network.dev9EthLogDhcp,
                 dev9EthLogDns = boolAt("DEV9/Eth/EthLogDNS") ?: this.network.dev9EthLogDns,

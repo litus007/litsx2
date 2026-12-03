@@ -309,12 +309,12 @@ namespace
 		// LargeText now carries the SERIAL, because State no longer can -- a friend's client reads
 		// this to look up cover art. Nothing else may be appended: it is parsed, not just shown.
 		// (Hover text on the cover is a reasonable home for a serial anyway.)
-		assets.SetLargeText(serial.empty() ? (title.empty() ? std::string("ARMSX2") : title) : serial);
+		assets.SetLargeText(serial.empty() ? (title.empty() ? std::string("Litsx2") : title) : serial);
 		if (!cover.empty())
 		{
 			// Small badge in the corner keeps ARMSX2 identifiable when the big image is a cover.
 			assets.SetSmallImage(std::string(kIdleImageKey));
-			assets.SetSmallText(std::string("ARMSX2"));
+			assets.SetSmallText(std::string("Litsx2"));
 		}
 		activity.SetAssets(std::move(assets));
 
@@ -368,7 +368,7 @@ namespace
 					if (const auto a = activity->Assets(); a.has_value())
 						large = a->LargeText().value_or(std::string());
 					const std::string candidate = !large.empty() ? large : *state;
-					if (candidate != "-" && candidate != f.game && candidate != "ARMSX2")
+					if (candidate != "-" && candidate != f.game && candidate != "Litsx2")
 						f.serial = candidate;
 				}
 			}

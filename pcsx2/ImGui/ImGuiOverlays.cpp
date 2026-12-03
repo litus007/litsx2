@@ -576,7 +576,12 @@ __ri void ImGuiManager::DrawPerformanceOverlay(float& position_y, float scale, f
 				s_speed_line.append_format("{}ARMSX2 " ARMSX2_IOS_OSD_VERSION " | Core: {}",
 					s_speed_line.empty() ? "" : " | ", BuildVersion::GitRev);
 #elif defined(__ANDROID__)
-				s_speed_line.append_format("{}ARMSX2 2.9", s_speed_line.empty() ? "" : " | ");
+				// The app's own version, pushed in by the frontend at startup. A hardcoded number
+				// here drifted from the APK it shipped in, and the build label is the whole point
+				// of the setting.
+				const std::string app_version = Host::GetAppVersion();
+				s_speed_line.append_format("{}Litsx2 {}", s_speed_line.empty() ? "" : " | ",
+					app_version.empty() ? std::string(BuildVersion::GitRev) : app_version);
 #else
 				s_speed_line.append_format("{}PCSX2 {}", s_speed_line.empty() ? "" : " | ", BuildVersion::GitRev);
 #endif

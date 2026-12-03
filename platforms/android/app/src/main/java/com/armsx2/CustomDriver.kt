@@ -84,7 +84,7 @@ object CustomDriver {
     // The id prefix stays "armsx2libmali" (the driver's old name): it is part of the install
     // directory name and of the saved customDriverId of every pack already installed.
     private val MALISX2_SOURCE = DriverSource(
-        "ARMSX2 · MaliSX2",
+        "Litsx2 · MaliSX2",
         "https://api.github.com/repos/bmdhacks/malisx2/releases",
         "armsx2libmali",
         supports = ::isMaliSX2Supported,
@@ -156,7 +156,7 @@ object CustomDriver {
     // Listed on Adreno only: it is a Qualcomm driver and loads on nothing else. The first-run
     // setup offers it on Adreno 6xx, 7xx and the listed 8xx parts only ([setupSource]).
     private val ARMSX2_TURNIP_SOURCE = DriverSource(
-        "ARMSX2 · turnip",
+        "Litsx2 · turnip",
         "https://api.github.com/repos/bmdhacks/armsx2-turnip/releases",
         "armsx2turnip",
         supports = ::isAdreno,
@@ -208,7 +208,7 @@ object CustomDriver {
         else -> null
     }
 
-    /** Name of the source the first-run setup offers for [renderer] ("ARMSX2 · MaliSX2"), or null
+    /** Name of the source the first-run setup offers for [renderer] ("Litsx2 · MaliSX2"), or null
      *  when it offers nothing. Cheap and offline, so the setup can decide whether it has a driver
      *  page before it asks the network anything. */
     fun setupOfferLabel(renderer: String?): String? = setupSource(renderer)?.label

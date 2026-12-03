@@ -44,6 +44,12 @@ val armsx2ApplicationId = providers.gradleProperty("armsx2.applicationId").orEls
 // label (see ci-nightly.sh) so they install alongside the stable app instead of replacing
 // it; the updater reads CHANNEL to decide whether to follow nightly or stable releases.
 val armsx2Channel = providers.gradleProperty("armsx2.channel").orElse("stable")
+// Joc local per internet (pont Supabase Realtime). La clau "publishable" de Supabase és pensada per
+// anar dins les apps client (l'accés real el regeixen les polítiques del projecte), però igualment
+// es passa per propietat de Gradle perquè es pugui canviar o buidar sense tocar el codi.
+// Buides = la funció queda desactivada a l'app.
+val armsx2SupabaseUrl = providers.gradleProperty("armsx2.supabaseUrl").orElse("")
+val armsx2SupabaseKey = providers.gradleProperty("armsx2.supabaseKey").orElse("")
 // The commit this APK is built from, baked into BuildConfig.GIT_COMMIT so a problem report can name
 // it without depending on the native driver report (which is empty when the core was built outside
 // a git checkout). -Parmsx2.commit wins: a build from a copied source tree with no .git
@@ -152,6 +158,8 @@ android {
         // Which release stream this APK came from: "stable" or "nightly". Read by the in-app
         // updater instead of inferring it from versionCode magnitude.
         buildConfigField("String", "CHANNEL", "\"${armsx2Channel.get()}\"")
+        buildConfigField("String", "SUPABASE_URL", "\"${armsx2SupabaseUrl.get()}\"")
+        buildConfigField("String", "SUPABASE_KEY", "\"${armsx2SupabaseKey.get()}\"")
         buildConfigField("String", "GIT_COMMIT", "\"${armsx2GitCommit.get()}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -286,7 +294,10 @@ android {
             // In-app GitHub-release updater. Github flavor only — Play forbids self-updating,
             // so the real updater + REQUEST_INSTALL_PACKAGES live in src/github and this stays
             // false for play (which uses the src/play no-op stub).
-            buildConfigField("boolean", "IN_APP_UPDATER", "true")
+            // Disabled in this fork: the updater offers the OFFICIAL com.armsx2 build, which is a
+            // different package here (com.litsx2) and cannot update it. Off means both the
+            // Ajustos -> App panel and the launch-time AutoUpdateGate are never mounted.
+            buildConfigField("boolean", "IN_APP_UPDATER", "false")
             // LSFG frame generation. Github flavor only, for two independent reasons: the
             // upstream project's consumer app is licensed "No Play Store", and the feature
             // only works when the user supplies their own Lossless.dll, which is not a shape
@@ -468,6 +479,9 @@ dependencies {
 
     // Remote play (com.armsx2.remoteplay): video, audio and player 2's input between two devices.
     implementation(libs.streamWebrtc)
+    implementation(libs.okhttp) // pont Supabase Realtime (joc local per internet)
+    // Xarxa local: SMB2/3 per obrir un joc des d'un PC o NAS sense copiar-lo (NetDocumentsProvider).
+    implementation(libs.jcifs.ng)
 
     testImplementation(libs.junit)
     // Real org.json for JVM unit tests: the mockable android.jar stubs throw "not mocked", and

@@ -215,6 +215,9 @@ private fun DrawerContent(selected: AppRoute, onNavigate: (AppRoute) -> Unit, on
         DrawerItem("games.overflow.setup", "📂",
             onAction = { MainActivityRuntime.reopenSetup(); onDismiss() }),
         DrawerItem("setup.step.bios.title", "📀", AppRoute.BiosManager()),
+        // Game folders on a PC/NAS. They join the library from here, so the discs are read over the
+        // LAN instead of being copied to the device first.
+        DrawerItem("lan.title", "🗄️", AppRoute.Network),
         DrawerItem("memcard.title", "💾", AppRoute.MemoryCardManager()),
         DrawerItem("savestate.title.loadManage", "📥", AppRoute.SaveManager()),
         DrawerItem("tab.controls", "🕹️", AppRoute.ControllerManager),
@@ -225,16 +228,17 @@ private fun DrawerContent(selected: AppRoute, onNavigate: (AppRoute) -> Unit, on
     )
     // Link-out rows: they reuse the existing onAction path (like Boot BIOS) rather than a
     // destination, so they leave the drawer via startActivity and close it behind them.
-    val about = listOf(
+    val about = listOfNotNull(
         DrawerItem("about.discord", "💬", iconRes = com.armsx2.R.drawable.ic_discord,
             onAction = { openExternalUrl(context, DiscordUrl); onDismiss() }),
         DrawerItem("about.github", "🐙", iconRes = com.armsx2.R.drawable.ic_github,
             onAction = { openExternalUrl(context, GithubUrl); onDismiss() }),
         DrawerItem("about.website", "🌐", onAction = { openExternalUrl(context, WebsiteUrl); onDismiss() }),
         // In-app release notes. A destination rather than a link-out because the point is to read
-        // what changed without leaving for a browser — the GitHub row above is still there for
-        // anyone who wants the repo itself.
-        DrawerItem("news.title", "📰", AppRoute.News),
+        // what changed without leaving for a browser. The feed is the upstream project's, so an
+        // off-channel build would be reading — and linking — another app's releases; shown only
+        // when this build has that channel (BuildConfig.IN_APP_UPDATER).
+        if (com.armsx2.BuildConfig.IN_APP_UPDATER) DrawerItem("news.title", "📰", AppRoute.News) else null,
         DrawerItem("friends.title", "👥", AppRoute.Friends, friendsBadge = true),
         DrawerItem("remoteplay.title", "📡", AppRoute.RemotePlay),
         // About left the settings tab strip: it is a read-only page, not a setting, and it sat in
@@ -400,6 +404,7 @@ private fun sameDestination(current: AppRoute, target: AppRoute): Boolean = when
     AppRoute.PatchManager -> current is AppRoute.PatchManager
     AppRoute.TextureManager -> current is AppRoute.TextureManager
     AppRoute.Arcade -> current is AppRoute.Arcade
+    AppRoute.Network -> current is AppRoute.Network
     AppRoute.Achievements -> current is AppRoute.Achievements
     AppRoute.Language -> current is AppRoute.Language
     AppRoute.News -> current is AppRoute.News

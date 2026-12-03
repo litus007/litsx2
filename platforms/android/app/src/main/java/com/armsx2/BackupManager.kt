@@ -139,13 +139,13 @@ object BackupManager {
                     zip.closeEntry()
                 }
             }
-            if (files == 0) BackupResult(false, "not an ARMSX2 backup")
+            if (files == 0) BackupResult(false, "not a Litsx2 backup")
             else BackupResult(true, "$files files")
         }.getOrElse { BackupResult(false, it.message ?: "restore failed") }
     }
 
     fun suggestedName(context: Context): String =
-        "ARMSX2-backup-${appVersion(context)}.zip"
+        "Litsx2-backup-${appVersion(context)}.zip"
 
     private fun appVersion(context: Context): String = runCatching {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "unknown"

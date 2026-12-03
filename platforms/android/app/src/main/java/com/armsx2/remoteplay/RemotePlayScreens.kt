@@ -672,7 +672,7 @@ internal fun shareText(context: Context, text: String) {
 
 internal fun copyText(context: Context, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
-    clipboard.setPrimaryClip(ClipData.newPlainText("ARMSX2", text))
+    clipboard.setPrimaryClip(ClipData.newPlainText("Litsx2", text))
     // Android 13 and later confirm a copy themselves.
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         com.armsx2.ui.ps2.ps2Toast(context, I18n.get("remoteplay.code.copied"), long = false)

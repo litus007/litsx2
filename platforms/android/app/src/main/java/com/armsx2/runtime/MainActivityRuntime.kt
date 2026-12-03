@@ -884,8 +884,16 @@ open class MainActivityRuntime : ComponentActivity() {
                     armBugReportMarker(identifyDisc = !arcadeLaunch)
                     if (arcadeLaunch)
                         runArcadeGame(m_szGamefile)
-                    else
-                        NativeApp.runVMThread(m_szGamefile)
+                    else {
+                        // Joc local per internet: el pont ha d'escoltar abans que l'adaptador de
+                        // xarxa enviï el primer paquet, i es tanca quan la VM acaba.
+                        com.armsx2.locallink.LocalLinkOnline.start()
+                        try {
+                            NativeApp.runVMThread(m_szGamefile)
+                        } finally {
+                            com.armsx2.locallink.LocalLinkOnline.stop()
+                        }
+                    }
                     vmReturned = true
                     if (!arcadeLaunch) noteBootFailure("bugreport.boot.message", biosAdvice = true)
                 } finally {
@@ -2130,7 +2138,9 @@ open class MainActivityRuntime : ComponentActivity() {
             return romsDirs.any { raw ->
                 when {
                     raw.startsWith("content:") ->
-                        raw in persisted || (allFiles && resolveTreeUriToPosix(raw) != null)
+                        raw in persisted || (allFiles && resolveTreeUriToPosix(raw) != null) ||
+                            // Our own documents provider needs no persisted grant: it is this app.
+                            raw.startsWith("content://${com.armsx2.net.NetDocumentsProvider.AUTHORITY}/")
                     raw.startsWith("file:") -> posixReadable(raw.toUri().path)
                     else -> posixReadable(raw)
                 }
@@ -2478,6 +2488,8 @@ open class MainActivityRuntime : ComponentActivity() {
             prepareDataFolder()
             NativeApp.initializeOnce(applicationContext)
             nativeReady.value = true
+            // The in-game OSD's version line names this build; see ImGuiOverlays' Android branch.
+            runCatching { NativeApp.setAppVersion(com.armsx2.BuildConfig.VERSION_NAME) }
 
             // Lightgun: read the pref and re-assert the USB device type. The ini is
             // authoritative, but this covers a first run that has no USB section yet.

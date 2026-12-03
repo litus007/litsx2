@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de l'app dins la interfície (capçaleres, benvinguda): la L amb flames sobre fons negre càlid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54" android:centerY="62"
+                android:gradientRadius="70"
+                android:startColor="#2A1608"
+                android:centerColor="#120A05"
+                android:endColor="#050403" />
+        </aapt:attr>
+    </path>
+    <group
+        android:pivotX="54"
+        android:pivotY="43"
+        android:scaleX="1.0"
+        android:scaleY="1.0"
+        android:translateY="8">
+        <!-- Flames de dalt -->
+        <path android:pathData="M36,38 C29,31 33,22 39,16 C38,23 43,25 44,30 C44,22 47,16 46,8 C56,15 58,25 54,31 C56,28 58,26 58,22 C63,28 62,35 56,38 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="54" android:startY="8"
+                    android:endX="54" android:endY="38">
+                    <item android:offset="0" android:color="#FFD76A" />
+                    <item android:offset="0.5" android:color="#FFA21F" />
+                    <item android:offset="1" android:color="#FF6A13" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Cor de la flama -->
+        <path
+            android:fillColor="#FFE08A"
+            android:pathData="M41,38 C38,34 40,29 44,26 C44,30 47,31 48,35 C49,33 50,31 50,29 C53,32 52,36 49,38 Z" />
+        <!-- Flama del peu -->
+        <path android:pathData="M66,70 C62,66 63,60 67,55 C67,60 71,62 72,67 C74,64 75,61 74,57 C79,62 78,69 74,72 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="70" android:startY="55"
+                    android:endX="70" android:endY="72">
+                    <item android:offset="0" android:color="#FFA21F" />
+                    <item android:offset="1" android:color="#E2400F" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- La L -->
+        <path android:pathData="M38,36 Q38,33 41,33 L49,33 Q52,33 52,36 L52,65 L68,65 Q71,65 71,68 L71,75 Q71,78 68,78 L41,78 Q38,78 38,75 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="36" android:startY="26"
+                    android:endX="70" android:endY="80">
+                    <item android:offset="0" android:color="#FFB63B" />
+                    <item android:offset="0.5" android:color="#FF7F1A" />
+                    <item android:offset="1" android:color="#E5471E" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- Llum a la vora de la L -->
+        <path
+            android:fillColor="#59FFE29A"
+            android:pathData="M41,37 L41,74 L45,74 L45,37 Z" />
+    </group>
+</vector>

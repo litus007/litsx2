@@ -42,6 +42,22 @@
 -dontwarn com.discord.**
 -dontwarn org.webrtc.**
 
+# jcifs-ng (SMB2/3 shares). The library loads several of its own pieces by name at runtime
+# (transport factories, SMB2 dialects), which R8 cannot see from Java references.
+-keep class jcifs.** { *; }
+# It logs through slf4j-api and asks the binder for org.slf4j.impl.StaticLoggerBinder, a class
+# that only exists when a backend is on the classpath. Android ships none, so the reference is
+# expected to stay unresolved (-dontwarn is what the R8 report asks for).
+-dontwarn org.slf4j.impl.StaticLoggerBinder
+#
+# The rest of the jar's optional JDK surfaces are absent on Android: Kerberos/JAAS realm sign-in,
+# GSS-API, and jcifs.http's servlet-based SMB proxy. They are never reached from an NTLM share
+# (what this app configures), but R8 still sees the references inside the kept classes, so they
+# are acknowledged here instead of failing the release build.
+-dontwarn javax.security.auth.**
+-dontwarn javax.servlet.**
+-dontwarn org.ietf.jgss.**
+
 # The Discord helper process: its Service/Activity are referenced only from the manifest, and
 # DiscordNative's methods are bound by JNI name from libarmsx2_discord.so. R8 cannot see either
 # link, and stripping or renaming them fails at runtime rather than at build time.

@@ -1093,6 +1093,9 @@ public class NativeApp {
 	 *  instead of OpenGL. The decision needs the driver-bug database (keyed on a parsed driver
 	 *  revision), which lives natively, so the app supplies the strings rather than the verdict. */
 	public static native void setAutoRendererGpuStrings(String vendor, String renderer, String version);
+	/** The APK's version ("2.6.1"), for the in-game OSD's version line. Pushed once at startup;
+	 *  the core would otherwise have to bake a number into the binary. */
+	public static native void setAppVersion(String version);
 	/** The first instruction set extension this build was compiled for that the CPU lacks
 	 *  ("the dot product instructions", ...), or null if it has them all. Callable before the core
 	 *  is initialized; the app must not start the core when it is non-null. */

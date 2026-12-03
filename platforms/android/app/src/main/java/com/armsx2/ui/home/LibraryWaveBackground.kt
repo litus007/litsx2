@@ -90,7 +90,7 @@ fun LibrarySolidBackground(modifier: Modifier = Modifier) {
 }
 
 /** The built-in wave colour — matches XmbGlView.BG_BOT / LibraryBackgroundColorPreferences default. */
-private val DEFAULT_WAVE = Color(0xFF2E75F5)
+private val DEFAULT_WAVE = Color(0xFFFF7A1A)
 
 private fun DrawScope.drawWaveScene(t: Float, base: Color) {
     val w = size.width

@@ -88,6 +88,14 @@ if(_lrs_rust_target STREQUAL "armv7-linux-androideabi")
 	set(_lrs_cc "${_lrs_tc}/bin/armv7a-linux-androideabi${_lrs_api}-clang")
 endif()
 
+# On Windows the extensionless wrapper is a POSIX shell script, which CreateProcess cannot run:
+# rustc would fail with "%1 is not a valid Win32 application" (os error 193). The NDK also ships
+# a .cmd variant for exactly this case, so point cargo (and the cc crate) at that instead.
+if(CMAKE_HOST_WIN32)
+	# Native separators: cmd.exe reads forward slashes in a script path as a switch.
+	file(TO_NATIVE_PATH "${_lrs_cc}.cmd" _lrs_cc)
+endif()
+
 if(NOT EXISTS "${_lrs_cc}")
 	message(STATUS "librashader: no NDK clang at ${_lrs_cc} -> DISABLED.")
 	set(ARMSX2_HAVE_LIBRASHADER OFF PARENT_SCOPE)
