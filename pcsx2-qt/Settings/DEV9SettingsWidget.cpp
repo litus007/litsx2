@@ -192,7 +192,8 @@ DEV9SettingsWidget::DEV9SettingsWidget(SettingsWindow* settings_dialog, QWidget*
 	connect(m_ui.hddCreate, &QPushButton::clicked, this, &DEV9SettingsWidget::onHddCreateClicked);
 
 	dialog()->registerWidgetHelp(m_ui.ethEnabled, tr("Enable Network Adapter"), tr("Unchecked"),
-		tr("Enables the network adapter for online functionality and LAN play."));
+		tr("Enables the network adapter for online functionality and LAN play. Some games which never use "
+		   "networking can misbehave or fail to boot while it is enabled, so leave it off unless you need it."));
 	dialog()->registerWidgetHelp(m_ui.ethDevType, tr("Device Type"), tr("Sockets"),
 		tr("Selects the network emulation backend API (e.g. Sockets, TAP, PCAP Bridged, or PCAP Switched)."));
 	dialog()->registerWidgetHelp(m_ui.ethDev, tr("Adapter / Interface"), tr("Default"),
@@ -235,7 +236,29 @@ void DEV9SettingsWidget::onEthEnabledChanged(Qt::CheckState state)
 
 	//Populate Eth Device Settings
 	if (enabled)
+	{
 		LoadAdapters();
+
+		// Litsx2: an enabled adapter with no backend selected never opens a device, so the
+		// game just sees a dead NIC. Default to the driverless Sockets backend (with the
+		// Auto device) so LAN/online play works as soon as the user ticks the box.
+		const std::string current_api = dialog()->getEffectiveStringValue("DEV9/Eth", "EthApi", "Unset");
+		if (current_api.empty() || current_api == "Unset")
+		{
+			dialog()->setStringSettingValue("DEV9/Eth", "EthApi", Pcsx2Config::DEV9Options::NetApiNames[static_cast<int>(Pcsx2Config::DEV9Options::NetApi::Sockets)]);
+			dialog()->setStringSettingValue("DEV9/Eth", "EthDevice", "Auto");
+
+			const std::string sockets_name = Pcsx2Config::DEV9Options::NetApiNames[static_cast<int>(Pcsx2Config::DEV9Options::NetApi::Sockets)];
+			for (int i = 0; m_api_valuelist[i] != nullptr; i++)
+			{
+				if (sockets_name == m_api_valuelist[i])
+				{
+					m_ui.ethDevType->setCurrentIndex(i);
+					break;
+				}
+			}
+		}
+	}
 
 	m_ui.ethDevType->setEnabled(enabled);
 	m_ui.ethDevTypeLabel->setEnabled(enabled);

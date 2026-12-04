@@ -1056,13 +1056,13 @@ struct Pcsx2Config
 			bool operator!=(const HostEntry& right) const;
 		};
 
-		// Litsx2: the emulated network adapter is on by default (Sockets backend, no
-		// driver required) so PS2 games with LAN/system-link multiplayer work out of
-		// the box. Set EthEnable=false (or pick another backend) to restore the
-		// upstream PCSX2 default of no network adapter.
-		bool EthEnable{true};
-		NetApi EthApi{NetApi::Sockets};
-		std::string EthDevice{"Auto"};
+		// Litsx2: the adapter stays off by default. Enabling DEV9 changes what games see at
+		// boot and is known to break a few titles that never touch networking (e.g. Final
+		// Fantasy X International fails to boot with it on). When the user enables it,
+		// DEV9SettingsWidget picks a working backend automatically.
+		bool EthEnable{false};
+		NetApi EthApi{NetApi::Unset};
+		std::string EthDevice;
 		bool EthLogDHCP{false};
 		bool EthLogDNS{false};
 
