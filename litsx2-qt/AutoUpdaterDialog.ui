@@ -107,7 +107,7 @@
         <bool>false</bool>
        </property>
        <property name="text">
-        <string>Download and Install...</string>
+        <string>Open Download Page</string>
        </property>
       </widget>
      </item>

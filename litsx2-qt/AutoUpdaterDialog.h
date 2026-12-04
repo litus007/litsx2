@@ -52,12 +52,8 @@ private:
 	bool ensureHttpReady();
 
 	void checkIfUpdateNeeded();
-	QString getCurrentUpdateTag() const;
 
 	void getLatestReleaseComplete(s32 status_code, std::vector<u8> data);
-
-	void queueGetChanges();
-	void getChangesComplete(s32 status_code, std::vector<u8> data);
 
 	bool processUpdate(const std::vector<u8>& data, QProgressDialog& progress);
 #if defined(_WIN32)
@@ -71,9 +67,10 @@ private:
 	QTimer* m_http_poll_timer = nullptr;
 	QString m_latest_version;
 	QDateTime m_latest_version_timestamp;
+	QString m_release_notes;
+	QString m_release_url;
 	QString m_download_url;
 	int m_download_size = 0;
 
 	bool m_display_messages = false;
-	bool m_update_will_break_save_states = false;
 };

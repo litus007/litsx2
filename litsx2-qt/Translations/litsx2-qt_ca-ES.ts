@@ -2149,8 +2149,8 @@ Missatges sense llegir: {2}</translation>
     </message>
     <message>
       <location filename="../AutoUpdaterDialog.ui" line="110"/>
-      <source>Download and Install...</source>
-      <translation>Baixa i instal·la...</translation>
+      <source>Open Download Page</source>
+      <translation>Obre la pàgina de descàrrega</translation>
     </message>
     <message>
       <location filename="../AutoUpdaterDialog.ui" line="117"/>

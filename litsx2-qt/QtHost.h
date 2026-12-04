@@ -26,6 +26,7 @@
 
 #include <QtGui/QIcon>
 
+class QLocale;
 class SettingsInterface;
 
 class DisplaySurface;
@@ -293,6 +294,9 @@ namespace QtHost
 
 	/// Compare strings in the locale of the current UI language
 	int LocaleSensitiveCompare(QStringView lhs, QStringView rhs);
+
+	/// Locale of the current UI language, for formatting dates and numbers.
+	const QLocale& GetCurrentLocale();
 
 	/// Determines whether or not requests to enter/exit fullscreen mode should
 	/// be ignored. This is a hack so that we don't destroy a dialog box while

@@ -682,6 +682,13 @@ int QtHost::LocaleSensitiveCompare(QStringView lhs, QStringView rhs)
 	return s_current_collator.compare(lhs, rhs);
 }
 
+const QLocale& QtHost::GetCurrentLocale()
+{
+	// Used for date formatting in the interface, so that it follows the selected
+	// language rather than the operating system locale.
+	return s_current_locale;
+}
+
 int Host::LocaleSensitiveCompare(std::string_view lhs, std::string_view rhs)
 {
 	QString qlhs = QString::fromUtf8(lhs.data(), lhs.size());

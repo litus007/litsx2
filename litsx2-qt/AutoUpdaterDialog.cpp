@@ -63,20 +63,58 @@ static constexpr u32 HTTP_POLL_INTERVAL = 10;
 #define UPDATE_ADDITIONAL_TAGS "SSE4"
 #endif
 
-// Not reachable while isSupported() returns false for Litsx2; kept so the dialog stays buildable.
-#define LATEST_RELEASE_URL "https://api.github.com/repos/litus007/litsx2/releases?per_page=1"
-#define CHANGES_URL "https://api.github.com/repos/litus007/litsx2/compare/%1...%2"
+// GitHub returns the newest published (non-draft, non-prerelease) release here.
+#define LATEST_RELEASE_URL "https://api.github.com/repos/litus007/litsx2/releases/latest"
 
-// Available release channels.
-static const char* UPDATE_TAGS[] = {"stable", "nightly"};
+// Name of the package that the release workflow attaches to every release.
+#define PORTABLE_ASSET_NAME "Litsx2-portable.zip"
 
-// TODO: Make manual releases create this file, and make it contain `#define DEFAULT_UPDATER_CHANNEL "stable"`.
+// There is a single release channel: the releases published on GitHub.
+static const char* UPDATE_TAGS[] = {"stable"};
+
 #if __has_include("DefaultUpdaterChannel.h")
 #include "DefaultUpdaterChannel.h"
 #endif
 #ifndef DEFAULT_UPDATER_CHANNEL
-#define DEFAULT_UPDATER_CHANNEL "nightly"
+#define DEFAULT_UPDATER_CHANNEL "stable"
 #endif
+
+// Compares two version tags ("v0.1.0", "0.1.0-2-gabcdef") and returns <0, 0 or >0.
+// Only the leading digits of each dotted component count, so a describe suffix or a
+// pre-release suffix does not turn the version into something unparseable.
+static int CompareVersions(const QString& lhs, const QString& rhs)
+{
+	const auto components = [](const QString& version) {
+		QStringView view(version.trimmed());
+		if (!view.isEmpty() && (view.front() == QLatin1Char('v') || view.front() == QLatin1Char('V')))
+			view = view.mid(1);
+		QList<int> values;
+		for (const QStringView part : view.split(QLatin1Char('.')))
+		{
+			int value = 0;
+			for (const QChar c : part)
+			{
+				if (!c.isDigit())
+					break;
+				value = (value * 10) + c.digitValue();
+			}
+			values.push_back(value);
+		}
+		return values;
+	};
+
+	const QList<int> left = components(lhs);
+	const QList<int> right = components(rhs);
+	const qsizetype count = qMax(left.size(), right.size());
+	for (qsizetype i = 0; i < count; i++)
+	{
+		const int l = (i < left.size()) ? left.at(i) : 0;
+		const int r = (i < right.size()) ? right.at(i) : 0;
+		if (l != r)
+			return (l < r) ? -1 : 1;
+	}
+	return 0;
+}
 
 AutoUpdaterDialog::AutoUpdaterDialog(QWidget* parent /* = nullptr */)
 	: QDialog(parent)
@@ -98,26 +136,20 @@ AutoUpdaterDialog::~AutoUpdaterDialog() = default;
 
 bool AutoUpdaterDialog::isSupported()
 {
-	// Litsx2 does not publish an update feed (the upstream update API and its release
-	// manifest do not exist for this fork), so the in-app updater cannot check for or
-	// download releases. Updates are published as regular GitHub releases and are
-	// installed manually from the releases page.
-	return false;
+	// Every release publishes the portable package, so checking for updates is
+	// always possible. Updates are not installed in place: the package is a plain
+	// zip without the updater helper, so the download is handed to the browser.
+	return true;
 }
 
 QStringList AutoUpdaterDialog::getTagList()
 {
-	if (!isSupported())
-		return QStringList();
-
+	// A single channel: the releases published on GitHub.
 	return QStringList(std::begin(UPDATE_TAGS), std::end(UPDATE_TAGS));
 }
 
 std::string AutoUpdaterDialog::getDefaultTag()
 {
-	if (!isSupported())
-		return {};
-
 	return DEFAULT_UPDATER_CHANNEL;
 }
 
@@ -134,15 +166,7 @@ QString AutoUpdaterDialog::getCurrentVersionDate()
 QString AutoUpdaterDialog::getCurrentVersionLocalDate()
 {
 	QDateTime t = QDateTime::fromString(getCurrentVersionDate() + " +0000", QStringLiteral("ddd MMM d HH:mm:ss yyyy tt"));
-	return QLocale::system().toString(t.toLocalTime(), QLocale::LongFormat);
-}
-
-QString AutoUpdaterDialog::getCurrentUpdateTag() const
-{
-	if (!isSupported())
-		return QString();
-
-	return QString::fromStdString(Host::GetBaseStringSettingValue("AutoUpdater", "UpdateTag", DEFAULT_UPDATER_CHANNEL));
+	return QtHost::GetCurrentLocale().toString(t.toLocalTime(), QLocale::LongFormat);
 }
 
 void AutoUpdaterDialog::reportError(const char* msg, ...)
@@ -195,343 +219,105 @@ void AutoUpdaterDialog::queueUpdateCheck(bool display_message)
 {
 	m_display_messages = display_message;
 
-	if (isSupported())
-	{
-		if (!ensureHttpReady())
-		{
-			emit updateCheckCompleted();
-			return;
-		}
-
-		m_http->CreateRequest(QStringLiteral(LATEST_RELEASE_URL).arg(getCurrentUpdateTag()).toStdString(),
-			std::bind(&AutoUpdaterDialog::getLatestReleaseComplete, this, std::placeholders::_1, std::placeholders::_3));
-	}
-	else
+	if (!ensureHttpReady())
 	{
 		emit updateCheckCompleted();
+		return;
 	}
+
+	m_http->CreateRequest(QStringLiteral(LATEST_RELEASE_URL).toStdString(),
+		std::bind(&AutoUpdaterDialog::getLatestReleaseComplete, this, std::placeholders::_1, std::placeholders::_3));
 }
 
 void AutoUpdaterDialog::getLatestReleaseComplete(s32 status_code, std::vector<u8> data)
 {
-#ifdef _M_X86
-	// should already be initialized, but just in case this somehow runs before the CPU thread starts setting up...
-	cpuinfo_initialize();
-#endif
-
-	if (!isSupported())
+	if (status_code == 404) // not found: no release has been published yet
+	{
+		reportError("This repository has no published release yet");
+		emit updateCheckCompleted();
 		return;
-
-	bool found_update_info = false;
-
-	if (status_code == HTTPDownloader::HTTP_STATUS_OK)
-	{
-		QJsonParseError parse_error;
-		QJsonDocument doc(QJsonDocument::fromJson(QByteArray(reinterpret_cast<const char*>(data.data()), data.size()), &parse_error));
-		if (doc.isObject())
-		{
-			const QJsonObject doc_object(doc.object());
-			const QJsonArray data_array(doc_object["data"].toArray());
-			if (!data_array.isEmpty())
-			{
-				// just take the first one, that's all we requested anyway
-				const QJsonObject data_object(data_array.first().toObject());
-				const QJsonObject assets_object(data_object["assets"].toObject());
-				const QJsonArray platform_array(assets_object[UPDATE_PLATFORM_STR].toArray());
-				if (!platform_array.isEmpty())
-				{
-					QJsonObject best_asset;
-					int best_asset_score = 0;
-
-					// search for usable files
-					for (const QJsonValue& asset_value : platform_array)
-					{
-						const QJsonObject asset_object(asset_value.toObject());
-						const QJsonArray additional_tags_array(asset_object["additionalTags"].toArray());
-						bool is_symbols = false;
-						bool is_installer = false;
-						bool is_avx2 = false;
-						bool is_sse4 = false;
-						bool is_perfect_match = false;
-						for (const QJsonValue& additional_tag : additional_tags_array)
-						{
-							const QString additional_tag_str(additional_tag.toString());
-							if (additional_tag_str == QStringLiteral("symbols"))
-							{
-								// we're not interested in symbols downloads
-								is_symbols = true;
-								break;
-							}
-							if (additional_tag_str == QStringLiteral("installer"))
-							{
-								// we're not interested in installer download
-								is_installer = true;
-								break;
-							}
-							else if (additional_tag_str == QStringLiteral("SSE4"))
-							{
-								is_sse4 = true;
-							}
-							else if (additional_tag_str == QStringLiteral("AVX2"))
-							{
-								is_avx2 = true;
-							}
-#ifdef UPDATE_ADDITIONAL_TAGS
-							if (additional_tag_str == QStringLiteral(UPDATE_ADDITIONAL_TAGS))
-							{
-								// Found the same variant as what's currently running!  But keep checking in case it's symbols.
-								is_perfect_match = true;
-							}
-#endif
-						}
-
-						if (is_symbols)
-						{
-							// skip this asset
-							continue;
-						}
-
-						if (is_installer)
-						{
-							// skip this asset
-							continue;
-						}
-#ifdef _M_X86
-						if (is_avx2 && cpuinfo_has_x86_avx2())
-						{
-							// skip this asset
-							continue;
-						}
-#endif
-
-						int score;
-						if (is_perfect_match)
-							score = 4; // #1 choice is the one matching this binary
-						else if (is_avx2)
-							score = 3; // Prefer AVX2 over SSE4 (support test was done above)
-						else if (is_sse4)
-							score = 2; // Prefer SSE4 over one with no tags at all
-						else
-							score = 1; // Multi-ISA builds will have no tags, they'll only get picked because they're the only available build
-
-						if (score > best_asset_score)
-						{
-							best_asset = std::move(asset_object);
-							best_asset_score = score;
-						}
-					}
-
-					if (best_asset_score == 0)
-					{
-						reportError("no matching assets found");
-					}
-					else
-					{
-						m_latest_version = data_object["version"].toString();
-						m_latest_version_timestamp = QDateTime::fromString(data_object["publishedAt"].toString(), QStringLiteral("yyyy-MM-ddThh:mm:ss.zzzt"));
-						m_download_url = best_asset["url"].toString();
-						m_download_size = best_asset["size"].toInt();
-						found_update_info = true;
-					}
-				}
-				else
-				{
-					reportError("platform not found in assets array");
-				}
-			}
-			else
-			{
-				reportError("data is not an array");
-			}
-		}
-		else
-		{
-			reportError("JSON is not an object");
-		}
-	}
-	else
-	{
-		reportError("Failed to download latest release info: %d", status_code);
 	}
 
-	if (found_update_info)
-		checkIfUpdateNeeded();
+	if (status_code != HTTPDownloader::HTTP_STATUS_OK)
+	{
+		reportError("Failed to download the latest release information: %d", status_code);
+		emit updateCheckCompleted();
+		return;
+	}
 
+	QJsonParseError parse_error;
+	const QJsonDocument doc(QJsonDocument::fromJson(QByteArray(reinterpret_cast<const char*>(data.data()), data.size()), &parse_error));
+	if (!doc.isObject())
+	{
+		reportError("The latest release information is not a JSON object");
+		emit updateCheckCompleted();
+		return;
+	}
+
+	const QJsonObject release(doc.object());
+	m_latest_version = release[QStringLiteral("tag_name")].toString();
+	m_release_url = release[QStringLiteral("html_url")].toString();
+	m_latest_version_timestamp = QDateTime::fromString(release[QStringLiteral("published_at")].toString(), Qt::ISODate);
+	m_release_notes = release[QStringLiteral("body")].toString();
+
+	if (m_latest_version.isEmpty())
+	{
+		reportError("The latest release has no version tag");
+		emit updateCheckCompleted();
+		return;
+	}
+
+	// The portable package is the only file this fork publishes; the release page is
+	// used when a release does not carry it.
+	m_download_url.clear();
+	m_download_size = 0;
+	for (const QJsonValue& asset_value : release[QStringLiteral("assets")].toArray())
+	{
+		const QJsonObject asset(asset_value.toObject());
+		if (asset[QStringLiteral("name")].toString() == QStringLiteral(PORTABLE_ASSET_NAME))
+		{
+			m_download_url = asset[QStringLiteral("browser_download_url")].toString();
+			m_download_size = asset[QStringLiteral("size")].toInt();
+			break;
+		}
+	}
+
+	checkIfUpdateNeeded();
 	emit updateCheckCompleted();
-}
-
-void AutoUpdaterDialog::queueGetChanges()
-{
-	if (!isSupported() || !ensureHttpReady())
-		return;
-
-	m_http->CreateRequest(QStringLiteral(CHANGES_URL).arg(BuildVersion::GitHash).arg(m_latest_version).toStdString(),
-		std::bind(&AutoUpdaterDialog::getChangesComplete, this, std::placeholders::_1, std::placeholders::_3));
-}
-
-void AutoUpdaterDialog::getChangesComplete(s32 status_code, std::vector<u8> data)
-{
-	if (!isSupported())
-	{
-		m_ui.downloadAndInstall->setEnabled(true);
-		return;
-	}
-
-	if (status_code == HTTPDownloader::HTTP_STATUS_OK)
-	{
-		QJsonParseError parse_error;
-		QJsonDocument doc(QJsonDocument::fromJson(QByteArray(reinterpret_cast<const char*>(data.data()), data.size()), &parse_error));
-		if (doc.isObject())
-		{
-			const QJsonObject doc_object(doc.object());
-
-			QString changes_html = tr("<h2>Changes:</h2>");
-			changes_html += QStringLiteral("<ul>");
-
-			const QJsonArray commits(doc_object["commits"].toArray());
-			bool update_will_break_save_states = false;
-			bool update_increases_settings_version = false;
-
-			for (const QJsonValue& commit : commits)
-			{
-				const QJsonObject commit_obj(commit["commit"].toObject());
-
-				QString message = commit_obj["message"].toString();
-				QString author = commit_obj["author"].toObject()["name"].toString();
-
-				if (message.contains(QStringLiteral("[SAVEVERSION+]")))
-					update_will_break_save_states = true;
-
-				if (message.contains(QStringLiteral("[SETTINGSVERSION+]")))
-					update_increases_settings_version = true;
-
-				const int first_line_terminator = message.indexOf('\n');
-				if (first_line_terminator >= 0)
-					message.remove(first_line_terminator, message.size() - first_line_terminator);
-				if (!message.isEmpty())
-				{
-					changes_html +=
-						QStringLiteral("<li>%1 <i>(%2)</i></li>").arg(message.toHtmlEscaped()).arg(author.toHtmlEscaped());
-				}
-			}
-
-			changes_html += "</ul>";
-
-			if (update_will_break_save_states)
-			{
-				changes_html.prepend(tr("<h2>Save State Warning</h2><p>Installing this update will make your save states "
-										"<b>incompatible</b>. Please ensure you have saved your games to a Memory Card "
-										"before installing this update or you will lose progress.</p>"));
-
-				m_update_will_break_save_states = true;
-			}
-
-			if (update_increases_settings_version)
-			{
-				changes_html.prepend(
-					tr("<h2>Settings Warning</h2><p>Installing this update will reset your program configuration. Please note "
-					   "that you will have to reconfigure your settings after this update.</p>"));
-			}
-			m_ui.updateNotes->setText(changes_html);
-		}
-		else
-		{
-			reportError("Change list JSON is not an object");
-		}
-	}
-	else
-	{
-		reportError("Failed to download change list: %d", status_code);
-	}
-
-	m_ui.downloadAndInstall->setEnabled(true);
 }
 
 void AutoUpdaterDialog::downloadUpdateClicked()
 {
-	if (m_update_will_break_save_states)
+	// The release page is opened instead of running the in-place updater: the package
+	// is a plain zip, so the user unpacks it where the current install lives.
+	const QString url = m_release_url.isEmpty() ? m_download_url : m_release_url;
+	if (url.isEmpty())
 	{
-		QMessageBox msgbox;
-		msgbox.setIcon(QMessageBox::Critical);
-		msgbox.setWindowModality(Qt::ApplicationModal);
-		msgbox.setWindowIcon(QtHost::GetAppIcon());
-		msgbox.setWindowTitle(tr("Savestate Warning"));
-		msgbox.setText(tr("<h1>WARNING</h1><p style='font-size:12pt;'>Installing this update will make your <b>save states incompatible</b>, <i>be sure to save any progress to your memory cards before proceeding</i>.</p><p>Do you wish to continue?</p>"));
-		msgbox.addButton(QMessageBox::Yes);
-		msgbox.addButton(QMessageBox::No);
-		msgbox.setDefaultButton(QMessageBox::No);
-		// This makes the box wider, for some reason sizing boxes in Qt is hard - Source: The internet.
-		QSpacerItem* horizontalSpacer = new QSpacerItem(500, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
-		QGridLayout* layout = (QGridLayout*)msgbox.layout();
-		layout->addItem(horizontalSpacer, layout->rowCount(), 0, 1, layout->columnCount());
-		if (msgbox.exec() != QMessageBox::Yes)
-			return;
+		reportError("The latest release has no download location");
+		return;
 	}
 
-	m_display_messages = true;
-
-	std::optional<bool> download_result;
-	QtModalProgressCallback progress(this);
-	progress.SetTitle(tr("Automatic Updater").toUtf8().constData());
-	progress.SetStatusText(tr("Downloading %1...").arg(m_latest_version).toUtf8().constData());
-	progress.GetDialog().setWindowIcon(windowIcon());
-	progress.SetCancellable(true);
-
-	m_http->CreateRequest(
-		m_download_url.toStdString(),
-		[this, &download_result, &progress](s32 status_code, const std::string&, std::vector<u8> data) {
-			if (status_code == HTTPDownloader::HTTP_STATUS_CANCELLED)
-				return;
-
-			if (status_code != HTTPDownloader::HTTP_STATUS_OK)
-			{
-				reportError("Download failed: %d", status_code);
-				download_result = false;
-				return;
-			}
-
-			if (data.empty())
-			{
-				reportError("Download failed: Update is empty");
-				download_result = false;
-				return;
-			}
-
-			download_result = processUpdate(data, progress.GetDialog());
-		},
-		&progress);
-
-
-	// Since we're going to block, don't allow the timer to poll, otherwise the progress callback can cause the timer to
-	// run, and recursively poll again.
-	m_http_poll_timer->stop();
-
-	// Block until completion.
-	while (m_http->HasAnyRequests())
-	{
-		QApplication::processEvents(QEventLoop::AllEvents, HTTP_POLL_INTERVAL);
-		m_http->PollRequests();
-	}
-
-	if (download_result.value_or(false))
-	{
-		// updater started. since we're a modal on the main window, we have to queue this.
-		QMetaObject::invokeMethod(g_main_window, "requestExit", Qt::QueuedConnection, Q_ARG(bool, true));
-		done(0);
-	}
-
-	// download error or cancelled
+	QtUtils::OpenURL(this, url);
+	done(0);
 }
 
 void AutoUpdaterDialog::checkIfUpdateNeeded()
 {
+	const QString current_version = getCurrentVersion();
 	const QString last_checked_version(
 		QString::fromStdString(Host::GetBaseStringSettingValue("AutoUpdater", "LastVersion")));
 
-	Console.WriteLn(Color_StrongGreen, "Current version: %s", BuildVersion::GitTag);
+	Console.WriteLn(Color_StrongGreen, "Current version: %s", current_version.toUtf8().constData());
 	Console.WriteLn(Color_StrongYellow, "Latest version: %s", m_latest_version.toUtf8().constData());
 	Console.WriteLn(Color_StrongOrange, "Last checked version: %s", last_checked_version.toUtf8().constData());
-	if (m_latest_version == BuildVersion::GitTag || m_latest_version == last_checked_version)
+
+	if (current_version.isEmpty())
+	{
+		Console.WriteLn(Color_StrongOrange, "This build has no version tag, not comparing it against the latest release");
+		return;
+	}
+
+	if (CompareVersions(m_latest_version, current_version) <= 0 || m_latest_version == last_checked_version)
 	{
 		Console.WriteLn(Color_StrongGreen, "No update needed.");
 
@@ -546,9 +332,8 @@ void AutoUpdaterDialog::checkIfUpdateNeeded()
 
 	Console.WriteLn(Color_StrongRed, "Update needed.");
 
-	// Don't show the dialog if a game started while the update info was downloading. Some people have
-	// really slow connections, apparently. If we're a manual triggered update check, then display
-	// regardless. This will fall through and signal main to delete us.
+	// Don't show the dialog if a game started while the release information was
+	// downloading. A manual check still displays it.
 	if (!m_display_messages &&
 		(QtHost::IsVMValid() || (g_emu_thread->isRunningFullscreenUI() && g_emu_thread->isFullscreen())))
 	{
@@ -556,11 +341,20 @@ void AutoUpdaterDialog::checkIfUpdateNeeded()
 		return;
 	}
 
-	m_ui.currentVersion->setText(tr("Current Version: %1 (%2)").arg(getCurrentVersion()).arg(getCurrentVersionLocalDate()));
-	m_ui.newVersion->setText(tr("New Version: %1 (%2)").arg(m_latest_version).arg(QLocale::system().toString(m_latest_version_timestamp.toLocalTime(), QLocale::LongFormat)));
-	m_ui.downloadSize->setText(tr("Download Size: %1 MB").arg(static_cast<double>(m_download_size) / 1048576.0, 0, 'f', 2));
-	m_ui.updateNotes->setText(tr("Loading..."));
-	queueGetChanges();
+	m_ui.currentVersion->setText(tr("Current Version: %1 (%2)").arg(current_version).arg(getCurrentVersionLocalDate()));
+	m_ui.newVersion->setText(tr("New Version: %1 (%2)").arg(m_latest_version).arg(QtHost::GetCurrentLocale().toString(m_latest_version_timestamp.toLocalTime(), QLocale::LongFormat)));
+	if (m_download_size > 0)
+		m_ui.downloadSize->setText(tr("Download Size: %1 MB").arg(static_cast<double>(m_download_size) / 1048576.0, 0, 'f', 2));
+	else
+		m_ui.downloadSize->hide();
+
+	// Release bodies are written in Markdown, which QTextBrowser can render.
+	if (m_release_notes.isEmpty())
+		m_ui.updateNotes->clear();
+	else
+		m_ui.updateNotes->setMarkdown(m_release_notes);
+
+	m_ui.downloadAndInstall->setEnabled(true);
 
 	// We have to defer this, because it comes back through the timer/HTTP callback...
 	QMetaObject::invokeMethod(this, "exec", Qt::QueuedConnection);
