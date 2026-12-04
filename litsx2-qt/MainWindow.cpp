@@ -115,7 +115,7 @@ static quint32 s_current_disc_crc;
 static quint32 s_current_running_crc;
 
 static constexpr const char* CONTROLLER_TESTER_URL =
-	"https://github.com/litus007/tools/releases/download/tests%2Fpad/padtest_ps2.elf";
+	"https://raw.githubusercontent.com/litus007/litsx2/master/bin/resources/padtest_ps2.elf";
 
 static bool s_record_on_start = false;
 static QString s_path_to_recording_for_record_on_start;
