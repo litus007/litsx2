@@ -1,7 +1,7 @@
 <!-- PDF METADATA STARTS ---
 title: "Litsx2 Frequently Asked Questions"
 date: "2021"
-footer-left: "[Document Source](https://github.com/Litsx2/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/LITSX2_FAQ.md)"
+footer-left: "[Document Source](https://github.com/litus007/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/LITSX2_FAQ.md)"
 urlcolor: "cyan"
 ... PDF METADATA ENDS -->
 
@@ -18,9 +18,9 @@ PCSX2 is free and open-source, licensed under the GNU General Public License v3.
 ### Question 3: How can I help the project?
 There are a number of ways to help the project, whether it be bug reporting, game patching, or even writing code for the emulator itself. Some examples:
 
-*   Want to make changes to emulator code? [Check out the issue tracker](https://github.com/Litsx2/litsx2/issues), or [fork the Litsx2 repository and work on your own ideas](https://github.com/Litsx2/litsx2).
+*   Want to make changes to emulator code? [Check out the issue tracker](https://github.com/litus007/litsx2/issues), or [fork the Litsx2 repository and work on your own ideas](https://github.com/litus007/litsx2).
 *   Want to patch games? [Check out the cheats and patches forum thread for inspiration](https://github.com/litus007/litsx2/discussions). There are other threads to find as well, [such as those dedicated to 60 FPS patches](https://github.com/litus007/litsx2/discussions) or [widescreen patches](https://github.com/litus007/litsx2/discussions).
-*   Want to report bugs you have discovered in your games? Head over to [the Bug Reporting section of the Litsx2 forums](https://github.com/litus007/litsx2/discussions), to [the Litsx2 Discord](https://github.com/litus007/litsx2/discussions), or to [the GitHub issues section](https://github.com/Litsx2/litsx2/issues). Also check out our [Issue reporting guide](https://github.com/litus007/litsx2) for information on how to better report issues to us.
+*   Want to report bugs you have discovered in your games? Head over to [the Bug Reporting section of the Litsx2 forums](https://github.com/litus007/litsx2/discussions), to [the Litsx2 Discord](https://github.com/litus007/litsx2/discussions), or to [the GitHub issues section](https://github.com/litus007/litsx2/issues). Also check out our [Issue reporting guide](https://github.com/litus007/litsx2) for information on how to better report issues to us.
 *   Want to update us on the compatibility of your games? [Take a look at the Public Compatibility List on the Litsx2 forums](https://github.com/litus007/litsx2/discussions)
 *   Want to improve the Litsx2 wiki? [Here is how to contribute](https://github.com/litus007/litsx2/wiki)
 

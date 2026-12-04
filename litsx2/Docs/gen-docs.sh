@@ -2,7 +2,7 @@
 
 ### Retrieve the latest git tag
 ### - Assumes atleast git 2.18
-LATEST_SEMVER=$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags https://github.com/Litsx2/litsx2.git 'v*[0-9].*[0-9].*[0-9]' | tail --lines=1 | cut --delimiter='/' --fields=3)
+LATEST_SEMVER=$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags https://github.com/litus007/litsx2.git 'v*[0-9].*[0-9].*[0-9]' | tail --lines=1 | cut --delimiter='/' --fields=3)
 
 OUT_DIR=${OUT_DIR:-"../../bin/docs"}
 GIT_TAG_PATTERN="{LATEST-GIT-TAG}"

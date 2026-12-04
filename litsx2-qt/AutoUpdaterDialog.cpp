@@ -63,8 +63,9 @@ static constexpr u32 HTTP_POLL_INTERVAL = 10;
 #define UPDATE_ADDITIONAL_TAGS "SSE4"
 #endif
 
-#define LATEST_RELEASE_URL "https://api.github.com/litus007/litsx2/v1/%1Releases?pageSize=1"
-#define CHANGES_URL "https://api.github.com/repos/Litsx2/litsx2/compare/%1...%2"
+// Not reachable while isSupported() returns false for Litsx2; kept so the dialog stays buildable.
+#define LATEST_RELEASE_URL "https://api.github.com/repos/litus007/litsx2/releases?per_page=1"
+#define CHANGES_URL "https://api.github.com/repos/litus007/litsx2/compare/%1...%2"
 
 // Available release channels.
 static const char* UPDATE_TAGS[] = {"stable", "nightly"};
@@ -97,26 +98,11 @@ AutoUpdaterDialog::~AutoUpdaterDialog() = default;
 
 bool AutoUpdaterDialog::isSupported()
 {
-	// Logic to detect whether we can use the auto updater.
-	// We use tagged commit, because this gets set on nightly builds.
-	if (!BuildVersion::GitTaggedCommit)
-		return false;
-
-#ifdef __linux__
-	// For Linux, we need to check whether we're running from the appimage.
-	if (!std::getenv("APPIMAGE"))
-	{
-		Console.Warning("We're a tagged commit, but not running from an AppImage. Disabling automatic updater.");
-		return false;
-	}
-
-	return true;
-#elif defined(_WIN32) || defined(__APPLE__)
-	// Windows, MacOS - always supported.
-	return true;
-#else
+	// Litsx2 does not publish an update feed (the upstream update API and its release
+	// manifest do not exist for this fork), so the in-app updater cannot check for or
+	// download releases. Updates are published as regular GitHub releases and are
+	// installed manually from the releases page.
 	return false;
-#endif
 }
 
 QStringList AutoUpdaterDialog::getTagList()

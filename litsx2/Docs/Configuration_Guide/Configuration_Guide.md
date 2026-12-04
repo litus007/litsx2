@@ -1,7 +1,7 @@
 <!-- PDF METADATA STARTS ---
 title: "Litsx2 - Configuration Guide"
 date: "2020"
-footer-left: "[Document Source](https://github.com/Litsx2/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/Configuration_Guide/Configuration_Guide.md)"
+footer-left: "[Document Source](https://github.com/litus007/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/Configuration_Guide/Configuration_Guide.md)"
 urlcolor: "cyan"
 ... PDF METADATA ENDS -->
 

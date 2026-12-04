@@ -8046,7 +8046,7 @@ Comprova el teu nom d'usuari i contrasenya i torna a intentar-ho.</translation>
     <message>
       <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6365"/>
       <source>Direct3D 11 (Legacy)</source>
-      <translation>Direct3D 11 (Legacy)</translation>
+      <translation>Direct3D 11 (obsolet)</translation>
     </message>
     <message>
       <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6370"/>

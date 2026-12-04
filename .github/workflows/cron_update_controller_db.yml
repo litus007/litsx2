@@ -6,7 +6,7 @@ on:
 
 jobs:
   update-controller-db:
-    if: github.repository == 'Litsx2/litsx2'
+    if: github.repository == 'litus007/litsx2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

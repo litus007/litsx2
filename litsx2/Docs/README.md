@@ -7,7 +7,7 @@ Litsx2 is a Playstation 2 emulator for Windows, Linux and Mac.  The project has 
 For information on how to set up the emulator, please see our [basic setup](https://github.com/litus007/litsx2) guide.
 
 ## Contributing
-Pull requests are welcome and can be submitted at our [GitHub page](https://github.com/Litsx2/litsx2/)
+Pull requests are welcome and can be submitted at our [GitHub page](https://github.com/litus007/litsx2/)
 
 Please make sure to follow our coding style guide and fill out the pull request forms with the appropriate information.
 

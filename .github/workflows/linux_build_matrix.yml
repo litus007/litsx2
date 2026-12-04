@@ -11,7 +11,7 @@ on:
 jobs:
   build_linux_qt:
     name: "AppImage"
-    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'litus007/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/linux_build_qt.yml
     with:
       jobName: "AppImage Build"
@@ -22,7 +22,7 @@ jobs:
     secrets: inherit
   build_linux_debug:
     name: "Debug"
-    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'litus007/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/linux_build_qt.yml
     with:
       jobName: "Debug Build"
@@ -34,7 +34,7 @@ jobs:
     secrets: inherit
   build_linux_flatpak:
     name: "Flatpak"
-    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'litus007/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/linux_build_flatpak.yml
     with:
       jobName: "Flatpak Build"

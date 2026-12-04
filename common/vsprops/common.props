@@ -45,7 +45,7 @@
       <UseStandardPreprocessor>true</UseStandardPreprocessor>
 
       <!-- SH 2/3 flashlight, explicitly set here don't change -->
-      <!-- https://github.com/Litsx2/litsx2/commit/16431653e4d92fda4069031897e24fbe4688d36a -->
+      <!-- https://github.com/litus007/litsx2/commit/16431653e4d92fda4069031897e24fbe4688d36a -->
       <FloatingPointModel>Precise</FloatingPointModel>
 
       <!-- MSVC automatically adds __AVX__ and __AVX2__ appropriately -->

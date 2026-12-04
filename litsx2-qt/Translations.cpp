@@ -213,7 +213,9 @@ void QtHost::InstallTranslator(QWidget* dialog_parent)
 
 const char* QtHost::GetDefaultLanguage()
 {
-	return "system";
+	// Litsx2 is a Catalan build: Catalan is the default interface language, and the
+	// system language can still be chosen from the language selector.
+	return "ca-ES";
 }
 
 s32 Host::Internal::GetTranslatedStringImpl(

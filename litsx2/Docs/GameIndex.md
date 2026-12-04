@@ -1,7 +1,7 @@
 <!-- PDF METADATA STARTS ---
 title: "Litsx2 - GameDB Documentation"
 date: "2024"
-footer-left: "[Document Source](https://github.com/Litsx2/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/GameIndex.md)"
+footer-left: "[Document Source](https://github.com/litus007/litsx2/blob/{LATEST-GIT-TAG}/litsx2/Docs/GameIndex.md)"
 urlcolor: "cyan"
 ... PDF METADATA ENDS -->
 
@@ -310,6 +310,6 @@ If you use VSCode and you want it to properly lint the GameIndex.yaml file you s
 
 ```json
 "yaml.schemas": {
-  "https://raw.githubusercontent.com/Litsx2/litsx2/master/litsx2/Docs/gamedb-schema.json": "**/GameIndex.yaml",
+  "https://raw.githubusercontent.com/litus007/litsx2/master/litsx2/Docs/gamedb-schema.json": "**/GameIndex.yaml",
 },
 ```

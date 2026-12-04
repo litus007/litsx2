@@ -1819,7 +1819,7 @@ void recompileNextInstruction(bool delayslot, bool swapped_delay_slot)
 		}
 		// Check for branch in delay slot, new code by FlatOut.
 		// Gregory tested this in 2017 using the ps2autotests suite and remarked "So far we return 1 (even with this PR), and the HW 2.
-		// Original PR and discussion at https://github.com/Litsx2/litsx2/pull/1783 so we don't forget this information.
+		// Original PR and discussion at https://github.com/litus007/litsx2/pull/1783 so we don't forget this information.
 		if (check_branch_delay)
 		{
 			DevCon.Warning("Branch %x in delay slot!", cpuRegs.code);
@@ -1903,7 +1903,7 @@ void recompileNextInstruction(bool delayslot, bool swapped_delay_slot)
 
 				else if (COP2IsQOP(cpuRegs.code))
 				{
-					Console.Warning("Possible incorrect Q value used in COP2. If the game is broken, please report to https://github.com/litsx2/litsx2.");
+					Console.Warning("Possible incorrect Q value used in COP2. If the game is broken, please report to https://github.com/litus007/litsx2.");
 					for (u32 i = s_pCurBlockEx->startpc; i < s_nEndBlock; i += 4)
 					{
 						std::string disasm = "";
@@ -1929,7 +1929,7 @@ void recompileNextInstruction(bool delayslot, bool swapped_delay_slot)
 					if ((_Rd_ == 16 && s & 1) || (_Rd_ == 17 && s & 2) || (_Rd_ == 18 && s & 4))
 					{
 						std::string disasm;
-						Console.Warning("Possible old value used in COP2 code. If the game is broken, please report to https://github.com/litsx2/litsx2.");
+						Console.Warning("Possible old value used in COP2 code. If the game is broken, please report to https://github.com/litus007/litsx2.");
 						for (u32 i = s_pCurBlockEx->startpc; i < s_nEndBlock; i += 4)
 						{
 							disasm = "";

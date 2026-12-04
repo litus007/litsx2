@@ -59,7 +59,7 @@
 
 static constexpr u32 SETTINGS_SAVE_DELAY = 1000;
 static constexpr const char* RUNTIME_RESOURCES_URL =
-	"https://github.com/Litsx2/litsx2-windows-dependencies/releases/download/runtime-resources/";
+	"https://github.com/litus007/litsx2-windows-dependencies/releases/download/runtime-resources/";
 
 EmuThread* g_emu_thread = nullptr;
 

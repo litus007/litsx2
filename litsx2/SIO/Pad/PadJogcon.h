@@ -26,7 +26,7 @@ public:
 		PAD_R2, // R2 button
 
 		// This workaround is necessary because InputRecorder doesn't support custom Pads beside DS2:
-		// https://github.com/Litsx2/litsx2/blob/ded55635c105c547756f5369b998297f602ada2f/litsx2/Recording/PadData.cpp#L42-L61
+		// https://github.com/litus007/litsx2/blob/ded55635c105c547756f5369b998297f602ada2f/litsx2/Recording/PadData.cpp#L42-L61
 		// We need to consider and avoid the DS2's indexes that aren't saved in InputRecorder
 		// and we also have to use DS2's analog indexes for our analog axes.
 		PADDING1, PADDING2, PADDING3, PADDING4,

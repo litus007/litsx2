@@ -11,7 +11,7 @@ on:
 jobs:
   build_macos_qt:
     name: "Defaults"
-    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'litus007/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/macos_build.yml
     with:
       jobName: "MacOS Build"
@@ -20,7 +20,7 @@ jobs:
     secrets: inherit
   build_macos_qt_arm:
     name: "arm64"
-    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'litus007/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/macos_build.yml
     with:
       jobName: "MacOS arm64 Build"
