@@ -48,17 +48,14 @@ $ExeName = 'litsx2.exe'
 $ZipName = 'Litsx2-portable.zip'
 $ChecksumName = 'SHA256SUMS'
 
-# Everything that makes up the portable package, relative to BinDir.
-$IncludeFiles = @($ExeName, '*.dll')
+# Everything that makes up the portable package, relative to BinDir. The Qt
+# plugins are installed into QtPlugins and located through qt.conf, which is
+# the layout the Windows build produces.
+$IncludeFiles = @($ExeName, '*.dll', 'qt.conf')
 $IncludeDirs = @(
-    'generic',
-    'iconengines',
-    'imageformats',
-    'networkinformation',
-    'platforms',
+    'D3D12',
+    'QtPlugins',
     'resources',
-    'styles',
-    'tls',
     'translations'
 )
 
@@ -124,13 +121,15 @@ if ($MissingDirs.Count -gt 0) {
 
 # Same marker file the emulator looks for at startup: with it present, the
 # configuration, memory cards and save states stay next to the executable.
+# It must stay empty: the emulator appends the file's content to the program
+# directory to build its data root, so any text in it becomes a subdirectory.
 $MarkerPath = Join-Path $Staging 'portable.txt'
 $MarkerSource = Join-Path $BinDir 'portable.txt'
 if (Test-Path -LiteralPath $MarkerSource -PathType Leaf) {
     Copy-Item -LiteralPath $MarkerSource -Destination $MarkerPath
 }
 else {
-    Set-Content -LiteralPath $MarkerPath -Value 'Litsx2 portable mode. Settings, memory cards and save states are stored in this folder.' -Encoding ASCII
+    New-Item -ItemType File -Path $MarkerPath -Force | Out-Null
 }
 $CopiedNames.Add('portable.txt')
 
