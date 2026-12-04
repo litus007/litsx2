@@ -86,6 +86,12 @@ if (-not (Test-Path -LiteralPath (Join-Path $BinDir $ExeName) -PathType Leaf)) {
     Fail "$ExeName not found in $BinDir (build and install first)"
 }
 
+# OutDir may be relative (the release workflow passes "-OutDir dist"). Resolve it
+# before anything is written, so the zip entry names are cut from full paths.
+if (-not [System.IO.Path]::IsPathRooted($OutDir)) {
+    $OutDir = [System.IO.Path]::GetFullPath((Join-Path (Get-Location).ProviderPath $OutDir))
+}
+
 $Staging = Join-Path $OutDir $PackageName
 if (Test-Path -LiteralPath $Staging) {
     Remove-Item -LiteralPath $Staging -Recurse -Force
@@ -178,11 +184,15 @@ if (Test-Path -LiteralPath $ZipPath) { Remove-Item -LiteralPath $ZipPath -Force 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$StagingPrefix = $Staging.TrimEnd('\') + '\'
+$StagingRoot = (Resolve-Path -LiteralPath $Staging).ProviderPath
+$StagingPrefix = $StagingRoot.TrimEnd('\') + '\'
 $Archive = [System.IO.Compression.ZipFile]::Open($ZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
     $files = @(Get-ChildItem -LiteralPath $Staging -Recurse -File | Sort-Object -Property FullName)
     foreach ($file in $files) {
+        if (-not $file.FullName.StartsWith($StagingPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            Fail "unexpected file outside the staging folder: $($file.FullName)"
+        }
         $relative = $file.FullName.Substring($StagingPrefix.Length).Replace('\', '/')
         [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
             $Archive, $file.FullName, "$PackageName/$relative", [System.IO.Compression.CompressionLevel]::Optimal)
