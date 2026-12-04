@@ -1,5 +1,9 @@
 <RCC>
 	<qresource>
+		<file>icons/AppIcon16.png</file>
+		<file>icons/AppIcon24.png</file>
+		<file>icons/AppIcon32.png</file>
+		<file>icons/AppIcon48.png</file>
 		<file>icons/AppIcon64.png</file>
 		<file>icons/black/index.theme</file>
 		<file>icons/black/svg/arrow-up-line.svg</file>

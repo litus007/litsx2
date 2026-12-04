@@ -1564,7 +1564,15 @@ QString QtHost::GetAppConfigSuffix()
 
 QIcon QtHost::GetAppIcon()
 {
-	return QIcon(QStringLiteral(":/icons/AppIcon64.png"));
+	// Register every size we ship: the simplified mark stays legible at 16/24px, whereas Qt would
+	// otherwise scale a single large pixmap down and turn the logo into an unreadable blob.
+	QIcon icon;
+	for (const char* path : {":/icons/AppIcon16.png", ":/icons/AppIcon24.png", ":/icons/AppIcon32.png",
+			 ":/icons/AppIcon48.png", ":/icons/AppIcon64.png"})
+	{
+		icon.addFile(QString::fromLatin1(path));
+	}
+	return icon;
 }
 
 QString QtHost::GetResourcesBasePath()
