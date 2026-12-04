@@ -31,7 +31,7 @@ body:
           - Please try your game at native resolution before creating an issue.
           - If your bug is the result of upscaling please use the forums or discord for assistance with various upscaling workarounds. Additionally, the unofficial Litsx2 [Wiki](https://github.com/litus007/litsx2/wiki) often lists various fixes for upscaling issues.
         - We do **not** accept issues relating to Widescreen/no-interlace patches at this time.
-          - Any issues pertaining to Widescreen/no-interlace patches please forward them to the [patches repository](https://github.com/litus007/litsx2_patches). 
+          - Any issues pertaining to Widescreen/no-interlace patches please forward them to the [patches repository](https://github.com/PCSX2/pcsx2_patches). 
         - We do **not** accept issues pertaining to Linux builds other than the official AppImage and Flatpak.
           - Please contact your packager for support. We have no control over other builds, nor can we investigate any issues, and historically they have been known to be broken.
           - This includes pre-configured "distributions" such as EmuDeck, the "AUR", etc.
