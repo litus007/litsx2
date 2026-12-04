@@ -1,0 +1,93 @@
+# Builds the portable Windows package for a release tag and attaches it to that
+# tag's GitHub release.
+#
+# Push a tag (git push origin v0.1.0) or run this workflow manually from a tag
+# ref. The build comes from the tag commit, so the published binary always
+# matches the tagged source. The package itself is produced by
+# tools/package-portable.ps1, the same script used for local builds.
+
+name: Portable Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portable-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: "Tag check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a version tag
+        run: |
+          case "${GITHUB_REF}" in
+            refs/tags/v*) echo "Building release package for ${GITHUB_REF_NAME}" ;;
+            *) echo "::error::This workflow only runs on v* tags (got ${GITHUB_REF})."; exit 1 ;;
+          esac
+
+  deps:
+    name: "Windows dependencies"
+    needs: guard
+    uses: ./.github/workflows/windows_deps_build.yml
+
+  build:
+    name: "Windows build"
+    needs: deps
+    uses: ./.github/workflows/windows_build_qt.yml
+    with:
+      jobName: "Windows CMake"
+      artifactPrefixName: "Litsx2-windows-Qt-x64"
+      configuration: CMake
+      buildSystem: cmake
+      cmakeFlags: -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl
+      fetchTags: true
+      stableBuild: true
+      # The fork does not host a patches mirror; the upstream patch database is
+      # the same files the emulator would otherwise download at runtime.
+      patchesUrl: https://github.com/PCSX2/pcsx2_patches/releases/latest/download
+    secrets: inherit
+
+  package:
+    name: "Portable package"
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          pattern: "Litsx2-windows-Qt-x64*"
+          path: ci-artifacts
+
+      - name: Locate installed build
+        id: locate
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path ci-artifacts -Recurse -Filter litsx2.exe -File | Select-Object -First 1
+          if (-not $exe) { throw "litsx2.exe not found in the downloaded artifacts" }
+          "bin-dir=$($exe.Directory.FullName)" >> $env:GITHUB_OUTPUT
+
+      - name: Build portable package
+        shell: pwsh
+        run: ./tools/package-portable.ps1 -BinDir "${{ steps.locate.outputs.bin-dir }}" -OutDir dist
+
+      - name: Upload package to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes "Litsx2 $GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" dist/Litsx2-portable.zip dist/SHA256SUMS --clobber
+          gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[] | "\(.name) \(.size) bytes"'
