@@ -66,11 +66,11 @@ if (process.env.FLATHUB_FAILURE === undefined)
   // Publish Webhook
   embed = new MessageEmbed()
     .setColor('#FF8000')
-    .setTitle('New PCSX2 Nightly Build Available!')
-    .setDescription("To download the latest or previous builds, [visit the official downloads page](https://pcsx2.net/downloads/).")
+    .setTitle('New Litsx2 Nightly Build Available!')
+    .setDescription("To download the latest or previous builds, [visit the official downloads page](https://github.com/litus007/litsx2).")
     .addFields(
       { name: 'Version', value: releaseInfo.tag_name, inline: true },
-      { name: 'Installation Steps', value: '[See Here](https://pcsx2.net/docs/category/setup)', inline: true },
+      { name: 'Installation Steps', value: '[See Here](https://github.com/litus007/litsx2)', inline: true },
       { name: 'Included Changes', value: releaseInfo.body, inline: false }
     );
   console.log(embed);
@@ -81,7 +81,7 @@ else
 
   embed = new MessageEmbed()
     .setColor('#FF0000')
-    .setTitle('PCSX2 Failed to Build/Upload to FlatHub')
+    .setTitle('Litsx2 Failed to Build/Upload to FlatHub')
     .setDescription("Please check the latest Flathub build job to determine the root cause.")
   console.log(embed);
 }

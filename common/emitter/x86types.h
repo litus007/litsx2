@@ -5,7 +5,7 @@
 
 #include "common/Threading.h"
 #include "common/Assertions.h"
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 
 static const uint iREGCNT_XMM = 16;
 static const uint iREGCNT_GPR = 16;
@@ -67,7 +67,7 @@ namespace x86Emitter
 // when needed.  There's no point in using __emitline in these cases since the debugger
 // can't trace into single-line functions anyway.
 //
-#ifdef PCSX2_DEVBUILD
+#ifdef LITSX2_DEVBUILD
 #define __emitinline
 #else
 #define __emitinline __fi

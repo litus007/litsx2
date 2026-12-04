@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 
 #if defined(__APPLE__)
 #include <mach/semaphore.h>

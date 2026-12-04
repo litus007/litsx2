@@ -111,6 +111,6 @@ For more information see [NOTICES.txt](NOTICES.txt).
 - **[Godot Engine](https://github.com/godotengine/godot/)** - multi-platform 2D and 3D game engine. License: MIT.
 - **[The Forge](https://github.com/ConfettiFX/The-Forge)** - cross-platform rendering framework. Apache License 2.0.
 - **[Wicked Engine](https://github.com/turanszkij/WickedEngine)** - 3D engine with modern graphics
-- **[PCSX2](https://github.com/PCSX2/pcsx2)** - PlayStation 2 (PS2) emulator
+- **[Litsx2](https://github.com/Litsx2/litsx2)** - PlayStation 2 (PS2) emulator
 
 [Some other projects on GitHub](https://github.com/search?q=D3D12MemAlloc.h&type=Code) and some game development studios that use DX12 in their games.

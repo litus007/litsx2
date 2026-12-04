@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 
 #include <bit>
 #include <cstring>

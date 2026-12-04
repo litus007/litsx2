@@ -3,19 +3,19 @@
   <PropertyGroup Label="UserMacros">
     <QtBinaryOutputDir Condition="'$(Platform)'!='ARM64'">$(SolutionDir)bin\</QtBinaryOutputDir>
     <QtBinaryOutputDir Condition="'$(Platform)'=='ARM64'">$(SolutionDir)bin-arm64\</QtBinaryOutputDir>
-    <PCSX2QTDIRDefault Condition="'$(Platform)'=='x64'">$(SolutionDir)deps\</PCSX2QTDIRDefault>
-    <PCSX2QTDIRDefault Condition="'$(Platform)'=='ARM64'">$(SolutionDir)deps-arm64\</PCSX2QTDIRDefault>
-    <PCSX2QTDIR Condition="Exists('$(PCSX2QTDIRDefault)') And ('$(PCSX2QTDIR)'=='' Or !Exists('$(PCSX2QTDIR)'))">$(PCSX2QTDIRDefault)</PCSX2QTDIR>
-    <PCSX2QTDIR Condition="Exists('$(PCSX2QTDIR)') And !HasTrailingSlash('$(PCSX2QTDIR)')">$(PCSX2QTDIR)\</PCSX2QTDIR>
-    <PCSX2QTDIRHost>$(SolutionDir)deps\</PCSX2QTDIRHost>
+    <Litsx2QTDIRDefault Condition="'$(Platform)'=='x64'">$(SolutionDir)deps\</Litsx2QTDIRDefault>
+    <Litsx2QTDIRDefault Condition="'$(Platform)'=='ARM64'">$(SolutionDir)deps-arm64\</Litsx2QTDIRDefault>
+    <Litsx2QTDIR Condition="Exists('$(Litsx2QTDIRDefault)') And ('$(Litsx2QTDIR)'=='' Or !Exists('$(Litsx2QTDIR)'))">$(Litsx2QTDIRDefault)</Litsx2QTDIR>
+    <Litsx2QTDIR Condition="Exists('$(Litsx2QTDIR)') And !HasTrailingSlash('$(Litsx2QTDIR)')">$(Litsx2QTDIR)\</Litsx2QTDIR>
+    <Litsx2QTDIRHost>$(SolutionDir)deps\</Litsx2QTDIRHost>
     <QtDirValid>false</QtDirValid>
-    <QtDirValid Condition="Exists('$(PCSX2QTDIR)')">true</QtDirValid>
-    <QtIncludeDir>$(PCSX2QTDIR)include\</QtIncludeDir>
-    <QtLibDir>$(PCSX2QTDIR)lib\</QtLibDir>
-    <QtBinDir>$(PCSX2QTDIR)bin\</QtBinDir>
-    <QtHostBinDir>$(PCSX2QTDIRHost)bin\</QtHostBinDir>
-    <QtPluginsDir>$(PCSX2QTDIR)plugins\</QtPluginsDir>
-    <QtTranslationsDir>$(PCSX2QTDIR)translations\</QtTranslationsDir>
+    <QtDirValid Condition="Exists('$(Litsx2QTDIR)')">true</QtDirValid>
+    <QtIncludeDir>$(Litsx2QTDIR)include\</QtIncludeDir>
+    <QtLibDir>$(Litsx2QTDIR)lib\</QtLibDir>
+    <QtBinDir>$(Litsx2QTDIR)bin\</QtBinDir>
+    <QtHostBinDir>$(Litsx2QTDIRHost)bin\</QtHostBinDir>
+    <QtPluginsDir>$(Litsx2QTDIR)plugins\</QtPluginsDir>
+    <QtTranslationsDir>$(Litsx2QTDIR)translations\</QtTranslationsDir>
     <QtToolOutDir>$(IntDir)</QtToolOutDir>
     <QtMocOutPrefix>$(QtToolOutDir)moc_</QtMocOutPrefix>
     <QtTsOutDir>$(QtBinaryOutputDir)translations\</QtTsOutDir>
@@ -97,7 +97,7 @@
   <PropertyGroup>
     <MocDefines></MocDefines>
     <MocDefines Condition="!$(Configuration.Contains(Debug))">-DQT_NO_DEBUG -DNDEBUG $(MocDefines)</MocDefines>
-    <MocIncludes>-I"$(QtIncludeDir)." -I"$(SolutionDir)pcsx2" "-I$(SolutionDir)." -I.</MocIncludes>
+    <MocIncludes>-I"$(QtIncludeDir)." -I"$(SolutionDir)litsx2" "-I$(SolutionDir)." -I.</MocIncludes>
   </PropertyGroup>
   <Target Name="QtMoc"
     BeforeTargets="ClCompile"

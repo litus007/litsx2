@@ -1060,7 +1060,7 @@ static void rc_hash_initialize_iterator_bin(rc_hash_iterator_t* iterator, int da
     if (size > 32 * 1024 * 1024) {
       iterator->consoles[0] = RC_CONSOLE_3DO; /* 4DO supports directly opening the bin file */
       iterator->consoles[1] = RC_CONSOLE_PLAYSTATION; /* PCSX ReARMed supports directly opening the bin file*/
-      iterator->consoles[2] = RC_CONSOLE_PLAYSTATION_2; /* PCSX2 supports directly opening the bin file*/
+      iterator->consoles[2] = RC_CONSOLE_PLAYSTATION_2; /* Litsx2 supports directly opening the bin file*/
       iterator->consoles[3] = RC_CONSOLE_SEGA_CD; /* Genesis Plus GX supports directly opening the bin file*/
 
       /* fallback to megadrive which just does a full hash. */

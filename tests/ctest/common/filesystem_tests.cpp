@@ -11,7 +11,7 @@ static std::optional<std::string> create_test_directory()
 {
 	for (u16 i = 0; i < UINT16_MAX; i++)
 	{
-		std::string path = std::string("/tmp/pcsx2_filesystem_test_") + std::to_string(i);
+		std::string path = std::string("/tmp/litsx2_filesystem_test_") + std::to_string(i);
 		if (!FileSystem::DirectoryExists(path.c_str()))
 		{
 			if (!FileSystem::CreateDirectoryPath(path.c_str(), false))
@@ -43,7 +43,7 @@ TEST(FileSystem, RecursiveDeleteDirectoryDontFollowSymbolicLinks)
 	ASSERT_TRUE(FileSystem::CreateSymLink(symlink_path.c_str(), target_dir.c_str()));
 
 	// Delete the directory containing the symlink.
-	ASSERT_TRUE(dir_to_delete.starts_with("/tmp/pcsx2_filesystem_test_"));
+	ASSERT_TRUE(dir_to_delete.starts_with("/tmp/litsx2_filesystem_test_"));
 	ASSERT_TRUE(FileSystem::RecursiveDeleteDirectory(dir_to_delete.c_str()));
 
 	// Make sure the file in the target directory didn't get deleted.

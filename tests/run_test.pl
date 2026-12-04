@@ -23,8 +23,8 @@ sub help {
     The script run_test.pl is a test runner that work in conjunction with ps2autotests (https://github.com/unknownbrackets/ps2autotests)
 
     Mandatory Option
-        --exe <STRING>          : the PCSX2 binary that you want to test
-        --cfg <STRING>          : a path to the a default ini configuration of PCSX2
+        --exe <STRING>          : the Litsx2 binary that you want to test
+        --cfg <STRING>          : a path to the a default ini configuration of Litsx2
         --suite <STRING>        : a path to ps2autotests test (root directory)
 
     Optional Option
@@ -36,12 +36,12 @@ sub help {
         --bad                   : only run blacklisted tests
         --regression            : blacklist test that are known to be broken
 
-        --option <KEY>=<VAL>    : overload PCSX2 configuration option
+        --option <KEY>=<VAL>    : overload Litsx2 configuration option
 
         --debug_me              : print script info
-        --dry_run               : don't launch PCSX2
+        --dry_run               : don't launch Litsx2
 
-    PCSX2 option
+    Litsx2 option
         EnableEE=disabled                 : Use EE interpreter
         EnableIOP=disabled                : Use IOP interpreter
         EnableVU0=disabled                : Use VU0 interpreter
@@ -58,7 +58,7 @@ EOS
 }
 
 my $mt_timeout :shared;
-my ($o_suite, $o_help, $o_exe, $o_cfg, $o_max_cpu, $o_timeout, $o_show_diff, $o_debug_me, $o_test_name, $o_regression, $o_dry_run, %o_pcsx2_opt, $o_cygwin, $o_bad);
+my ($o_suite, $o_help, $o_exe, $o_cfg, $o_max_cpu, $o_timeout, $o_show_diff, $o_debug_me, $o_test_name, $o_regression, $o_dry_run, %o_litsx2_opt, $o_cygwin, $o_bad);
 
 # default value
 $o_bad = 0;
@@ -70,7 +70,7 @@ $o_help = 0;
 $o_debug_me = 0;
 $o_dry_run = 0;
 $o_test_name = ".*";
-$o_exe = File::Spec->catfile("bin", "PCSX2");
+$o_exe = File::Spec->catfile("bin", "Litsx2");
 if (exists $ENV{"PS2_AUTOTESTS_ROOT"}) {
     $o_suite = $ENV{"PS2_AUTOTESTS_ROOT"};
 }
@@ -87,7 +87,7 @@ my $status = Getopt::Long::GetOptions(
     'dry_run'       => \$o_dry_run,
     'exe=s'         => \$o_exe,
     'help'          => \$o_help,
-    'option=s'      => \%o_pcsx2_opt,
+    'option=s'      => \%o_litsx2_opt,
     'regression'    => \$o_regression,
     'testname=s'    => \$o_test_name,
     'timeout=i'     => \$o_timeout,
@@ -148,8 +148,8 @@ if ($o_regression or $o_bad) {
     # Blacklist bad test
 
     # FULL FPU rounding to avoid EE FPU test issu
-    #$o_pcsx2_opt{"fpuExtraOverflow"} = "enabled";
-    #$o_pcsx2_opt{"fpuFullMode"} = "enabled";
+    #$o_litsx2_opt{"fpuExtraOverflow"} = "enabled";
+    #$o_litsx2_opt{"fpuFullMode"} = "enabled";
 
     # EE
     $blacklist{"branchdelay"} = 1;
@@ -309,7 +309,7 @@ sub add_test_cmd_for_elf {
 
     $g_test_db->{$file}->{"CFG_DIR"}  = $file =~ s/$ext/_cfg/r;
     $g_test_db->{$file}->{"EXPECTED"} = $file =~ s/$ext/.expected/r;
-    $g_test_db->{$file}->{"OUT"}      = $file =~ s/$ext/.PCSX2.out/r;
+    $g_test_db->{$file}->{"OUT"}      = $file =~ s/$ext/.Litsx2.out/r;
     $g_test_db->{$file}->{"STATUS"}   = "T";
 
     return 1;
@@ -343,12 +343,12 @@ sub generate_cfg {
     # FIXME add interpreter vs recompiler
     # FIXME add clamping / rounding option
     # FIXME need separate cfg dir !
-    foreach my $k (keys(%o_pcsx2_opt)) {
-        my $v = $o_pcsx2_opt{$k};
+    foreach my $k (keys(%o_litsx2_opt)) {
+        my $v = $o_litsx2_opt{$k};
         $sed{$k} = $v;
     }
 
-    tie my @ui, 'Tie::File', File::Spec->catfile($out_dir, "PCSX2_ui.ini") or die "Fail to tie $!\n";
+    tie my @ui, 'Tie::File', File::Spec->catfile($out_dir, "LITSX2_ui.ini") or die "Fail to tie $!\n";
     for (@ui) {
         foreach my $option (keys(%sed)) {
             my $v = $sed{$option};
@@ -357,7 +357,7 @@ sub generate_cfg {
     }
     untie @ui;
 
-    tie my @vm, 'Tie::File', File::Spec->catfile($out_dir, "PCSX2_vm.ini") or die "Fail to tie $!\n";
+    tie my @vm, 'Tie::File', File::Spec->catfile($out_dir, "LITSX2_vm.ini") or die "Fail to tie $!\n";
     for (@vm) {
         foreach my $option (keys(%sed)) {
             my $v = $sed{$option};

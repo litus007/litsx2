@@ -1,5 +1,5 @@
 # ---------------------------------------------
-# PCSX2 Game Database!
+# Litsx2 Game Database!
 # ---------------------------------------------
 
 # ---------------------------------------------
@@ -12,21 +12,21 @@
 # https://psxdatacenter.com,
 # http://redump.org/
 #
-# Additional Games and Data by PCSX2 team
+# Additional Games and Data by Litsx2 team
 
 # ---------------------------------------------
 # Notes
 # ---------------------------------------------
 # For basics on the YAML syntax, see here - https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html
 #
-# For gamefixes/roundmodes/clampmodes, PCSX2 will use the current user
+# For gamefixes/roundmodes/clampmodes, Litsx2 will use the current user
 # settings if the game database does not explicitly change the values.
 
 # ---------------------------------------------
 # Usage
 # ---------------------------------------------
 # For comprehensive usage examples / explanations, see the following documentation:
-# https://github.com/PCSX2/pcsx2/blob/master/pcsx2/Docs/GameIndex.md
+# https://github.com/Litsx2/litsx2/blob/master/litsx2/Docs/GameIndex.md
 
 # ---------------------------------------------
 # -- Game List
@@ -6010,7 +6010,7 @@ SCES-53247:
   patches:
     CBBC2E7F:
       content: |-
-        // https://forums.pcsx2.net/Thread-WRC-Rally-Evolved-run-problem?pid=617145#pid617145
+        // https://github.com/litus007/litsx2/discussions
         // Fix "Branch 19e00047 in delay slot" which causes extreme slowdowns
         // when you crash your car or interact with physics objects
         patch=1,EE,003CC894,word,00000000
@@ -16535,7 +16535,7 @@ SLES-50848:
       content: |-
         author=Prafull
         // Fixes hang before going ingame.
-        // Needed due to lack of VIF FIFO in PCSX2.
+        // Needed due to lack of VIF FIFO in Litsx2.
         patch=1,EE,0022ee34,word,00000000
 SLES-50849:
   name: "Urban Freestyle Soccer"
@@ -16960,7 +16960,7 @@ SLES-51054:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,0036E5C4,word,00000000
 SLES-51055:
@@ -21529,7 +21529,7 @@ SLES-52783:
   patches:
     30AE5279:
       content: |-
-        // Avoids bad COP2 errors due to the instant nature of the PCSX2's COP2 handling.
+        // Avoids bad COP2 errors due to the instant nature of the Litsx2's COP2 handling.
         patch=1,EE,001ab900,word,48488800
         patch=1,EE,001ab904,word,4A252942
 SLES-52784:
@@ -21540,7 +21540,7 @@ SLES-52784:
   patches:
     0BC05D02:
       content: |-
-        // Avoids bad COP2 errors due to the instant nature of the PCSX2's COP2 handling.
+        // Avoids bad COP2 errors due to the instant nature of the Litsx2's COP2 handling.
         patch=1,EE,001ab900,word,48488800
         patch=1,EE,001ab904,word,4A252942
 SLES-52798:
@@ -22017,7 +22017,7 @@ SLES-52942:
         comment=Patch by Refraction and Prafull
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,D0525A1C,extended,00000800
         patch=1,EE,20525A1C,extended,00000000
@@ -23907,7 +23907,7 @@ SLES-53539:
         // which rely on a debug server connected to the console.
         // When the game do an error, it expects the debug server to be connected
         // to send the crash dump.
-        // But that never happen on PCSX2 as the debug server is not present.
+        // But that never happen on Litsx2 as the debug server is not present.
         // Thus, the game will enter in an infinite loop at the asylum level.
         // This only happen when certain conditions are meet in the game.
         // This patch makes the game to exit the loop by cancelling the debug reporting.
@@ -23934,7 +23934,7 @@ SLES-53540:
         // which rely on a debug server connected to the console.
         // When the game do an error, it expects the debug server to be connected
         // to send the crash dump.
-        // But that never happen on PCSX2 as the debug server is not present.
+        // But that never happen on Litsx2 as the debug server is not present.
         // Thus, the game will enter in an infinite loop at the asylum level.
         // This only happen when certain conditions are meet in the game.
         // This patch makes the game to exit the loop by cancelling the debug reporting.
@@ -24564,7 +24564,7 @@ SLES-53717:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,D0529074,extended,00000800
         patch=1,EE,20529074,extended,00000000
@@ -27240,7 +27240,7 @@ SLES-54559:
         author=Prafull
         // Fix character falling through floor.
         // Fixed by rearranging COP2 instructions.
-        // Bad syncro between COP2 and VU0 (bottleneck for PCSX2).
+        // Bad syncro between COP2 and VU0 (bottleneck for Litsx2).
         patch=1,EE,001b1d1c,word,48428800
         patch=1,EE,001b1d20,word,4be228ec
         patch=1,EE,001b1d24,word,4a0002ff
@@ -29607,7 +29607,7 @@ SLES-55249:
   patches:
     CA5F8BC1:
       content: |-
-        // Avoids bad COP2 errors due to the instant nature of the PCSX2's COP2 handling.
+        // Avoids bad COP2 errors due to the instant nature of the Litsx2's COP2 handling.
         patch=1,EE,0034829c,word,4B000460
         patch=1,EE,003482a0,word,4AF103BC
         patch=1,EE,003482b8,word,4A800460
@@ -65903,7 +65903,7 @@ SLUS-20209:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,0036DA34,word,00000000
 SLUS-20210:
@@ -67885,7 +67885,7 @@ SLUS-20584:
       content: |-
         author=Prafull
         // Fixes hang before going ingame.
-        // Needed due to lack of VIF FIFO in PCSX2.
+        // Needed due to lack of VIF FIFO in Litsx2.
         patch=1,EE,0022b4a4,word,00000000
 SLUS-20585:
   name: "The Powerpuff Girls - Relish Rampage"
@@ -70461,7 +70461,7 @@ SLUS-21029:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,D0525B3C,extended,00000800
         patch=1,EE,20525B3C,extended,00000000
@@ -70470,7 +70470,7 @@ SLUS-21029:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,D05257FC,extended,00000800
         patch=1,EE,205257FC,extended,00000000
@@ -72627,7 +72627,7 @@ SLUS-21355:
         comment=Patch by Refraction
         // Patches a CTC2 write to FBRST to not set the T-Bit enable
         // Fixes slow speed in MTVU due to developers leaving T-Bit enabled and not using it
-        // PCSX2 has to sync more when T-Bit is enabled so the game spends more time waiting
+        // Litsx2 has to sync more when T-Bit is enabled so the game spends more time waiting
         // for VU1 to finish, which reduces the advantage of MTVU to basically zero.
         patch=1,EE,D052907C,extended,00000800
         patch=1,EE,2052907C,extended,00000000

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "Pcsx2Defs.h"
+#include "Litsx2Defs.h"
 
 #include "fmt/base.h"
 

@@ -31,7 +31,7 @@ public:
 	void CleanupStagingDirectory();
 	void RemoveUpdateZip();
 
-	std::string FindPCSX2Exe() const;
+	std::string FindLitsx2Exe() const;
 
 private:
 	bool RecursiveDeleteDirectory(const char* path);

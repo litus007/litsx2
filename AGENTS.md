@@ -1,10 +1,10 @@
-# Agent Guidelines for PCSX2
+# Agent Guidelines for Litsx2
 
 A file for [guiding AI coding agents](https://agents.md/).
 
 ## Project Overview
 
-PCSX2 is a free and open-source PlayStation 2 emulator. It recreates the PS2's
+Litsx2 is a free and open-source PlayStation 2 emulator. It recreates the PS2's
 hardware in software using interpreters, dynamic recompilers, and a virtual
 machine that manages the console's hardware state and memory. The project aims
 for high compatibility and performance while providing desktop features such
@@ -12,11 +12,11 @@ as save states, controller configuration, graphical enhancements, debugging,
 recording, and per-game settings.
 
 Due to the complexity of emulator development and the breadth of supported
-hardware and software, PCSX2 relies extensively on the effort of **human
+hardware and software, Litsx2 relies extensively on the effort of **human
 reviewers**, which is **a scarce resource**. There are strictly enforced rules
 for agents participating in this project.
 
-PCSX2 is primarily written in C and C++ and uses CMake. The desktop interface
+Litsx2 is primarily written in C and C++ and uses CMake. The desktop interface
 is built with Qt. Supported desktop platforms are Windows, Linux, and macOS;
 platform-specific code and graphics backends should remain guarded and changes
 should be tested on every affected architecture and operating system.
@@ -31,13 +31,13 @@ keys, or other proprietary console or game data.
 
 ### Project Structure
 
-- `pcsx2/` - Emulator core, including the EE, IOP, VUs, GS, SPU2, input,
+- `litsx2/` - Emulator core, including the EE, IOP, VUs, GS, SPU2, input,
   storage, networking, and hardware device implementations.
-- `pcsx2-qt/` - Qt desktop frontend, settings dialogs, debugger, game list,
+- `litsx2-qt/` - Qt desktop frontend, settings dialogs, debugger, game list,
   translations, and UI resources.
 - `common/` - Shared utilities and platform abstraction used throughout the
   project.
-- `pcsx2-gsrunner/` - Standalone GS dump runner used for graphics testing and
+- `litsx2-gsrunner/` - Standalone GS dump runner used for graphics testing and
   debugging.
 - `tests/ctest/` - Unit tests. 
 - `3rdparty/` - Vendored third-party dependencies. Avoid modifying these unless
@@ -51,7 +51,7 @@ keys, or other proprietary console or game data.
 
 ## Building and Formatting
 
-Follow the official [PCSX2 build guide](https://pcsx2.net/docs/advanced/building/)
+Follow the official [Litsx2 build guide](https://github.com/litus007/litsx2)
 and install the dependencies for your platform before building. Always use an
 out-of-tree build when configuring with CMake.
 
@@ -61,7 +61,7 @@ Install Visual Studio 2022 17.10 or later with the **Desktop development with
 C++** workload, including the v143 MSVC and ATL tools and a Windows 10 or 11 SDK.
 
 Extract the Windows dependency package into the repository root to create a
-`deps/` directory. Open `PCSX2_qt.slnx` and set `pcsx2-qt` as the startup project.
+`deps/` directory. Open `LITSX2_qt.slnx` and set `litsx2-qt` as the startup project.
 
 For Visual Studio 17.10 through 17.12, enable
 **Tools > Options > Environment > Preview Features > Use Solution File
@@ -94,11 +94,11 @@ Add configuration options as needed:
 - `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache` to use ccache.
 - `-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON` to enable link-time optimization.
 
-Build and run PCSX2:
+Build and run Litsx2:
 
 ```sh
 ninja -C build
-build/bin/pcsx2-qt
+build/bin/litsx2-qt
 ```
 
 ### macOS

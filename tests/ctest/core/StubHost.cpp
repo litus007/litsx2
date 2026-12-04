@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
-#include "pcsx2/Achievements.h"
-#include "pcsx2/GS.h"
-#include "pcsx2/GameList.h"
-#include "pcsx2/Host.h"
-#include "pcsx2/ImGui/FullscreenUI.h"
-#include "pcsx2/ImGui/ImGuiFullscreen.h"
-#include "pcsx2/ImGui/ImGuiManager.h"
-#include "pcsx2/Input/InputManager.h"
-#include "pcsx2/VMManager.h"
+#include "litsx2/Achievements.h"
+#include "litsx2/GS.h"
+#include "litsx2/GameList.h"
+#include "litsx2/Host.h"
+#include "litsx2/ImGui/FullscreenUI.h"
+#include "litsx2/ImGui/ImGuiFullscreen.h"
+#include "litsx2/ImGui/ImGuiManager.h"
+#include "litsx2/Input/InputManager.h"
+#include "litsx2/VMManager.h"
 #include "common/ProgressCallback.h"
 
 void Host::CommitBaseSettingChanges()
@@ -20,7 +20,7 @@ void Host::LoadSettings(SettingsInterface& si, std::unique_lock<std::mutex>& loc
 {
 }
 
-void Host::CheckForSettingsChanges(const Pcsx2Config& old_config)
+void Host::CheckForSettingsChanges(const Litsx2Config& old_config)
 {
 }
 

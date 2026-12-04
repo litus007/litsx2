@@ -36,7 +36,7 @@ static constexpr ISzAlloc g_Alloc = {SzAlloc, SzFree};
 Updater::Updater(ProgressCallback* progress)
 	: m_progress(progress)
 {
-	progress->SetTitle("PCSX2 Update Installer");
+	progress->SetTitle("Litsx2 Update Installer");
 }
 
 Updater::~Updater()
@@ -415,14 +415,14 @@ void Updater::RemoveUpdateZip()
 		m_progress->DisplayFormattedError("Failed to remove update zip '%s'", m_zip_path.c_str());
 }
 
-std::string Updater::FindPCSX2Exe() const
+std::string Updater::FindLitsx2Exe() const
 {
 	for (const FileToUpdate& file : m_update_paths)
 	{
 		const std::string& name = file.destination_filename;
 		if (name.find(FS_OSPATH_SEPARATOR_CHARACTER) != name.npos)
 			continue; // Main exe is expected to be at the top level
-		if (!StringUtil::StartsWithNoCase(name, "pcsx2"))
+		if (!StringUtil::StartsWithNoCase(name, "litsx2"))
 			continue;
 		if (!StringUtil::EndsWithNoCase(name, "exe"))
 			continue;

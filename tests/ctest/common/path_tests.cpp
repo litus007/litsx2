@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "common/FileSystem.h"
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 #include "common/Path.h"
 #include <gtest/gtest.h>
 
@@ -245,7 +245,7 @@ static std::optional<std::string> create_test_directory()
 {
 	for (u16 i = 0; i < UINT16_MAX; i++)
 	{
-		std::string path = std::string("/tmp/pcsx2_path_test_") + std::to_string(i);
+		std::string path = std::string("/tmp/litsx2_path_test_") + std::to_string(i);
 		if (!FileSystem::DirectoryExists(path.c_str()))
 		{
 			if (!FileSystem::CreateDirectoryPath(path.c_str(), false))

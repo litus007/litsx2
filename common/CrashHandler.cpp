@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
-#include "Pcsx2Defs.h"
+#include "Litsx2Defs.h"
 #include "CrashHandler.h"
 #include "DynamicLibrary.h"
 #include "FileSystem.h"

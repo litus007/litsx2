@@ -2561,7 +2561,7 @@ std::string FileSystem::GetPackagePath()
 {
 	// NOTE: The reason this function is separated from FileSystem::GetProgramPath() is because
 	// This path check breaks other usages of FileSystem::GetProgramPath for the AppImage.
-	// Notably the CI-generated AppImage fails to start because PCSX2 can't find its resources
+	// Notably the CI-generated AppImage fails to start because Litsx2 can't find its resources
 	// since it tries to look for them relative to the .AppImage file instead of relative to the actual executable.
 
 	// Check if we are running inside appimage. If so, return the path to the appimage instead.

@@ -1,5 +1,5 @@
-# Extra preprocessor definitions that will be added to all pcsx2 builds
-set(PCSX2_DEFS "")
+# Extra preprocessor definitions that will be added to all litsx2 builds
+set(LITSX2_DEFS "")
 
 include(GNUInstallDirs)
 
@@ -7,11 +7,11 @@ include(GNUInstallDirs)
 # Misc option
 #-------------------------------------------------------------------------------
 option(ENABLE_TESTS "Enables building the unit tests" ON)
-option(ENABLE_QT_UI "Enables building the PCSX2 Qt interface." ON)
-option(ENABLE_GSRUNNER "Enables building the GSRunner by default.  It can still be built with `make pcsx2-gsrunner` otherwise." OFF)
-option(LTO_PCSX2_CORE "Enable LTO/IPO/LTCG on the subset of pcsx2 that benefits most from it but not anything else")
+option(ENABLE_QT_UI "Enables building the Litsx2 Qt interface." ON)
+option(ENABLE_GSRUNNER "Enables building the GSRunner by default.  It can still be built with `make litsx2-gsrunner` otherwise." OFF)
+option(LTO_LITSX2_CORE "Enable LTO/IPO/LTCG on the subset of litsx2 that benefits most from it but not anything else")
 option(USE_VTUNE "Plug VTUNE to profile GS JIT.")
-option(PACKAGE_MODE "Use this option to ease packaging of PCSX2 (developer/distribution option)")
+option(PACKAGE_MODE "Use this option to ease packaging of Litsx2 (developer/distribution option)")
 option(BUNDLE_EMOJI_FONT "Bundles Noto Color Emoji for systems whose system emoji font isn't usable by freetype" ON)
 option(POSITION_INDEPENDENT_CODE "Generate position-independent code. It is recommended that you leave this on." ON)
 
@@ -85,7 +85,7 @@ if("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "x86_64" OR "${CMAKE_SYSTEM_PROCESSOR}" 
 	# Multi-ISA only exists on x86.
 	option(DISABLE_ADVANCE_SIMD "Disable advance use of SIMD (SSE2+ & AVX)" OFF)
 
-	list(APPEND PCSX2_DEFS _M_X86=1)
+	list(APPEND LITSX2_DEFS _M_X86=1)
 	set(ARCH_X86 TRUE)
 	if(DISABLE_ADVANCE_SIMD)
 		message(STATUS "Building for x86-64 (Multi-ISA).")
@@ -95,7 +95,7 @@ if("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "x86_64" OR "${CMAKE_SYSTEM_PROCESSOR}" 
 
 	if(MSVC)
 		# SSE4.1 is not set by MSVC, it uses _M_SSE instead.
-		list(APPEND PCSX2_DEFS __SSE4_1__=1)
+		list(APPEND LITSX2_DEFS __SSE4_1__=1)
 
 		if(USE_CLANG_CL)
 			# clang-cl => need to explicitly enable SSE4.1.
@@ -128,16 +128,16 @@ elseif("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "arm64" OR "${CMAKE_SYSTEM_PROCESSOR
 	# It could be a virtual machine with 4K pages, or 16K with Asahi.
 	if(LINUX AND NOT CMAKE_CROSSCOMPILING)
 		detect_page_size()
-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=${HOST_PAGE_SIZE})
+		list(APPEND LITSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=${HOST_PAGE_SIZE})
 		detect_cache_line_size()
-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=${HOST_CACHE_LINE_SIZE})
+		list(APPEND LITSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=${HOST_CACHE_LINE_SIZE})
 	endif()
 
 	# Windows page/cache line size seems to match x68-64 
 	if(WIN32)
-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=0x1000)
+		list(APPEND LITSX2_DEFS OVERRIDE_HOST_PAGE_SIZE=0x1000)
 		# Value of std::hardware_destructive_interference_size for ARM64 on MSVC toolset 14.40.33807
-		list(APPEND PCSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=64)
+		list(APPEND LITSX2_DEFS OVERRIDE_HOST_CACHE_LINE_SIZE=64)
 	endif()
 else()
 	message(FATAL_ERROR "Unsupported architecture: ${CMAKE_SYSTEM_PROCESSOR}")
@@ -178,7 +178,7 @@ if(WIN32)
 		$<${CONFIG_ANY_REL}:_ITERATOR_DEBUG_LEVEL=0>
 		_HAS_EXCEPTIONS=0
 	)
-	list(APPEND PCSX2_DEFS
+	list(APPEND LITSX2_DEFS
 		_CRT_NONSTDC_NO_WARNINGS
 		_CRT_SECURE_NO_WARNINGS
 		CRT_SECURE_NO_DEPRECATE
@@ -188,7 +188,7 @@ if(WIN32)
 	)
 else()
 	# Assume everything else is POSIX.
-	list(APPEND PCSX2_DEFS
+	list(APPEND LITSX2_DEFS
 		__POSIX__
 	)
 endif()
@@ -215,32 +215,32 @@ if(MSVC)
 endif()
 
 if(PACKAGE_MODE)
-	file(RELATIVE_PATH relative_datadir ${CMAKE_INSTALL_FULL_BINDIR} ${CMAKE_INSTALL_FULL_DATADIR}/PCSX2)
+	file(RELATIVE_PATH relative_datadir ${CMAKE_INSTALL_FULL_BINDIR} ${CMAKE_INSTALL_FULL_DATADIR}/Litsx2)
 
 	# Compile all source codes with those defines
-	list(APPEND PCSX2_DEFS
-		PCSX2_APP_DATADIR="${relative_datadir}")
+	list(APPEND LITSX2_DEFS
+		LITSX2_APP_DATADIR="${relative_datadir}")
 endif()
 
 
 if(USE_VTUNE)
-	list(APPEND PCSX2_DEFS ENABLE_VTUNE)
+	list(APPEND LITSX2_DEFS ENABLE_VTUNE)
 endif()
 
 if(USE_OPENGL)
-	list(APPEND PCSX2_DEFS ENABLE_OPENGL)
+	list(APPEND LITSX2_DEFS ENABLE_OPENGL)
 endif()
 
 if(USE_VULKAN)
-	list(APPEND PCSX2_DEFS ENABLE_VULKAN)
+	list(APPEND LITSX2_DEFS ENABLE_VULKAN)
 endif()
 
 if(X11_API)
-	list(APPEND PCSX2_DEFS X11_API)
+	list(APPEND LITSX2_DEFS X11_API)
 endif()
 
 if(WAYLAND_API)
-	list(APPEND PCSX2_DEFS WAYLAND_API)
+	list(APPEND LITSX2_DEFS WAYLAND_API)
 endif()
 
 # -Wno-attributes: "always_inline function might not be inlinable" <= real spam (thousand of warnings!!!)
@@ -268,21 +268,21 @@ if(USE_PGO_OPTIMIZE)
 	add_compile_options(-fprofile-use)
 endif()
 
-list(APPEND PCSX2_DEFS
-	"$<$<CONFIG:Debug>:PCSX2_DEVBUILD;PCSX2_DEBUG;_DEBUG>"
-	"$<$<CONFIG:Devel>:PCSX2_DEVBUILD;_DEVEL>")
+list(APPEND LITSX2_DEFS
+	"$<$<CONFIG:Debug>:LITSX2_DEVBUILD;LITSX2_DEBUG;_DEBUG>"
+	"$<$<CONFIG:Devel>:LITSX2_DEVBUILD;_DEVEL>")
 
 if (USE_ASAN)
 	add_compile_options(-fsanitize=address)
 	add_link_options(-fsanitize=address)
-	list(APPEND PCSX2_DEFS ASAN_WORKAROUND)
+	list(APPEND LITSX2_DEFS ASAN_WORKAROUND)
 endif()
 
 if(USE_CLANG AND TIMETRACE)
 	add_compile_options(-ftime-trace)
 endif()
 
-set(PCSX2_WARNINGS ${DEFAULT_WARNINGS})
+set(LITSX2_WARNINGS ${DEFAULT_WARNINGS})
 
 if(POSITION_INDEPENDENT_CODE)
 	# Make sure position-independent code is enabled properly.

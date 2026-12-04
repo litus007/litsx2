@@ -46,7 +46,7 @@
 
 #include <atomic>
 #include "AlignedMalloc.h"
-#include "Pcsx2Defs.h"
+#include "Litsx2Defs.h"
 
 template <typename T, size_t max_size>
 class ringbuffer_base

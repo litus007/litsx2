@@ -16,7 +16,7 @@
  *		sudonim(1@gmail.com)
  */
 
-//  PCSX2's New C++ Emitter
+//  Litsx2's New C++ Emitter
 // --------------------------------------------------------------------------------------
 // To use it just include the x86Emitter namespace into your file/class/function off choice.
 //

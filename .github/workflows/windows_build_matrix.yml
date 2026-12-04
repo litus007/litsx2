@@ -16,7 +16,7 @@ jobs:
   # MSBUILD
   lint_vs_proj_files:
     name: Lint VS Project Files
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     runs-on: windows-2025-vs2026
     steps:
       - name: Checkout Repository
@@ -27,11 +27,11 @@ jobs:
   build_qt_sse4:
     needs: [build_qt_deps, lint_vs_proj_files]
     name: "SSE4"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "MSVC SSE4"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-sse4-msvc"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-sse4-msvc"
       configuration: Release
       simd: "SSE4"
     secrets: inherit
@@ -39,22 +39,22 @@ jobs:
   build_qt_avx2:
     needs: [build_qt_deps, lint_vs_proj_files]
     name: "AVX2"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "MSVC AVX2"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-avx2-msvc"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-avx2-msvc"
       configuration: Release AVX2
     secrets: inherit
 
   build_qt_cmake:
     needs: build_qt_deps
     name: "CMake"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "CMake MSVC"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-cmake-msvc"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-cmake-msvc"
       configuration: CMake
       buildSystem: cmake
     secrets: inherit
@@ -62,11 +62,11 @@ jobs:
   build_qt_clang_sse4:
     needs: [build_qt_deps, lint_vs_proj_files]
     name: "SSE4"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "Clang SSE4"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-sse4-clang"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-sse4-clang"
       configuration: Release Clang
       simd: "SSE4"
     secrets: inherit
@@ -74,23 +74,23 @@ jobs:
   build_qt_clang_avx2:
     needs: [build_qt_deps, lint_vs_proj_files]
     name: "AVX2"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "Clang AVX2"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-avx2-clang"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-avx2-clang"
       configuration: Release Clang AVX2
     secrets: inherit
 
   build_qt_cmake_clang:
     needs: build_qt_deps
     name: "CMake"
-    if: github.repository != 'PCSX2/pcsx2' || github.event_name == 'pull_request'
+    if: github.repository != 'Litsx2/litsx2' || github.event_name == 'pull_request'
     uses: ./.github/workflows/windows_build_qt.yml
     with:
       jobName: "CMake Clang"
-      artifactPrefixName: "PCSX2-windows-Qt-x64-cmake-clang"
+      artifactPrefixName: "Litsx2-windows-Qt-x64-cmake-clang"
       configuration: CMake
       buildSystem: cmake
-      cmakeFlags: -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DPCSX2_EXE_NAME=pcsx2-qt-clang
+      cmakeFlags: -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DLITSX2_EXE_NAME=litsx2-qt-clang
     secrets: inherit

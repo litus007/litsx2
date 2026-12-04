@@ -44,7 +44,7 @@ __forceinline void Threading::SpinWait()
 __forceinline void Threading::EnableHiresScheduler()
 {
 	// Darwin has customizable schedulers, see xnu/osfmk/man. Not
-	// implemented yet though (and not sure if useful for pcsx2).
+	// implemented yet though (and not sure if useful for litsx2).
 }
 
 __forceinline void Threading::DisableHiresScheduler()

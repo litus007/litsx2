@@ -15,7 +15,7 @@ body:
         Please do not make support requests on GitHub. Our issue tracker is for tracking bugs and feature requests only
         If you need help configuring the emulator please make a request on our forums or contact us on discord.
 
-        If you are unsure, start with [discord](https://discord.com/invite/TCz3t9k) or the [forums](https://forums.pcsx2.net/index.php).
+        If you are unsure, start with [discord](https://discord.com/invite/TCz3t9k) or the [forums](https://github.com/litus007/litsx2/discussions).
 
         Please make an effort to make sure your issue isn't already reported.
 
@@ -29,9 +29,9 @@ body:
         - We do **not** accept issues relating to **upscaling** at this time.
           - We are aware of the various problems with upscaling. The issue spans many games and having hundreds of issues for the same fundamental issues isn't particularly helpful. There are several workarounds for graphical problems that come as a result of upscaling.
           - Please try your game at native resolution before creating an issue.
-          - If your bug is the result of upscaling please use the forums or discord for assistance with various upscaling workarounds. Additionally, the unofficial PCSX2 [Wiki](https://wiki.pcsx2.net/Main_Page) often lists various fixes for upscaling issues.
+          - If your bug is the result of upscaling please use the forums or discord for assistance with various upscaling workarounds. Additionally, the unofficial Litsx2 [Wiki](https://github.com/litus007/litsx2/wiki) often lists various fixes for upscaling issues.
         - We do **not** accept issues relating to Widescreen/no-interlace patches at this time.
-          - Any issues pertaining to Widescreen/no-interlace patches please forward them to the [patches repository](https://github.com/PCSX2/pcsx2_patches). 
+          - Any issues pertaining to Widescreen/no-interlace patches please forward them to the [patches repository](https://github.com/Litsx2/litsx2_patches). 
         - We do **not** accept issues pertaining to Linux builds other than the official AppImage and Flatpak.
           - Please contact your packager for support. We have no control over other builds, nor can we investigate any issues, and historically they have been known to be broken.
           - This includes pre-configured "distributions" such as EmuDeck, the "AUR", etc.
@@ -63,19 +63,19 @@ body:
         ## System Info
 
         Please make sure your system meets our requirements for OS version, CPU and GPU
-        - [System Requirements](https://github.com/PCSX2/pcsx2#system-requirements).
+        - [System Requirements](https://github.com/Litsx2/litsx2#system-requirements).
 
         Performance issues as a result of not meeting our hardware requirements are not valid.
 
         Please read our troubleshooting pages and our issue reporting guide.
-        - [Troubleshooting page](https://pcsx2.net/docs/category/troubleshooting).
-        - [Issue reporting guide](https://pcsx2.net/docs/troubleshooting/identify).
+        - [Troubleshooting page](https://github.com/litus007/litsx2).
+        - [Issue reporting guide](https://github.com/litus007/litsx2).
 
         We are **not** accepting issues related to the **libretro** core. The libretro core is being maintained separately at this time
   - type: input
     id: rev
     attributes:
-      label: PCSX2 Revision
+      label: Litsx2 Revision
       description: "We only accept bug reports for the latest dev version. Please try upgrading before making an issue."
       placeholder: "Example: v2.5.374"
     validations:
@@ -149,7 +149,7 @@ body:
       label: "Logs & Dumps"
       description: |
         Please feel free to attach any logs, block dumps, GSdump, etc here.
-        If PCSX2 crashed, please post crash logs and the .dmp file (in a zip file) if appropriate.
-        If your problem is graphical in nature it is highly recommended that you provide a GSdump. [GSdump Guide](https://forums.pcsx2.net/Thread-How-to-create-a-proper-GS-dump)
+        If Litsx2 crashed, please post crash logs and the .dmp file (in a zip file) if appropriate.
+        If your problem is graphical in nature it is highly recommended that you provide a GSdump. [GSdump Guide](https://github.com/litus007/litsx2/discussions)
     validations:
       required: false

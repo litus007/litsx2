@@ -5,7 +5,7 @@
 
 #include <vector>
 #include <cstdio>
-#include "common/Pcsx2Types.h"
+#include "common/Litsx2Types.h"
 
 namespace Perf
 {

@@ -3,10 +3,10 @@
 <assemblyIdentity
     version="1.0.0.0"
     processorArchitecture="*"
-    name="net.pcsx2.updater"
+    name="net.litsx2.updater"
     type="win32"
 />
-<description>PCSX2 Updater</description>
+<description>Litsx2 Updater</description>
 <dependency>
     <dependentAssembly>
         <assemblyIdentity

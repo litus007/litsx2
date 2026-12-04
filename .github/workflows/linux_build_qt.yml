@@ -30,7 +30,7 @@ on:
       patchesUrl:
         required: false
         type: string
-        default: https://github.com/PCSX2/pcsx2_patches/releases/latest/download
+        default: https://github.com/Litsx2/litsx2_patches/releases/latest/download
       fetchTags:
         required: false
         type: boolean
@@ -72,8 +72,8 @@ jobs:
         if: ${{ inputs.stableBuild == true || inputs.stableBuild == 'true' }}
         shell: bash
         run: |
-          echo "#define DEFAULT_UPDATER_CHANNEL \"stable\"" > ./pcsx2-qt/DefaultUpdaterChannel.h
-          cat ./pcsx2-qt/DefaultUpdaterChannel.h
+          echo "#define DEFAULT_UPDATER_CHANNEL \"stable\"" > ./litsx2-qt/DefaultUpdaterChannel.h
+          cat ./litsx2-qt/DefaultUpdaterChannel.h
 
       - name: Prepare Artifact Metadata
         id: artifact-metadata
@@ -148,7 +148,7 @@ jobs:
             -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
             $ADDITIONAL_CMAKE_ARGS
 
-      - name: Build PCSX2
+      - name: Build Litsx2
         working-directory: build
         run: |
           # Prepare the Cache

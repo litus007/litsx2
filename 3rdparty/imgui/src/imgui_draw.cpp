@@ -3669,7 +3669,7 @@ ImFontConfig::ImFontConfig()
     GlyphMaxAdvanceX = FLT_MAX;
     RasterizerMultiply = 1.0f;
     RasterizerDensity = 1.0f;
-    LineHeight = 1.0f; // [PCSX2 Custom]
+    LineHeight = 1.0f; // [Litsx2 Custom]
     EllipsisChar = 0;
 }
 
@@ -4309,7 +4309,7 @@ ImFont* ImFontAtlas::AddFont(const ImFontConfig* font_cfg_in)
         font->Flags = font_cfg_in->Flags;
         font->LegacySize = font_cfg_in->SizePixels;
         font->CurrentRasterizerDensity = font_cfg_in->RasterizerDensity;
-        font->LineHeight = font_cfg_in->LineHeight; // [PCSX2 Custom]
+        font->LineHeight = font_cfg_in->LineHeight; // [Litsx2 Custom]
         Fonts.push_back(font);
     }
     else
@@ -7353,7 +7353,7 @@ begin:
     if (!text_end)
         text_end = text_begin + ImStrlen(text_begin); // ImGui:: functions generally already provides a valid text_end, so this is merely to handle direct calls.
 
-    const float line_height = ImCeil(size * LineHeight); // [PCSX2 Custom]
+    const float line_height = ImCeil(size * LineHeight); // [Litsx2 Custom]
     ImFontBaked* baked = GetFontBaked(size);
 
     const float scale = size / baked->Size;

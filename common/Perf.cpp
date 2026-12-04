@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "common/Perf.h"
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 #include "common/Assertions.h"
 #include "common/StringUtil.h"
 

@@ -1,4 +1,4 @@
-add_library(pcsx2-soundtouch
+add_library(litsx2-soundtouch
 	source/SoundTouch/AAFilter.cpp
 	source/SoundTouch/BPMDetect.cpp
 	source/SoundTouch/cpu_detect_x86.cpp
@@ -29,22 +29,22 @@ add_library(pcsx2-soundtouch
 	source/SoundTouch/TDStretch.h
 )
 
-target_include_directories(pcsx2-soundtouch PUBLIC soundtouch)
-target_compile_definitions(pcsx2-soundtouch PUBLIC SOUNDTOUCH_FLOAT_SAMPLES ST_NO_EXCEPTION_HANDLING)
-set_property(TARGET pcsx2-soundtouch PROPERTY CXX_STANDARD 17)
-set_property(TARGET pcsx2-soundtouch PROPERTY CXX_STANDARD_REQUIRED ON)
+target_include_directories(litsx2-soundtouch PUBLIC soundtouch)
+target_compile_definitions(litsx2-soundtouch PUBLIC SOUNDTOUCH_FLOAT_SAMPLES ST_NO_EXCEPTION_HANDLING)
+set_property(TARGET litsx2-soundtouch PROPERTY CXX_STANDARD 17)
+set_property(TARGET litsx2-soundtouch PROPERTY CXX_STANDARD_REQUIRED ON)
 
 if(NOT "${CMAKE_BUILD_TYPE}" MATCHES "Debug")
 	if(MSVC)
-		target_compile_options(pcsx2-soundtouch PRIVATE /O2 /fp:fast)
+		target_compile_options(litsx2-soundtouch PRIVATE /O2 /fp:fast)
 	else()
-		target_compile_options(pcsx2-soundtouch PRIVATE -O3 -ffast-math)
+		target_compile_options(litsx2-soundtouch PRIVATE -O3 -ffast-math)
 	endif()
 endif()
 
 if(_M_ARM64)
-	target_compile_definitions(pcsx2-soundtouch PRIVATE SOUNDTOUCH_USE_NEON)
+	target_compile_definitions(litsx2-soundtouch PRIVATE SOUNDTOUCH_USE_NEON)
 endif()
 
-add_library(SoundTouch::SoundTouch ALIAS pcsx2-soundtouch)
+add_library(SoundTouch::SoundTouch ALIAS litsx2-soundtouch)
 

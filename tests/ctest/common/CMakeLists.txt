@@ -1,4 +1,4 @@
-add_pcsx2_test(common_test
+add_litsx2_test(common_test
 	byteswap_tests.cpp
 	filesystem_tests.cpp
 	path_tests.cpp

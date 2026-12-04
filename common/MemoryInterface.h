@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "Pcsx2Types.h"
+#include "Litsx2Types.h"
 
 #include <optional>
 #include <string>

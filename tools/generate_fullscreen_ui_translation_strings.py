@@ -6,8 +6,8 @@ START_IDENT = "// TRANSLATION-STRING-AREA-BEGIN"
 END_IDENT = "// TRANSLATION-STRING-AREA-END"
 
 src_files = [
-    os.path.join(os.path.dirname(__file__), "..", "pcsx2", "ImGui", "FullscreenUI.cpp"),
-    os.path.join(os.path.dirname(__file__), "..", "pcsx2", "ImGui", "FullscreenUI_Settings.cpp"),
+    os.path.join(os.path.dirname(__file__), "..", "litsx2", "ImGui", "FullscreenUI.cpp"),
+    os.path.join(os.path.dirname(__file__), "..", "litsx2", "ImGui", "FullscreenUI_Settings.cpp"),
 ]
 
 def extract_strings_from_source(source_content):

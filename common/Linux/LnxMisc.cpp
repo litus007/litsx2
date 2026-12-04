@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
-#include "common/Pcsx2Types.h"
+#include "common/Litsx2Types.h"
 #include "common/Console.h"
 #include "common/HostSys.h"
 #include "common/Path.h"

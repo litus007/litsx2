@@ -20,7 +20,7 @@ on:
       patchesUrl:
         required: false
         type: string
-        default: https://github.com/PCSX2/pcsx2_patches/releases/latest/download
+        default: https://github.com/Litsx2/litsx2_patches/releases/latest/download
       fetchTags:
         required: false
         type: boolean
@@ -63,8 +63,8 @@ jobs:
         if: ${{ inputs.stableBuild == true || inputs.stableBuild == 'true' }}
         shell: bash
         run: |
-          echo "#define DEFAULT_UPDATER_CHANNEL \"stable\"" > ./pcsx2-qt/DefaultUpdaterChannel.h
-          cat ./pcsx2-qt/DefaultUpdaterChannel.h
+          echo "#define DEFAULT_UPDATER_CHANNEL \"stable\"" > ./litsx2-qt/DefaultUpdaterChannel.h
+          cat ./litsx2-qt/DefaultUpdaterChannel.h
 
       - name: Use Xcode 26.2
         run: sudo xcode-select -s /Applications/Xcode_26.2.app
@@ -139,7 +139,7 @@ jobs:
                 -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \
                 -B build .
 
-      - name: Build PCSX2
+      - name: Build Litsx2
         working-directory: build
         run: |
           ccache -p
@@ -158,7 +158,7 @@ jobs:
       - name: Build GSRunner
         if: inputs.arch != 'x86-64'
         working-directory: build
-        run: make -j$(getconf _NPROCESSORS_ONLN) pcsx2-gsrunner
+        run: make -j$(getconf _NPROCESSORS_ONLN) litsx2-gsrunner
 
       - name: Run Tests
         working-directory: build
@@ -172,7 +172,7 @@ jobs:
 
       - name: Prepare Build Artifacts
         run: |
-          mv build/pcsx2*/PCSX2.app PCSX2.app
+          mv build/litsx2*/Litsx2.app Litsx2.app
 
       - name: Pull the Signing Keys and Notarization Credentials
         if: ${{ inputs.sign_and_notarize == true && env.SIGN_KEY }}
@@ -184,13 +184,13 @@ jobs:
         if: ${{ inputs.sign_and_notarize == true && env.SIGN_KEY }}
         uses: indygreg/apple-code-sign-action@5e7a4a01fe4dffe948ef3bcf1f4538d963cb0c72
         with:
-          input_path: 'PCSX2.app'
+          input_path: 'Litsx2.app'
           p12_file: cert.p12
           p12_password: "${{ secrets.APPLE_SIGN_P12_PASS }}"
           sign_args: |
             --for-notarization
             --code-signature-flags=runtime
-            --entitlements-xml-file=pcsx2/Resources/PCSX2.entitlements
+            --entitlements-xml-file=litsx2/Resources/Litsx2.entitlements
           notarize: true
           # max_wait_seconds is only present on my fork located at F0bes/apple-code-sign-action@demo4
           # If we are timing out we should switch to the newest upstream (if I get it upstreamed)
@@ -209,9 +209,9 @@ jobs:
           if [ -z "$TAG" ]; then
             APPNAME="${{ steps.artifact-metadata.outputs.artifact-name }}"
           else
-            APPNAME="PCSX2-$TAG"
+            APPNAME="Litsx2-$TAG"
           fi
-          mv PCSX2.app "$APPNAME.app"
+          mv Litsx2.app "$APPNAME.app"
           tar --options xz:compression-level=9 -cvJf "${{ steps.artifact-metadata.outputs.artifact-name }}.tar.xz" "$APPNAME.app"
           mkdir ci-artifacts
           cp "${{ steps.artifact-metadata.outputs.artifact-name }}.tar.xz" ci-artifacts/macOS.tar.xz

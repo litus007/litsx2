@@ -17,7 +17,7 @@ Decriptions of Provided .vsprops Sheets
    compiler defines for correctly compiling and linking pthreads.
 
  * BaseProperties - Sets up standard Output and Intermediate directories, warning levels,
-   struct alignment, and other settings required for Pcsx2 and its libs to link in
+   struct alignment, and other settings required for Litsx2 and its libs to link in
    a workable fashion.  Adds standard preprocessor defines for:
    __WIN32__;WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE
 

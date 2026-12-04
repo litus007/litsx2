@@ -1,11 +1,11 @@
 # Chaos Compiler Collection
 
 This code was originally developed in the following repository and was copied
-into PCSX2 by the author:
+into Litsx2 by the author:
 
 - [https://github.com/chaoticgd/ccc](https://github.com/chaoticgd/ccc)
 
-It includes additional resources that are not present in the PCSX2 repository.
+It includes additional resources that are not present in the Litsx2 repository.
 
 ## Documentation
 

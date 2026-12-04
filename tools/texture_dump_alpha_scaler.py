@@ -6,7 +6,7 @@ import os
 import argparse
 from PIL import Image
 
-# PCSX2 - PS2 Emulator for PCs
+# Litsx2 - PS2 Emulator for PCs
 # Copyright (C) 2002-2026 PCSX2 Dev Team
 #
 # PCSX2 is free software: you can redistribute it and/or modify it under the terms
@@ -21,7 +21,7 @@ from PIL import Image
 # If not, see <http://www.gnu.org/licenses/>.
 
 
-DESCRIPTION = """Quick script to scale alpha values commonly seen in PCSX2 texture dumps.
+DESCRIPTION = """Quick script to scale alpha values commonly seen in Litsx2 texture dumps.
 This script will scale textures with a maximum alpha intensity of 128 to 255, and then back
 again with the unscale command, suitable for use as replacements. Not unscaling after editing
 may result in broken rendering!

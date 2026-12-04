@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=Litsx2
+StartupWMClass=litsx2-qt
+GenericName=PlayStation 2 Emulator
+Comment=Sony PlayStation 2 emulator
+Exec=litsx2-qt
+Icon=Litsx2
+Keywords=game;emulator;
+Categories=Game;Emulator;

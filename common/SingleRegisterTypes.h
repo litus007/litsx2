@@ -9,8 +9,8 @@
 
 #pragma once
 
-#include "Pcsx2Defs.h"
-#include "Pcsx2Types.h"
+#include "Litsx2Defs.h"
+#include "Litsx2Types.h"
 #include "VectorIntrin.h"
 
 #include <cstring>

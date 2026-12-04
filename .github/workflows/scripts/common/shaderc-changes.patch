@@ -105,7 +105,7 @@ index 3a3e97d..65d5b77 100644
  #ifndef SHADERC_SHADERC_H_
  #define SHADERC_SHADERC_H_
  
-+#define SHADERC_PCSX2_CUSTOM 1
++#define SHADERC_LITSX2_CUSTOM 1
 +
  #ifdef __cplusplus
  extern "C" {

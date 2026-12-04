@@ -1,4 +1,4 @@
-add_pcsx2_test(core_test
+add_litsx2_test(core_test
 	patch_tests.cpp
 	MockMemoryInterface.h
 	StubHost.cpp
@@ -9,8 +9,8 @@ set(multi_isa_sources
 )
 
 target_link_libraries(core_test PUBLIC
-	PCSX2_FLAGS
-	PCSX2
+	LITSX2_FLAGS
+	Litsx2
 	common
 )
 
@@ -46,8 +46,8 @@ if(DISABLE_ADVANCE_SIMD AND ARCH_X86)
 	set(is_first_isa "1")
 	foreach(isa IN LISTS isa_list)
 		add_library(core_test_${isa} STATIC ${multi_isa_sources})
-		target_link_libraries(core_test_${isa} PRIVATE PCSX2_FLAGS gtest)
-		target_compile_definitions(core_test_${isa} PRIVATE MULTI_ISA_UNSHARED_COMPILATION=isa_${isa} MULTI_ISA_IS_FIRST=${is_first_isa} ${pcsx2_defs_${isa}})
+		target_link_libraries(core_test_${isa} PRIVATE LITSX2_FLAGS gtest)
+		target_compile_definitions(core_test_${isa} PRIVATE MULTI_ISA_UNSHARED_COMPILATION=isa_${isa} MULTI_ISA_IS_FIRST=${is_first_isa} ${litsx2_defs_${isa}})
 		target_compile_options(core_test_${isa} PRIVATE ${compile_options_${isa}})
 		if (${CMAKE_VERSION} VERSION_GREATER_EQUAL 3.24)
 			target_link_libraries(core_test PRIVATE $<LINK_LIBRARY:WHOLE_ARCHIVE,core_test_${isa}>)

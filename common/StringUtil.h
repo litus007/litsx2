@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #pragma once
-#include "Pcsx2Types.h"
+#include "Litsx2Types.h"
 #include <algorithm>
 #include <cstdarg>
 #include <cstddef>

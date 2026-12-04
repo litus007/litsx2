@@ -10,4 +10,4 @@ set -e
 
 "$SCRIPTDIR/../../../../tools/generate_fullscreen_ui_translation_strings.py"
 "$SCRIPTDIR/../../../../tools/generate_update_fa_glyph_ranges.py"
-PATH=/usr/lib/qt6/bin:$PATH "$SCRIPTDIR/../../../../pcsx2-qt/Translations/update_base_translation.sh"
+PATH=/usr/lib/qt6/bin:$PATH "$SCRIPTDIR/../../../../litsx2-qt/Translations/update_base_translation.sh"

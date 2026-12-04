@@ -24,7 +24,7 @@
 *.VC.VC.opendb
 
 _ReSharper.*
-pcsx2.snapshot_*
+litsx2.snapshot_*
 svnrev.h
 
 /build*
@@ -45,7 +45,7 @@ Devel
 
 oprofile_data/
 
-# Recording Specific Ignores (pcsx2-rr)
+# Recording Specific Ignores (litsx2-rr)
 *.p2s
 *.p2m2
 *.p2m2_backup
@@ -73,7 +73,7 @@ oprofile_data/
 /bin/**/*.ilk
 /bin/**/*.lib
 /bin/**/*.pdb
-/bin/pcsx2*
+/bin/litsx2*
 /bin/qt.conf
 /bin/bios
 /bin/cache

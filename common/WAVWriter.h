@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #pragma once
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 #include <cstdio>
 
 namespace Common

@@ -7,11 +7,11 @@ cmake_policy(SET CMP0069 NEW)
 set(CMAKE_POLICY_DEFAULT_CMP0069 NEW)
 
 if(${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
-	message(FATAL_ERROR "PCSX2 does not support in-tree builds.  Please make a build directory that is not the PCSX2 source directory and generate your CMake project there using either `cmake -B build_directory` or by running cmake from the build directory.")
+	message(FATAL_ERROR "Litsx2 does not support in-tree builds.  Please make a build directory that is not the Litsx2 source directory and generate your CMake project there using either `cmake -B build_directory` or by running cmake from the build directory.")
 endif()
 
 # Project Name
-project(Pcsx2 C CXX)
+project(Litsx2 C CXX)
 
 # Variable to check that people use the good file
 set(TOP_CMAKE_WAS_SOURCED TRUE)
@@ -27,7 +27,7 @@ if (UNIX AND NOT APPLE)
 endif()
 
 # include some generic functions to ensure correctness of the env
-include(Pcsx2Utils)
+include(Litsx2Utils)
 
 check_no_parenthesis_in_path()
 detect_operating_system()
@@ -45,11 +45,11 @@ write_svnrev_h()
 # make common
 add_subdirectory(common)
 
-# make pcsx2
-add_subdirectory(pcsx2)
+# make litsx2
+add_subdirectory(litsx2)
 
 if(ENABLE_QT_UI)
-	add_subdirectory(pcsx2-qt)
+	add_subdirectory(litsx2-qt)
 endif()
 
 # Updater is Windows only for now.
@@ -65,18 +65,18 @@ endif()
 
 # gsrunner
 if(ENABLE_GSRUNNER)
-	add_subdirectory(pcsx2-gsrunner)
+	add_subdirectory(litsx2-gsrunner)
 else()
-	add_subdirectory(pcsx2-gsrunner EXCLUDE_FROM_ALL)
+	add_subdirectory(litsx2-gsrunner EXCLUDE_FROM_ALL)
 endif()
 
 #-------------------------------------------------------------------------------
 if(NOT IS_SUPPORTED_COMPILER)
 	message(WARNING "
 *************** UNSUPPORTED CONFIGURATION ***************
-You are not compiling PCSX2 with a supported compiler.
+You are not compiling Litsx2 with a supported compiler.
 It may not even build successfully.
-PCSX2 only supports the Clang and MSVC compilers.
+Litsx2 only supports the Clang and MSVC compilers.
 No support will be provided, continue at your own risk.
 *********************************************************")
 endif()
@@ -84,7 +84,7 @@ endif()
 if(ARCH_ARM64)
 	message(WARNING "
 *************** UNSUPPORTED CONFIGURATION ***************
-Apple Silicon support in PCSX2 is INCOMPLETE. There are
+Apple Silicon support in Litsx2 is INCOMPLETE. There are
 currently no EE/VU/IOP recompilers, and games will run
 VERY slow. There is no date for completion yet, you
 should set -DCMAKE_OSX_ARCHITECTURES=x86_64 for now,

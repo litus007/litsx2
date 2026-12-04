@@ -103,8 +103,8 @@ void Common::SetMousePosition(int x, int y)
 bool Common::AttachMousePositionCb(std::function<void(int, int)> cb)
 {
 	// We use raw input messages which are handled by the windows message loop.
-	// The alternative is to use a low-level mouse hook, but this passes Windows all mouse messages to PCSX2.
-	// If PCSX2 hangs, or you attach a debugger, the mouse will stop working system-wide.
+	// The alternative is to use a low-level mouse hook, but this passes Windows all mouse messages to Litsx2.
+	// If Litsx2 hangs, or you attach a debugger, the mouse will stop working system-wide.
 	return true;
 }
 

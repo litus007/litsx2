@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 
 #if defined(ARCH_X86)
 
@@ -20,7 +20,7 @@
 #elif defined(__SSE4_1__)
 #define _M_SSE 0x401
 #else
-#error PCSX2 requires compiling for at least SSE 4.1
+#error Litsx2 requires compiling for at least SSE 4.1
 #endif
 
 // Starting with AVX, processors have fast unaligned loads

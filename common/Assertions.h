@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "common/Pcsx2Defs.h"
+#include "common/Litsx2Defs.h"
 
 #ifndef __pxFUNCTION__
 #if defined(__GNUG__)
@@ -25,7 +25,7 @@ extern void pxOnAssertFail(const char* file, int line, const char* func, const c
 #define pxAssertRel(cond, msg) do { if (!(cond)) [[unlikely]] { pxOnAssertFail(__FILE__, __LINE__, __pxFUNCTION__, msg); } } while(0)
 #define pxFailRel(msg) pxOnAssertFail(__FILE__, __LINE__, __pxFUNCTION__, msg)
 
-#if defined(PCSX2_DEBUG) || defined(PCSX2_DEVBUILD)
+#if defined(LITSX2_DEBUG) || defined(LITSX2_DEVBUILD)
 
 #define pxAssertMsg(cond, msg) pxAssertRel(cond, msg)
 #define pxAssumeMsg(cond, msg) pxAssertRel(cond, msg)

@@ -167,7 +167,7 @@ void Win32ProgressCallback::UIThreadProc(wil::slim_event_manual_reset* creationE
 
 bool Win32ProgressCallback::Create()
 {
-	static const wchar_t* CLASS_NAME = L"PCSX2Win32ProgressCallbackWindow";
+	static const wchar_t* CLASS_NAME = L"Litsx2Win32ProgressCallbackWindow";
 	static bool class_registered = false;
 
 	if (!class_registered)
@@ -431,7 +431,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	if (argc != 5)
 	{
 		progress.ModalError("Expected 4 arguments: parent process id, output directory, update zip, program to "
-							"launch.\n\nThis program is not intended to be run manually, please use the main PCSX2 application and "
+							"launch.\n\nThis program is not intended to be run manually, please use the main Litsx2 application and "
 							"click Help->Check for Updates.");
 		return 1;
 	}
@@ -482,7 +482,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	if (!updater.CommitUpdate())
 	{
 		progress.ModalError(
-			"Failed to commit update. Your installation may be corrupted, please re-download a fresh version from pcsx2.net.");
+			"Failed to commit update. Your installation may be corrupted, please re-download a fresh version from github.com/litus007/litsx2.");
 		return 1;
 	}
 
@@ -490,7 +490,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	updater.RemoveUpdateZip();
 
 	// Rename the new executable to match the existing one
-	if (std::string actual_exe = updater.FindPCSX2Exe(); !actual_exe.empty())
+	if (std::string actual_exe = updater.FindLitsx2Exe(); !actual_exe.empty())
 	{
 		const std::string full_path = destination_directory + FS_OSPATH_SEPARATOR_STR + actual_exe;
 		progress.DisplayFormattedInformation("Moving '%s' to '%S'", full_path.c_str(), program_to_launch.c_str());
@@ -505,7 +505,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
 	}
 	else
 	{
-		progress.ModalError("Couldn't find PCSX2 in update package, please re-download a fresh version from GitHub.");
+		progress.ModalError("Couldn't find Litsx2 in update package, please re-download a fresh version from GitHub.");
 		return 1;
 	}
 

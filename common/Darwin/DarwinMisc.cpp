@@ -7,7 +7,7 @@
 #include "common/CrashHandler.h"
 #include "common/Darwin/DarwinMisc.h"
 #include "common/Error.h"
-#include "common/Pcsx2Types.h"
+#include "common/Litsx2Types.h"
 #include "common/Threading.h"
 #include "common/WindowInfo.h"
 #include "common/HostSys.h"

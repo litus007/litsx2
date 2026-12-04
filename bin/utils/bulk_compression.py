@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# PCSX2 - PS2 Emulator for PCs
+# Litsx2 - PS2 Emulator for PCs
 # Copyright (C) 2024 PCSX2 Dev Team
 #
 # PCSX2 is free software: you can redistribute it and/or modify it under the terms
