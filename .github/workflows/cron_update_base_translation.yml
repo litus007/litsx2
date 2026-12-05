@@ -5,29 +5,76 @@ on:
     - cron: "0 0 * * *" # Every day at 12am UTC.
   workflow_dispatch: # As well as manually.
 
-# create-pull-request needs to push the branch and open the PR.
+# Push the update branch, and open the PR when a token is allowed to.
 permissions:
   contents: write
   pull-requests: write
+
+# Two runs force-pushing the same branch would race; queue them instead.
+concurrency:
+  group: update-base-translation
+  cancel-in-progress: false
 
 jobs:
   update:
     if: github.repository == 'litus007/litsx2'
     name: "Update Base Translation"
-    runs-on: ubuntu-22.04
+    # qt6-l10n-tools on ubuntu-22.04 is Qt 6.2, whose lupdate trips over the
+    # newer C++ in this tree and silently drops strings. 24.04 ships Qt 6.4
+    # with the same package name and the same /usr/lib/qt6/bin layout.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
 
       - name: Update Base Translation
         run: ./.github/workflows/scripts/common/update_base_translation.sh
-      
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
-        with:
-          title: "Qt: Update Base Translation"
-          commit-message: "[ci skip] Qt: Update Base Translation."
-          committer: "Litsx2 Bot <Litsx2Bot@users.noreply.github.com>"
-          author: "Litsx2 Bot <Litsx2Bot@users.noreply.github.com>"
-          body: "Daily update of base translation sources."
-          branch: update-base-translation
-          delete-branch: true
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The branch is pushed here rather than by an action, so the update
+      # always lands even when no pull request can be opened.
+      - name: Push update branch
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          BRANCH: update-base-translation
+        run: |
+          git config user.name "Litsx2 Bot"
+          git config user.email "Litsx2Bot@users.noreply.github.com"
+          git add -A
+          git commit -m "[ci skip] Qt: Update Base Translation."
+          git push --force origin "HEAD:${BRANCH}"
+
+      - name: Open pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          # A PAT in LITSX2_BOT_TOKEN sidesteps the repository setting "Allow
+          # GitHub Actions to create and approve pull requests", which gates
+          # every pull request opened with the workflow token.
+          GH_TOKEN: ${{ secrets.LITSX2_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          BRANCH: update-base-translation
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // ""' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            echo "Pull request already open: $existing"
+            exit 0
+          fi
+
+          if gh pr create --base "$BASE" --head "$BRANCH" \
+              --title "Qt: Update Base Translation" \
+              --body "Daily update of base translation sources." 2>/tmp/pr.err; then
+            echo "Opened pull request for $BRANCH."
+            exit 0
+          fi
+
+          # Opening the PR depends on a repository setting we cannot read from
+          # here, so a refusal is reported without failing the run.
+          echo "::warning::Could not open a pull request for $BRANCH. The branch is pushed: https://github.com/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"
+          cat /tmp/pr.err
