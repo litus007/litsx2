@@ -3,6 +3,17 @@ name: 🏭 Update Controller Database
 on:
   schedule:
     - cron: "0 16 * * 1" # every monday @ 12pm EST - https://crontab.guru/#0_16_*_*_1
+  workflow_dispatch: # As well as manually.
+
+# Push the update branch, and open the PR when a token is allowed to.
+permissions:
+  contents: write
+  pull-requests: write
+
+# Two runs force-pushing the same branch would race; queue them instead.
+concurrency:
+  group: update-controller-db
+  cancel-in-progress: false
 
 jobs:
   update-controller-db:
@@ -16,15 +27,54 @@ jobs:
           cd .github/workflows/scripts/controller-db/
           wget -O game_controller_db.txt https://raw.githubusercontent.com/gabomdq/SDL_GameControllerDB/master/gamecontrollerdb.txt
           python ./update-db.py
-          mv ./game_controller_db.txt ${{github.workspace}}/bin/resources/game_controller_db.txt
+          mv ./game_controller_db.txt "${{ github.workspace }}/bin/resources/game_controller_db.txt"
 
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
-        with:
-          title: "PAD: Update to latest controller database"
-          commit-message: "[ci skip] PAD: Update to latest controller database."
-          committer: "Litsx2 Bot <Litsx2Bot@users.noreply.github.com>"
-          author: "Litsx2 Bot <Litsx2Bot@users.noreply.github.com>"
-          body: "Weekly automatic update of SDL Controller DB."
-          branch: update-controller-db
-          delete-branch: true
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The branch is pushed here rather than by an action, so the update
+      # always lands even when no pull request can be opened.
+      - name: Push update branch
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          BRANCH: update-controller-db
+        run: |
+          git config user.name "Litsx2 Bot"
+          git config user.email "Litsx2Bot@users.noreply.github.com"
+          git add -A
+          git commit -m "[ci skip] PAD: Update to latest controller database."
+          git push --force origin "HEAD:${BRANCH}"
+
+      - name: Open pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          # A PAT in LITSX2_BOT_TOKEN sidesteps the repository setting "Allow
+          # GitHub Actions to create and approve pull requests", which gates
+          # every pull request opened with the workflow token.
+          GH_TOKEN: ${{ secrets.LITSX2_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          BRANCH: update-controller-db
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          existing=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // ""' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            echo "Pull request already open: $existing"
+            exit 0
+          fi
+
+          if gh pr create --base "$BASE" --head "$BRANCH" \
+              --title "PAD: Update to latest controller database" \
+              --body "Weekly automatic update of SDL Controller DB." 2>/tmp/pr.err; then
+            echo "Opened pull request for $BRANCH."
+            exit 0
+          fi
+
+          # Opening the PR depends on a repository setting we cannot read from
+          # here, so a refusal is reported without failing the run.
+          echo "::warning::Could not open a pull request for $BRANCH. The branch is pushed: https://github.com/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1"
+          cat /tmp/pr.err
