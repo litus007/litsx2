@@ -71,6 +71,7 @@ private:
 	QString m_release_url;
 	QString m_download_url;
 	int m_download_size = 0;
+	QString m_download_digest;
 
 	bool m_display_messages = false;
 };

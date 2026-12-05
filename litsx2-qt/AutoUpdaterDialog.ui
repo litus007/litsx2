@@ -84,6 +84,19 @@
     </widget>
    </item>
    <item>
+    <widget class="QLabel" name="downloadDigest">
+     <property name="text">
+      <string>SHA-256: </string>
+     </property>
+     <property name="textInteractionFlags">
+      <set>Qt::TextInteractionFlag::TextSelectableByMouse|Qt::TextInteractionFlag::TextSelectableByKeyboard</set>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QTextBrowser" name="updateNotes"/>
    </item>
    <item>

@@ -271,6 +271,7 @@ void AutoUpdaterDialog::getLatestReleaseComplete(s32 status_code, std::vector<u8
 	// used when a release does not carry it.
 	m_download_url.clear();
 	m_download_size = 0;
+	m_download_digest.clear();
 	for (const QJsonValue& asset_value : release[QStringLiteral("assets")].toArray())
 	{
 		const QJsonObject asset(asset_value.toObject());
@@ -278,6 +279,12 @@ void AutoUpdaterDialog::getLatestReleaseComplete(s32 status_code, std::vector<u8
 		{
 			m_download_url = asset[QStringLiteral("browser_download_url")].toString();
 			m_download_size = asset[QStringLiteral("size")].toInt();
+			// GitHub reports an immutable "sha256:<hex>" digest for every uploaded
+			// asset, so the published hash needs no extra request.
+			m_download_digest = asset[QStringLiteral("digest")].toString();
+			static const QString sha256_prefix(QStringLiteral("sha256:"));
+			if (m_download_digest.startsWith(sha256_prefix))
+				m_download_digest = m_download_digest.mid(sha256_prefix.size());
 			break;
 		}
 	}
@@ -347,6 +354,13 @@ void AutoUpdaterDialog::checkIfUpdateNeeded()
 		m_ui.downloadSize->setText(tr("Download Size: %1 MB").arg(static_cast<double>(m_download_size) / 1048576.0, 0, 'f', 2));
 	else
 		m_ui.downloadSize->hide();
+
+	// The portable package is unpacked by hand after downloading it from the
+	// release page, so show the published hash for the user to compare.
+	if (!m_download_digest.isEmpty())
+		m_ui.downloadDigest->setText(tr("SHA-256: %1").arg(m_download_digest));
+	else
+		m_ui.downloadDigest->hide();
 
 	// Release bodies are written in Markdown, which QTextBrowser can render.
 	if (m_release_notes.isEmpty())
