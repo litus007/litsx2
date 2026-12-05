@@ -13,7 +13,9 @@ jobs:
       actions: write
     steps:
       - name: Clean Caches
-        uses: Litsx2/cache-clean-action@v1.1.0
+        # Upstream action lives in the PCSX2 org; Litsx2/cache-clean-action does
+        # not exist, which made this job fail at setup ("repository not found").
+        uses: PCSX2/cache-clean-action@v1.1.0
         with:
           items: '[{"key": " deps", "count": 4}, {"key": " ccache", "count": 1}, {"key": " flatpak", "count": 1}]'
           token: ${{ secrets.GITHUB_TOKEN }}

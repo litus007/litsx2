@@ -6,3 +6,7 @@
 *.props text eol=crlf
 *.vcxproj text eol=crlf
 *.vcxproj.filters text eol=crlf
+
+# Scripts run on the Linux CI runners: CRLF makes the shebang unusable.
+*.sh text eol=lf
+*.py text eol=lf

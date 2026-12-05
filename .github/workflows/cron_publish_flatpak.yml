@@ -1,8 +1,12 @@
 name: 📦 Publish Flathub Release
 
+# The nightly schedule is disabled in this fork: net.litsx2.Litsx2 is not a
+# Flathub app (flathub.org returns 404 for it) and the publishing tokens
+# (FLATHUB_TOKEN / FLATHUB_BETA_TOKEN) do not exist here, so the build could
+# never get past "Push to Flathub". Run it by hand once publishing is set up.
 on:
-  schedule:
-    - cron: "0 0 * * *" # Every day at 12am UTC.
+  # schedule:
+  #   - cron: "0 0 * * *" # Every day at 12am UTC.
   workflow_dispatch: # As well as manually.
     inputs:
       stableBuild:
