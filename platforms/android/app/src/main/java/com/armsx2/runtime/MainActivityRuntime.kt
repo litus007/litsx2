@@ -67,6 +67,7 @@ import com.armsx2.runtime.MainActivityRuntime.Companion.romsDirs
 import com.armsx2.ui.Colors
 import com.armsx2.ui.InGameOverlay
 import com.armsx2.ui.WindowImpl
+import com.armsx2.ui.common.detachedFromParent
 import compose.icons.LineAwesomeIcons
 import compose.icons.lineawesomeicons.Android
 import kotlinx.coroutines.CoroutineScope
@@ -608,15 +609,24 @@ open class MainActivityRuntime : ComponentActivity() {
                 confirmLabel = com.armsx2.i18n.I18n.get(if (quit) "games.toolbar.exit" else "action.close"),
                 destructive = true,
                 onDismiss = { if (wasRunning) resume() },
-            ) {
-                // Stop the VM (flushes memcards/savestate), then finish the app once the VM has
-                // fully unwound: never finish inline (stop() is async).
-                if (quit) {
-                    quitAfterStop = true
-                    stop()
-                } else {
-                    closeGame()
-                }
+            ) { closeFromHotkey(quit) }
+        }
+
+        /** The no-confirm Close Game hotkeys: close at once. Not while a question is up, which
+         *  would be left over the library. */
+        fun closeGameNow(quit: Boolean) {
+            if (com.armsx2.ui.common.GlobalConfirm.pending.value != null) return
+            closeFromHotkey(quit)
+        }
+
+        /** Stops the VM (flushes memcards/savestate); for Close Game & Quit the app finishes once the
+         *  VM has fully unwound, never inline (stop() is async). */
+        private fun closeFromHotkey(quit: Boolean) {
+            if (quit) {
+                quitAfterStop = true
+                stop()
+            } else {
+                closeGame()
             }
         }
 
@@ -3374,7 +3384,7 @@ open class MainActivityRuntime : ComponentActivity() {
                                 resume()
                             }
                         }
-                        AndroidView(factory = { surface.value!! }, modifier = Modifier
+                        AndroidView(factory = { surface.value!!.detachedFromParent() }, modifier = Modifier
                             // Drop the surface from the focus system while ANY
                             // Compose frontend surface (pause overlay, in-game
                             // manager/Save-Load screen, library) is open, or while
@@ -4224,6 +4234,14 @@ open class MainActivityRuntime : ComponentActivity() {
                 }
                 ControllerMappings.SysHotkey.QUIT_APP -> {
                     if (down && event.repeatCount == 0) confirmCloseGame(quit = true)
+                    return true
+                }
+                ControllerMappings.SysHotkey.CLOSE_GAME_NOW -> {
+                    if (down && event.repeatCount == 0) closeGameNow(quit = false)
+                    return true
+                }
+                ControllerMappings.SysHotkey.QUIT_APP_NOW -> {
+                    if (down && event.repeatCount == 0) closeGameNow(quit = true)
                     return true
                 }
                 ControllerMappings.SysHotkey.SAVE_AND_EXIT -> {
@@ -6020,6 +6038,8 @@ open class MainActivityRuntime : ComponentActivity() {
             ControllerMappings.SysHotkey.ACHIEVEMENTS -> com.armsx2.ui.emulation.EmulationMenuInputController.open(com.armsx2.ui.emulation.EmulationMenuTab.Achievements)
             ControllerMappings.SysHotkey.CLOSE_GAME -> confirmCloseGame(quit = false)
             ControllerMappings.SysHotkey.QUIT_APP -> confirmCloseGame(quit = true)
+            ControllerMappings.SysHotkey.CLOSE_GAME_NOW -> closeGameNow(quit = false)
+            ControllerMappings.SysHotkey.QUIT_APP_NOW -> closeGameNow(quit = true)
             ControllerMappings.SysHotkey.SAVE_AND_EXIT -> closeGame(saveAutosave = true)
             ControllerMappings.SysHotkey.RESET_GAME -> restart()
             ControllerMappings.SysHotkey.SLOW_DOWN -> toggleSlowDown()
