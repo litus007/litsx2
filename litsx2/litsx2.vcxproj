@@ -364,6 +364,7 @@
     <ClCompile Include="Host.cpp" />
     <ClCompile Include="Input\DInputSource.cpp" />
     <ClCompile Include="Input\InputManager.cpp" />
+    <ClCompile Include="Input\NetworkInputSource.cpp" />
     <ClCompile Include="Input\InputSource.cpp" />
     <ClCompile Include="Input\SDLInputSource.cpp" />
     <ClCompile Include="Input\XInputSource.cpp" />
@@ -811,6 +812,7 @@
     <ClInclude Include="Host.h" />
     <ClInclude Include="Input\DInputSource.h" />
     <ClInclude Include="Input\InputManager.h" />
+    <ClInclude Include="Input\NetworkInputSource.h" />
     <ClInclude Include="Input\InputSource.h" />
     <ClInclude Include="Input\SDLInputSource.h" />
     <ClInclude Include="Input\XInputSource.h" />
