@@ -124,7 +124,7 @@ oprofile_data/
 /bin-arm64
 
 # Packaging output (portable folder, zip, APK and installer built by the Inno Setup script below)
-/dist/
+/dist/*
 # ...but the installer script itself is source and must be kept
 !/dist/installer/
 !/dist/installer/Litsx2.iss
