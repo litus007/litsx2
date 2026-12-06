@@ -10,6 +10,12 @@
 #include <algorithm>
 #include <chrono>
 
+static bool HasJpegEncoder()
+{
+	const QList<QByteArray> formats = QImageWriter::supportedImageFormats();
+	return formats.contains(QByteArrayLiteral("jpeg")) || formats.contains(QByteArrayLiteral("jpg"));
+}
+
 #if defined(_WIN32)
 
 #ifndef WIN32_LEAN_AND_MEAN
@@ -37,12 +43,6 @@ namespace
 	{
 		return QStringLiteral("0x%1")
 			.arg(static_cast<qulonglong>(static_cast<unsigned long>(hr)), 8, 16, QLatin1Char('0'));
-	}
-
-	bool HasJpegEncoder()
-	{
-		const QList<QByteArray> formats = QImageWriter::supportedImageFormats();
-		return formats.contains(QByteArrayLiteral("jpeg")) || formats.contains(QByteArrayLiteral("jpg"));
 	}
 
 	QImage::Format GetQImageFormat(DXGI_FORMAT format)
