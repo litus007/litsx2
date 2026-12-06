@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>ARMSX2 Setup Wizard</string>
+   <string>Litsx2 Setup Wizard</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -924,7 +924,7 @@
        <item>
         <widget class="QLabel" name="autoTuneIntro">
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Automatic Performance Tuning&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When a game can't keep full speed, ARMSX2 tries lighter settings for that game one at a time and keeps the ones that help. What it changed is saved with the game's own settings, and you can reset it for any game from the game's properties.&lt;/p&gt;&lt;p&gt;You can change this later under Settings, Emulation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;Automatic Performance Tuning&lt;/span&gt;&lt;/p&gt;&lt;p&gt;When a game can't keep full speed, Litsx2 tries lighter settings for that game one at a time and keeps the ones that help. What it changed is saved with the game's own settings, and you can reset it for any game from the game's properties.&lt;/p&gt;&lt;p&gt;You can change this later under Settings, Emulation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
@@ -976,7 +976,7 @@
        <item>
         <widget class="QLabel" name="driverIntro">
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;GPU Driver&lt;/span&gt;&lt;/p&gt;&lt;p&gt;ARMSX2 builds its own Vulkan driver for Qualcomm Adreno GPUs. It is the driver ARMSX2 is tuned for, and it is recommended over the one that came with your system. It is used by ARMSX2 only; nothing is installed into the system.&lt;/p&gt;&lt;p&gt;ARMSX2 restarts once when you finish setup so the driver can load. You can skip this and choose a driver later under Settings, GPU Drivers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:14pt; font-weight:700;&quot;&gt;GPU Driver&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Litsx2 builds its own Vulkan driver for Qualcomm Adreno GPUs. It is the driver Litsx2 is tuned for, and it is recommended over the one that came with your system. It is used by Litsx2 only; nothing is installed into the system.&lt;/p&gt;&lt;p&gt;Litsx2 restarts once when you finish setup so the driver can load. You can skip this and choose a driver later under Settings, GPU Drivers.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
@@ -1075,7 +1075,7 @@
        <item>
         <widget class="QLabel" name="completeIntro">
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Setup Complete!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;You are now ready to run games.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Warning: Do not run untrusted programs in ARMSX2. It is not a sandbox and cannot protect your computer from malicious software.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Further options are available under the settings menu. You can also use the Big Picture UI for navigation entirely with a gamepad.&lt;/p&gt;&lt;p&gt;We hope you enjoy using ARMSX2.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Setup Complete!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;You are now ready to run games.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Warning: Do not run untrusted programs in Litsx2. It is not a sandbox and cannot protect your computer from malicious software.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Further options are available under the settings menu. You can also use the Big Picture UI for navigation entirely with a gamepad.&lt;/p&gt;&lt;p&gt;We hope you enjoy using Litsx2.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
@@ -1091,7 +1091,7 @@
           <bool>false</bool>
          </property>
          <property name="text">
-          <string>The GPU driver you installed loads when ARMSX2 starts again. ARMSX2 restarts once when you press Finish.</string>
+          <string>The GPU driver you installed loads when Litsx2 starts again. Litsx2 restarts once when you press Finish.</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>
@@ -1108,7 +1108,7 @@
        <item>
         <widget class="QCheckBox" name="addToApplicationMenu">
          <property name="text">
-          <string>Add ARMSX2 to the Application Menu</string>
+          <string>Add Litsx2 to the Application Menu</string>
          </property>
         </widget>
        </item>

@@ -130,6 +130,25 @@ static constexpr unsigned int __pagealignsize = 0x1000;
 #define __ri __fi
 #endif
 
+// A lambda the compiler must inline (the GS renderer's target-finding lambdas capture locals that would
+// otherwise sit in memory for the whole of Draw()). MSVC has no attribute for this; its optimiser inlines
+// them at /O2 regardless.
+#if defined(_MSC_VER)
+#define __always_inline_lambda
+#else
+#define __always_inline_lambda __attribute__((always_inline))
+#endif
+
+// Prefetch hint. MSVC spells the same hint _mm_prefetch.
+#if defined(_MSC_VER)
+#ifdef __cplusplus
+#include <xmmintrin.h>
+#endif
+#define __prefetch(addr) _mm_prefetch(reinterpret_cast<const char*>(addr), _MM_HINT_T0)
+#else
+#define __prefetch(addr) __builtin_prefetch(addr)
+#endif
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // Safe deallocation macros -- checks pointer validity (non-null) when needed, and sets
 // pointer to null after deallocation.

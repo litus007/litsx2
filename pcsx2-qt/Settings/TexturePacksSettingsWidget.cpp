@@ -834,7 +834,7 @@ void TexturePacksSettingsWidget::showDetail(const Row* row)
 		if (!note.isEmpty())
 			note += QStringLiteral("\n\n");
 		note += tr("These textures are ASTC compressed, so they need a GPU with ASTC support. Apple, Qualcomm, Arm and Asahi GPUs have it; many PC GPUs do not. "
-				   "ARMSX2 checks this while a game is running.");
+				   "Litsx2 checks this while a game is running.");
 		m_ui.detailDescription->setText(note);
 		m_ui.detailDescription->setVisible(true);
 	}

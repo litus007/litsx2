@@ -26,7 +26,7 @@ public:
 	SetupWizardDialog();
 	~SetupWizardDialog();
 
-	/// True if the wizard installed a GPU driver pack and selected it. A pack loads when ARMSX2 starts,
+	/// True if the wizard installed a GPU driver pack and selected it. A pack loads when Litsx2 starts,
 	/// so the caller restarts after the wizard.
 	bool driverPackInstalled() const { return m_driver_installed; }
 

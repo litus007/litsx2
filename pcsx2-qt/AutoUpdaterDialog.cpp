@@ -97,7 +97,7 @@ AutoUpdaterDialog::~AutoUpdaterDialog() = default;
 
 bool AutoUpdaterDialog::isSupported()
 {
-	// ARMSX2: the auto-updater is temporarily disabled — there is no ARMSX2
+	// Litsx2: the auto-updater is temporarily disabled — there is no Litsx2
 	// update channel yet. Remove this early return to restore the original
 	// platform-detection logic below.
 	return false;
@@ -828,7 +828,7 @@ bool AutoUpdaterDialog::processUpdate(const std::vector<u8>& data, QProgressDial
 	}
 	QString open_path;
 	{
-		QTemporaryDir temp_dir(info.path() + QStringLiteral("/ARMSX2-UpdateStaging-XXXXXX"));
+		QTemporaryDir temp_dir(info.path() + QStringLiteral("/Litsx2-UpdateStaging-XXXXXX"));
 		if (!temp_dir.isValid())
 		{
 			reportError("Failed to create update staging directory");

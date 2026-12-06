@@ -101,8 +101,8 @@ void DriverPacksSettingsWidget::init()
 	m_ui.availableList->setColumnWidth(AvailableSize, 70);
 	m_ui.availableList->setColumnWidth(AvailablePublished, 90);
 	m_ui.x11Warning->setStyleSheet(QStringLiteral("QLabel { background: #fff3cd; color: #664d03; border: 1px solid #ffda6a; border-radius: 4px; padding: 6px; }"));
-	m_ui.chooseNote->setText(tr("A driver takes effect the next time ARMSX2 starts. Apply & Restart saves your choice, closes ARMSX2 and starts it again. "
-								"Driver packs are used for ARMSX2 only; nothing is installed into the system."));
+	m_ui.chooseNote->setText(tr("A driver takes effect the next time Litsx2 starts. Apply & Restart saves your choice, closes Litsx2 and starts it again. "
+								"Driver packs are used for Litsx2 only; nothing is installed into the system."));
 
 	const DriverPacks::Availability availability = m_manager->GetAvailability();
 	m_available = availability.IsAvailable();
@@ -131,9 +131,9 @@ void DriverPacksSettingsWidget::init()
 	connect(m_ui.installedList, &QTreeWidget::itemSelectionChanged, this, &DriverPacksSettingsWidget::onInstalledSelectionChanged);
 
 	dialog()->registerWidgetHelp(m_ui.driverCombo, tr("Driver"), tr("System driver"),
-		tr("The Vulkan driver ARMSX2 uses. A driver pack replaces the system's driver for ARMSX2 only and takes effect when ARMSX2 starts."));
+		tr("The Vulkan driver Litsx2 uses. A driver pack replaces the system's driver for Litsx2 only and takes effect when Litsx2 starts."));
 	dialog()->registerWidgetHelp(m_ui.applyButton, tr("Apply &amp; Restart"), tr("N/A"),
-		tr("Saves the choice, closes ARMSX2 (stopping a running game) and starts it again with the chosen driver."));
+		tr("Saves the choice, closes Litsx2 (stopping a running game) and starts it again with the chosen driver."));
 	dialog()->registerWidgetHelp(m_ui.availableList, tr("Available Drivers"), tr("N/A"),
 		tr("Driver packs published for this device. Select one and press Download. The download is checked against its published checksum, and the driver is test-loaded before it is kept."));
 
@@ -225,8 +225,8 @@ void DriverPacksSettingsWidget::refreshCurrent()
 
 		case DriverPacks::ApplyOutcome::EnvironmentAlreadySet:
 			text = tr("Using the Vulkan driver your launcher or environment chose.");
-			note = tr("VK_DRIVER_FILES or VK_ICD_FILENAMES was already set when ARMSX2 started (the ROCKNIX launcher does this), so a pack chosen here "
-					  "is not used. Change the driver in the launcher, or start ARMSX2 without those variables.");
+			note = tr("VK_DRIVER_FILES or VK_ICD_FILENAMES was already set when Litsx2 started (the ROCKNIX launcher does this), so a pack chosen here "
+					  "is not used. Change the driver in the launcher, or start Litsx2 without those variables.");
 			break;
 
 		case DriverPacks::ApplyOutcome::PackMissing:
@@ -240,7 +240,7 @@ void DriverPacksSettingsWidget::refreshCurrent()
 			if (applied.gpu == DriverPacks::GpuFamily::MaliKbase)
 				note = tr("The driver pack %1 is selected, but this device has no Mali GPU that malisx2 supports on Arm's kernel driver, so it is not used.").arg(QString::fromStdString(applied.pack_id));
 			else if (applied.gpu == DriverPacks::GpuFamily::Unknown)
-				note = tr("The driver pack %1 is for a GPU this version of ARMSX2 does not know, so it is not used.").arg(QString::fromStdString(applied.pack_id));
+				note = tr("The driver pack %1 is for a GPU this version of Litsx2 does not know, so it is not used.").arg(QString::fromStdString(applied.pack_id));
 			else
 				note = tr("The driver pack %1 is selected, but this device has no Adreno GPU, so it is not used.").arg(QString::fromStdString(applied.pack_id));
 			break;
@@ -256,8 +256,8 @@ void DriverPacksSettingsWidget::refreshCurrent()
 	if (note.isEmpty() && !environmentOverrides() && stored != appliedId())
 	{
 		const DriverPacks::InstalledDriver* driver = findInstalled(stored);
-		note = stored.empty() ? tr("The system driver is selected and will be used after ARMSX2 restarts.") :
-		                        tr("%1 is selected and will be used after ARMSX2 restarts.").arg(driver ? driverTitle(*driver) : QString::fromStdString(stored));
+		note = stored.empty() ? tr("The system driver is selected and will be used after Litsx2 restarts.") :
+		                        tr("%1 is selected and will be used after Litsx2 restarts.").arg(driver ? driverTitle(*driver) : QString::fromStdString(stored));
 	}
 
 	m_ui.currentDriverLabel->setText(text);
@@ -351,7 +351,7 @@ void DriverPacksSettingsWidget::onApplyClicked()
 	const DriverPacks::InstalledDriver* driver = id.empty() ? nullptr : findInstalled(id);
 	const QString name = driver ? driverTitle(*driver) : tr("the system driver");
 
-	QString message = tr("ARMSX2 will close and start again to use %1.").arg(name);
+	QString message = tr("Litsx2 will close and start again to use %1.").arg(name);
 	if (QtHost::IsVMValid())
 		message += tr("\n\nThe running game will be stopped first.");
 	if (m_installing)
@@ -360,7 +360,7 @@ void DriverPacksSettingsWidget::onApplyClicked()
 	if (QMessageBox::question(this, tr("Apply and Restart"), message) != QMessageBox::Yes)
 		return;
 
-	// Stop the download now, instead of leaving it running while ARMSX2 shuts down.
+	// Stop the download now, instead of leaving it running while Litsx2 shuts down.
 	if (m_installing)
 		m_install_cancel.Cancel();
 
@@ -372,7 +372,7 @@ void DriverPacksSettingsWidget::onApplyClicked()
 	if (!DriverPacks::BuildRelaunchPlan(&plan, &error))
 	{
 		QMessageBox::warning(this, tr("Apply and Restart"),
-			tr("The choice is saved, but ARMSX2 cannot restart itself (%1). Close it and start it again.").arg(QString::fromStdString(error)));
+			tr("The choice is saved, but Litsx2 cannot restart itself (%1). Close it and start it again.").arg(QString::fromStdString(error)));
 		refreshCurrent();
 		onChoiceChanged();
 		return;
@@ -380,7 +380,7 @@ void DriverPacksSettingsWidget::onApplyClicked()
 
 	// The restart is armed at the moment Qt really leaves its event loop: a game that refuses to stop
 	// (the memory card is still saving) cancels the quit, and then nothing may start a second copy
-	// whenever ARMSX2 is closed later.
+	// whenever Litsx2 is closed later.
 	auto connection = std::make_shared<QMetaObject::Connection>();
 	*connection = connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, QCoreApplication::instance(), [plan, connection]() {
 		std::string relaunch_error;
@@ -413,7 +413,7 @@ void DriverPacksSettingsWidget::onDeleteClicked()
 
 	QString message = tr("Delete the driver pack \"%1\"?\n\nIts files are removed from the drivers folder.").arg(driverTitle(*driver));
 	if (id == appliedId())
-		message += tr("\n\nARMSX2 is using it now and keeps working until it is closed; after that it uses the system driver.");
+		message += tr("\n\nLitsx2 is using it now and keeps working until it is closed; after that it uses the system driver.");
 	if (QMessageBox::question(this, tr("Delete Driver Pack"), message) != QMessageBox::Yes)
 		return;
 

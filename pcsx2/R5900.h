@@ -161,6 +161,12 @@ union FPRreg {
 	double d;
 	u64 UD;
 
+	// The x86 recompiler (pcsx2/x86) addresses the slot's low word directly, as upstream does: the
+	// same four bytes Word() returns in the non-relocated format the x86 JIT runs in.
+	float f;
+	u32 UL;
+	s32 SL;
+
 	u32 Word() const { return g_eeFprSlotsRelocated ? eeFprNarrowBits(UD) : static_cast<u32>(UD); }
 	void SetWord(u32 word) { UD = g_eeFprSlotsRelocated ? eeFprWidenBits(word) : word; }
 };

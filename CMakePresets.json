@@ -97,6 +97,43 @@
                 "X11_API": "OFF",
                 "WAYLAND_API": "ON"
             }
+        },
+        {
+            "name": "msvc-base",
+            "displayName": "MSVC x64 Base",
+            "description": "Base preset for a 64-bit Windows desktop build with MSVC and Ninja. Only for inheriting from. Run it from a VS 2022 developer environment (vcvars64) so cl.exe is on PATH. Qt is taken from the aqt install already present under deps/; change the 6.10.3 path when the vendored Qt version changes.",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build-qt",
+            "generator": "Ninja",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl",
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/deps;${sourceDir}/deps/6.10.3/msvc2022_64"
+            }
+        },
+        {
+            "name": "msvc-x64-release",
+            "displayName": "MSVC x64 Release (Qt)",
+            "description": "Desktop Qt UI build for 64-bit Windows: Ninja, Release, MSVC, no Qt debugger (KDDockWidgets is not part of the vendored deps).",
+            "inherits": "msvc-base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "ENABLE_QT_UI": "ON",
+                "ENABLE_QT_DEBUGGER": "OFF",
+                "ENABLE_TESTS": "OFF"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "msvc-x64-release",
+            "displayName": "MSVC x64 Release (Qt)",
+            "configurePreset": "msvc-x64-release",
+            "configuration": "Release"
         }
     ]
 }

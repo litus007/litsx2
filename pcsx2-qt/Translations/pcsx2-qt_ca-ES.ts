@@ -580,7 +580,75 @@ Token d'accès generat a %2.</translation>
       <source>Not Logged In.</source>
       <translation>No s'ha iniciat sessió.</translation>
     </message>
-  </context>
+      <message>
+        <source>Unlock Notification Duration</source>
+        <translation>Durada de la notificació de desbloqueig</translation>
+    </message>
+    <message>
+        <source>3 Seconds</source>
+        <translation>3 segons</translation>
+    </message>
+    <message>
+        <source>Determines the display duration for achievement unlock popups.</source>
+        <translation>Determina la durada de visualització de les finestres emergents de desbloqueig d'assoliments.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Notification Duration</source>
+        <translation>Durada de la notificació de la classificació</translation>
+    </message>
+    <message>
+        <source>Determines the display duration for leaderboard notification popups.</source>
+        <translation>Determina la durada de visualització de les finestres emergents de notificació de la classificació.</translation>
+    </message>
+    <message>
+        <source>Plays a sound effect when achievement notifications appear.</source>
+        <translation>Reprodueix un efecte de so quan apareixen notificacions d'assoliments.</translation>
+    </message>
+    <message>
+        <source>Notification Sound Path</source>
+        <translation>Camí del so de notificació</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminat</translation>
+    </message>
+    <message>
+        <source>Custom audio file to play for achievement notification alerts.</source>
+        <translation>Fitxer d'àudio personalitzat per reproduir com a alerta de notificació d'assoliments.</translation>
+    </message>
+    <message>
+        <source>Unlock Sound</source>
+        <translation>So de desbloqueig</translation>
+    </message>
+    <message>
+        <source>Plays a sound effect when an achievement is unlocked.</source>
+        <translation>Reprodueix un efecte de so quan es desbloqueja un assoliment.</translation>
+    </message>
+    <message>
+        <source>Unlock Sound Path</source>
+        <translation>Camí del so de desbloqueig</translation>
+    </message>
+    <message>
+        <source>Custom audio file to play when an achievement is unlocked.</source>
+        <translation>Fitxer d'àudio personalitzat per reproduir quan es desbloqueja un assoliment.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Sound</source>
+        <translation>So de la classificació</translation>
+    </message>
+    <message>
+        <source>Plays a sound effect when submitting a leaderboard entry.</source>
+        <translation>Reprodueix un efecte de so en enviar una entrada de classificació.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Sound Path</source>
+        <translation>Camí del so de la classificació</translation>
+    </message>
+    <message>
+        <source>Custom audio file to play when submitting a leaderboard score.</source>
+        <translation>Fitxer d'àudio personalitzat per reproduir en enviar una puntuació de classificació.</translation>
+    </message>
+</context>
   <context>
     <name>Achievements</name>
     <message>
@@ -1318,7 +1386,47 @@ Missatges sense llegir: {2}</translation>
       <extracomment>Do not translate the &quot;.backup&quot; extension.</extracomment>
       <translation>Crea una còpia de seguretat d'un estat desat si ja existeix. La còpia de seguretat té l'extensió .backup.</translation>
     </message>
-  </context>
+      <message>
+        <source>Performs just-in-time binary translation of 64-bit MIPS-IV machine code to native code.</source>
+        <translation>Fa traducció binària just-in-time de codi màquina MIPS-IV de 64 bits a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Enables emulation of the EE&apos;s hardware cache. Interpreter only, provided for diagnostics.</source>
+        <translation>Activa l'emulació de la memòria cau de maquinari de l'EE. Només intèrpret, per a diagnòstic.</translation>
+    </message>
+    <message>
+        <source>Performs just-in-time binary translation of Vector Unit 0 (VU0) microprograms to native code.</source>
+        <translation>Fa traducció binària just-in-time de microprogrames de la Unitat Vectorial 0 (VU0) a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Performs just-in-time binary translation of Vector Unit 1 (VU1) microprograms to native code.</source>
+        <translation>Fa traducció binària just-in-time de microprogrames de la Unitat Vectorial 1 (VU1) a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Performs just-in-time binary translation of 32-bit MIPS-I machine code to native code.</source>
+        <translation>Fa traducció binària just-in-time de codi màquina MIPS-I de 32 bits a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Enable PINE</source>
+        <translation>Activa PINE</translation>
+    </message>
+    <message>
+        <source>Enables the PINE Inter-Process Communication system, allowing external programs to interact with the emulator.</source>
+        <translation>Activa el sistema de comunicació entre processos PINE, que permet que programes externs interactuïn amb l'emulador.</translation>
+    </message>
+    <message>
+        <source>PINE Slot</source>
+        <translation>Ranura PINE</translation>
+    </message>
+    <message>
+        <source>28011</source>
+        <translation>28011</translation>
+    </message>
+    <message>
+        <source>The network port slot used for PINE IPC connections.</source>
+        <translation>La ranura de port de xarxa utilitzada per a les connexions IPC de PINE.</translation>
+    </message>
+</context>
   <context>
     <name>AdvancedSystemSettingsWidget</name>
     <message>
@@ -2010,7 +2118,31 @@ Missatges sense llegir: {2}</translation>
       <source>Maximum Latency: %1 ms (minimum output latency unknown)</source>
       <translation>Latència Màxima: %1 ms (latència mínima de sortida desconeguda)</translation>
     </message>
-  </context>
+      <message>
+        <source>Minimal Output Latency</source>
+        <translation>Latència de sortida mínima</translation>
+    </message>
+    <message>
+        <source>When enabled, the minimum supported output latency will be used for the host API.</source>
+        <translation>Quan s'activa, s'utilitzarà la latència de sortida mínima compatible amb l'API de l'amfitrió.</translation>
+    </message>
+    <message>
+        <source>Driver</source>
+        <translation>Controlador</translation>
+    </message>
+    <message>
+        <source>Selects the host audio driver used by the audio backend.</source>
+        <translation>Selecciona el controlador d'àudio de l'amfitrió utilitzat pel backend d'àudio.</translation>
+    </message>
+    <message>
+        <source>Output Device</source>
+        <translation>Dispositiu de sortida</translation>
+    </message>
+    <message>
+        <source>Selects the physical audio output device on the host machine.</source>
+        <translation>Selecciona el dispositiu físic de sortida d'àudio de l'equip amfitrió.</translation>
+    </message>
+</context>
   <context>
     <name>AudioStream</name>
     <message>
@@ -2313,7 +2445,15 @@ Missatges sense llegir: {2}</translation>
       <source>Removes emulation speed throttle until the game starts to reduce startup time.</source>
       <translation>Desactiva el limitador de velocitat fins que el joc comenci a executar-se per a reduir el temps d'arrencada.</translation>
     </message>
-  </context>
+      <message>
+        <source>Default</source>
+        <translation>Predeterminat</translation>
+    </message>
+    <message>
+        <source>The directory searched by PCSX2 to detect valid PlayStation 2 BIOS ROM images.</source>
+        <translation>El directori on PCSX2 cerca imatges ROM de BIOS de PlayStation 2 vàlides.</translation>
+    </message>
+</context>
   <context>
     <name>BreakpointDialog</name>
     <message>
@@ -2409,7 +2549,51 @@ Missatges sense llegir: {2}</translation>
       <source>Invalid Size</source>
       <translation>Mida no vàlida</translation>
     </message>
-  </context>
+      <message>
+        <source>Log When Hit</source>
+        <translation>Registra en assolir-lo</translation>
+    </message>
+    <message>
+        <source>Log Format</source>
+        <translation>Format del registre</translation>
+    </message>
+    <message>
+        <source>Logged to the console when the breakpoint is hit. Wrap an expression in braces to substitute its value, e.g. &quot;ra={ra} val={[sp,4]}&quot;. Use &quot;{{&quot; and &quot;}}&quot; for literal braces.</source>
+        <translation>S'escriu a la consola quan s'assoleix el punt de parada. Posa una expressió entre claus per substituir-ne el valor, p. ex. &amp;quot;ra={ra} val={[sp,4]}&amp;quot;. Fes servir &amp;quot;{{&amp;quot; i &amp;quot;}}&amp;quot; per a claus literals.</translation>
+    </message>
+    <message>
+        <source>Hit breakpoint @ {pc}</source>
+        <translation>Punt de parada assolit a {pc}</translation>
+    </message>
+    <message>
+        <source>Log the message and resume execution instead of pausing.</source>
+        <translation>Registra el missatge i reprèn l'execució en lloc d'aturar-se.</translation>
+    </message>
+    <message>
+        <source>Continue on hit</source>
+        <translation>Continua en assolir-lo</translation>
+    </message>
+    <message>
+        <source>Hit Count</source>
+        <translation>Nombre d'assoliments</translation>
+    </message>
+    <message>
+        <source>Max Hits</source>
+        <translation>Assoliments màxims</translation>
+    </message>
+    <message>
+        <source>Automatically disable this breakpoint after it has been hit this many times. Set to 0 for the breakpoint to never disable.</source>
+        <translation>Desactiva automàticament aquest punt de parada després d'assolir-lo aquest nombre de vegades. Posa 0 perquè no es desactivi mai.</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Cap</translation>
+    </message>
+    <message>
+        <source>Invalid Log Format</source>
+        <translation>Format de registre no vàlid</translation>
+    </message>
+</context>
   <context>
     <name>BreakpointModel</name>
     <message>
@@ -3431,7 +3615,11 @@ Missatges sense llegir: {2}</translation>
       <source>Macro will toggle buttons every %1 frames.</source>
       <translation>La macro alternarà els botons cada %1 fotogrames.</translation>
     </message>
-  </context>
+      <message>
+        <source>Macro will toggle buttons every %n frames.</source>
+        <translation>La macro alternarà els botons cada %n fotogrames.</translation>
+    </message>
+</context>
   <context>
     <name>ControllerMacroWidget</name>
     <message>
@@ -4161,7 +4349,159 @@ Vols sobreescriure-la?</translation>
       <source>Override</source>
       <translation>Sobreescriure</translation>
     </message>
-  </context>
+      <message>
+        <source>Enable Network Adapter</source>
+        <translation>Activa l'adaptador de xarxa</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Desmarcat</translation>
+    </message>
+    <message>
+        <source>Enables the network adapter for online functionality and LAN play.</source>
+        <translation>Activa l'adaptador de xarxa per a funcions en línia i joc en xarxa local.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Tipus de dispositiu</translation>
+    </message>
+    <message>
+        <source>Selects the network emulation backend API (e.g. Sockets, TAP, PCAP Bridged, or PCAP Switched).</source>
+        <translation>Selecciona l'API del backend d'emulació de xarxa (p. ex. Sockets, TAP, PCAP Bridged o PCAP Switched).</translation>
+    </message>
+    <message>
+        <source>Adapter / Interface</source>
+        <translation>Adaptador / Interfície</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminat</translation>
+    </message>
+    <message>
+        <source>Selects the host network adapter interface to bind emulated network traffic to.</source>
+        <translation>Selecciona la interfície d'adaptador de xarxa de l'amfitrió a la qual s'enllaça el trànsit de xarxa emulat.</translation>
+    </message>
+    <message>
+        <source>When enabled, DHCP packets will be intercepted and replaced with internal responses.</source>
+        <translation>Quan s'activa, els paquets DHCP s'intercepten i es reemplacen per respostes internes.</translation>
+    </message>
+    <message>
+        <source>PS2 IP Address</source>
+        <translation>Adreça IP de la PS2</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>N/A</translation>
+    </message>
+    <message>
+        <source>IP address for the PS2 virtual network adapter.</source>
+        <translation>Adreça IP de l'adaptador de xarxa virtual de la PS2.</translation>
+    </message>
+    <message>
+        <source>Subnet Mask</source>
+        <translation>Màscara de subxarxa</translation>
+    </message>
+    <message>
+        <source>Subnet mask for the PS2 virtual network adapter.</source>
+        <translation>Màscara de subxarxa de l'adaptador de xarxa virtual de la PS2.</translation>
+    </message>
+    <message>
+        <source>Auto Subnet Mask</source>
+        <translation>Màscara de subxarxa automàtica</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Marcat</translation>
+    </message>
+    <message>
+        <source>Automatically determine the subnet mask based on the IP address class.</source>
+        <translation>Determina automàticament la màscara de subxarxa segons la classe de l'adreça IP.</translation>
+    </message>
+    <message>
+        <source>Gateway Address</source>
+        <translation>Adreça de passarel·la</translation>
+    </message>
+    <message>
+        <source>Gateway address for the PS2 virtual network adapter.</source>
+        <translation>Adreça de passarel·la de l'adaptador de xarxa virtual de la PS2.</translation>
+    </message>
+    <message>
+        <source>Auto Gateway</source>
+        <translation>Passarel·la automàtica</translation>
+    </message>
+    <message>
+        <source>Automatically determine the gateway address based on the IP address.</source>
+        <translation>Determina automàticament l'adreça de passarel·la segons l'adreça IP.</translation>
+    </message>
+    <message>
+        <source>DNS1 Mode</source>
+        <translation>Mode DNS1</translation>
+    </message>
+    <message>
+        <source>Determines how primary DNS requests are handled.</source>
+        <translation>Determina com es gestionen les sol·licituds DNS primàries.</translation>
+    </message>
+    <message>
+        <source>DNS1 Address</source>
+        <translation>Adreça DNS1</translation>
+    </message>
+    <message>
+        <source>Primary DNS server address for the PS2 virtual network adapter.</source>
+        <translation>Adreça del servidor DNS primari per a l'adaptador de xarxa virtual de la PS2.</translation>
+    </message>
+    <message>
+        <source>DNS2 Mode</source>
+        <translation>Mode DNS2</translation>
+    </message>
+    <message>
+        <source>Determines how secondary DNS requests are handled.</source>
+        <translation>Determina com es gestionen les sol·licituds DNS secundàries.</translation>
+    </message>
+    <message>
+        <source>DNS2 Address</source>
+        <translation>Adreça DNS2</translation>
+    </message>
+    <message>
+        <source>Secondary DNS server address for the PS2 virtual network adapter.</source>
+        <translation>Adreça del servidor DNS secundari per a l'adaptador de xarxa virtual de la PS2.</translation>
+    </message>
+    <message>
+        <source>Enable HDD</source>
+        <translation>Activa el disc dur</translation>
+    </message>
+    <message>
+        <source>Enables the internal Hard Disk Drive for expanded storage.</source>
+        <translation>Activa el disc dur intern per ampliar l'emmagatzematge.</translation>
+    </message>
+    <message>
+        <source>DEV9hdd.raw</source>
+        <translation>DEV9hdd.raw</translation>
+    </message>
+    <message>
+        <source>Path to the raw virtual hard disk image file on disk.</source>
+        <translation>Camí del fitxer d'imatge de disc dur virtual en cru.</translation>
+    </message>
+    <message>
+        <source>Enables 48-bit Logical Block Addressing support for virtual hard drives larger than 128 GB.</source>
+        <translation>Activa la compatibilitat amb adreçament de blocs lògics de 48 bits per a discs durs virtuals de més de 128 GB.</translation>
+    </message>
+    <message>
+        <source>HDD Size</source>
+        <translation>Mida del disc dur</translation>
+    </message>
+    <message>
+        <source>40 GB</source>
+        <translation>40 GB</translation>
+    </message>
+    <message>
+        <source>Specifies the capacity in gigabytes when creating a new virtual PS2 hard disk image.</source>
+        <translation>Especifica la capacitat en gigabytes en crear una imatge nova de disc dur virtual de PS2.</translation>
+    </message>
+    <message>
+        <source>New Host</source>
+        <translation>Nou amfitrió</translation>
+    </message>
+</context>
   <context>
     <name>DebugAnalysisSettingsTab</name>
     <message>
@@ -4404,7 +4744,27 @@ Vols sobreescriure-la?</translation>
       <source>Add Symbol File</source>
       <translation>Afegeix un fitxer de símbols</translation>
     </message>
-  </context>
+      <message>
+        <source>Scan Range Start Address</source>
+        <translation>Adreça inicial del rang d'exploració</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Starting memory address (in hexadecimal) to begin scanning for functions.</source>
+        <translation>Adreça de memòria inicial (en hexadecimal) on començar a explorar funcions.</translation>
+    </message>
+    <message>
+        <source>Scan Range End Address</source>
+        <translation>Adreça final del rang d'exploració</translation>
+    </message>
+    <message>
+        <source>Ending memory address (in hexadecimal) to stop scanning for functions.</source>
+        <translation>Adreça de memòria final (en hexadecimal) on aturar l'exploració de funcions.</translation>
+    </message>
+</context>
   <context>
     <name>DebugGSSettingsTab</name>
     <message>
@@ -4509,7 +4869,39 @@ Vols sobreescriure-la?</translation>
       <source>Open...</source>
       <translation>Obrir...</translation>
     </message>
-  </context>
+      <message>
+        <source>Dump Replay Options</source>
+        <translation>Opcions de reproducció d'abocaments</translation>
+    </message>
+    <message>
+        <source>Use Frame Range</source>
+        <translation>Utilitza un interval de fotogrames</translation>
+    </message>
+    <message>
+        <source>Replay Frame Start:</source>
+        <translation>Fotograma inicial de reproducció:</translation>
+    </message>
+    <message>
+        <source>Replay Frame End:</source>
+        <translation>Fotograma final de reproducció:</translation>
+    </message>
+    <message>
+        <source>Replay Loop Count:</source>
+        <translation>Nombre de repeticions:</translation>
+    </message>
+    <message>
+        <source>Performance Metrics Options</source>
+        <translation>Opcions de mètriques de rendiment</translation>
+    </message>
+    <message>
+        <source>Saved Metrics Capture Time:</source>
+        <translation>Temps de captura de mètriques desat:</translation>
+    </message>
+    <message>
+        <source> seconds</source>
+        <translation>segons</translation>
+    </message>
+</context>
   <context>
     <name>DebugInteface</name>
     <message>
@@ -5146,7 +5538,151 @@ Vols sobreescriure-la?</translation>
       <source>Log SIF (EE &lt;-&gt; IOP) activity.</source>
       <translation>Registre de l'activitat SIF (EE &lt;-&gt; IOP).</translation>
     </message>
-  </context>
+      <message>
+        <source>Dump GS Draws</source>
+        <translation>Aboca les crides de dibuix del GS</translation>
+    </message>
+    <message>
+        <source>Enables dumping of GS draws, textures, and render targets to disk for debugging.</source>
+        <translation>Activa l'abocament a disc de les crides de dibuix, textures i destinacions de render del GS per a la depuració.</translation>
+    </message>
+    <message>
+        <source>Save Render Targets</source>
+        <translation>Desa les destinacions de render</translation>
+    </message>
+    <message>
+        <source>Saves render target surfaces on each draw call when GS dumping is active.</source>
+        <translation>Desa les superfícies de destinació de render a cada crida de dibuix quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Frames</source>
+        <translation>Desa els fotogrames</translation>
+    </message>
+    <message>
+        <source>Saves completed frame buffer images when GS dumping is active.</source>
+        <translation>Desa les imatges de memòria intermèdia de fotogrames completades quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Textures</source>
+        <translation>Desa les textures</translation>
+    </message>
+    <message>
+        <source>Saves source texture surfaces on each draw call when GS dumping is active.</source>
+        <translation>Desa les superfícies de textura d'origen a cada crida de dibuix quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Depth Buffer</source>
+        <translation>Desa el búfer de profunditat</translation>
+    </message>
+    <message>
+        <source>Saves depth buffer surfaces on each draw call when GS dumping is active.</source>
+        <translation>Desa les superfícies del búfer de profunditat a cada crida de dibuix quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Alpha Channel</source>
+        <translation>Desa el canal alfa</translation>
+    </message>
+    <message>
+        <source>Saves alpha channel data on each draw call when GS dumping is active.</source>
+        <translation>Desa les dades del canal alfa a cada crida de dibuix quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save GS State Info</source>
+        <translation>Desa la informació d'estat del GS</translation>
+    </message>
+    <message>
+        <source>Saves text metadata describing the GS hardware register state on each draw call.</source>
+        <translation>Desa metadades de text que descriuen l'estat dels registres de maquinari del GS a cada crida de dibuix.</translation>
+    </message>
+    <message>
+        <source>Save Transfer Images</source>
+        <translation>Desa les imatges de transferència</translation>
+    </message>
+    <message>
+        <source>Saves host-to-local and local-to-host image transfer data when GS dumping is active.</source>
+        <translation>Desa les dades de transferència d'imatge de l'amfitrió al local i del local a l'amfitrió quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Draw Statistics</source>
+        <translation>Desa les estadístiques de dibuix</translation>
+    </message>
+    <message>
+        <source>Saves performance metrics and statistics per draw call when GS dumping is active.</source>
+        <translation>Desa les mètriques de rendiment i les estadístiques per crida de dibuix quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Frame Statistics</source>
+        <translation>Desa les estadístiques de fotogrames</translation>
+    </message>
+    <message>
+        <source>Saves performance metrics and statistics per frame when GS dumping is active.</source>
+        <translation>Desa les mètriques de rendiment i les estadístiques per fotograma quan l'abocament del GS està actiu.</translation>
+    </message>
+    <message>
+        <source>Save Hardware Config</source>
+        <translation>Desa la configuració del maquinari</translation>
+    </message>
+    <message>
+        <source>Records the host graphics hardware configuration and renderer settings in the GS dump.</source>
+        <translation>Registra la configuració del maquinari gràfic de l'amfitrió i la configuració del renderitzador a l'abocament del GS.</translation>
+    </message>
+    <message>
+        <source>Save Draw Range Start</source>
+        <translation>Inici de l'interval de dibuixos a desar</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Starting draw call index within each frame to dump.</source>
+        <translation>Índex inicial de crida de dibuix dins de cada fotograma a abocar.</translation>
+    </message>
+    <message>
+        <source>Save Draw Range Count</source>
+        <translation>Nombre de dibuixos de l'interval a desar</translation>
+    </message>
+    <message>
+        <source>Total number of draw calls to dump per frame after the starting draw index.</source>
+        <translation>Nombre total de crides de dibuix a abocar per fotograma després de l'índex inicial.</translation>
+    </message>
+    <message>
+        <source>Save Frame Range Start</source>
+        <translation>Inici de l'interval de fotogrames a desar</translation>
+    </message>
+    <message>
+        <source>Starting frame number to begin dumping GS data.</source>
+        <translation>Número de fotograma inicial per començar a abocar dades del GS.</translation>
+    </message>
+    <message>
+        <source>Save Frame Range Count</source>
+        <translation>Nombre de fotogrames de l'interval a desar</translation>
+    </message>
+    <message>
+        <source>Total number of consecutive frames to dump before stopping.</source>
+        <translation>Nombre total de fotogrames consecutius a abocar abans d'aturar-se.</translation>
+    </message>
+    <message>
+        <source>Hardware Dump Directory</source>
+        <translation>Directori d'abocaments del maquinari</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminat</translation>
+    </message>
+    <message>
+        <source>Destination directory for dumps generated by the hardware renderer.</source>
+        <translation>Directori de destinació dels abocaments generats pel renderitzador de maquinari.</translation>
+    </message>
+    <message>
+        <source>Software Dump Directory</source>
+        <translation>Directori d'abocaments del programari</translation>
+    </message>
+    <message>
+        <source>Destination directory for dumps generated by the software renderer.</source>
+        <translation>Directori de destinació dels abocaments generats pel renderitzador de programari.</translation>
+    </message>
+</context>
   <context>
     <name>DebugUserInterfaceSettingsTab</name>
     <message>
@@ -6391,7 +6927,15 @@ Vols sobreescriure-la?</translation>
       <source>Enter Custom Speed</source>
       <translation>Introdueix la velocitat personalitzada</translation>
     </message>
-  </context>
+      <message>
+        <source>Advanced Frame Display</source>
+        <translation>Visualització avançada de fotogrames</translation>
+    </message>
+    <message>
+        <source>Displays the newest frame immediately at the beginning of the frame raster time, instead of at the end. Can reduce perceived input lag, but may cause problems with some games, such as Soulcalibur II and Baldur&apos;s Gate Dark Alliance II.</source>
+        <translation>Mostra el fotograma més recent immediatament a l'inici del temps de rastreig del fotograma, en lloc del final. Pot reduir la latència d'entrada percebuda, però pot causar problemes en alguns jocs, com Soulcalibur II i Baldur&amp;apos;s Gate Dark Alliance II.</translation>
+    </message>
+</context>
   <context>
     <name>ExpressionParser</name>
     <message>
@@ -6640,7 +7184,39 @@ URL introduïda: %1</translation>
       <source>Saves video recordings to per-game subfolders instead of a shared folder.</source>
       <translation>Desa els enregistraments de vídeo en subcarpetes per jocs en comptes d'una sola carpeta compartida.</translation>
     </message>
-  </context>
+      <message>
+        <source>Default</source>
+        <translation>Predeterminat</translation>
+    </message>
+    <message>
+        <source>Location used for caching compiled shaders, game covers, and temporary files.</source>
+        <translation>Ubicació utilitzada per a la memòria cau de shaders compilats, les portades de jocs i els fitxers temporals.</translation>
+    </message>
+    <message>
+        <source>Location where user pnach cheat files are stored.</source>
+        <translation>Ubicació on es desen els fitxers de trucs pnach de l'usuari.</translation>
+    </message>
+    <message>
+        <source>Location where game box art and cover images are saved.</source>
+        <translation>Ubicació on es desen les caràtules i les imatges de portada dels jocs.</translation>
+    </message>
+    <message>
+        <source>Location where screenshots taken during gameplay are saved.</source>
+        <translation>Ubicació on es desen les captures de pantalla fetes durant el joc.</translation>
+    </message>
+    <message>
+        <source>Location where save state files are saved and loaded from.</source>
+        <translation>Ubicació on es desen i es carreguen els fitxers d'estat desat.</translation>
+    </message>
+    <message>
+        <source>Video Captures Directory</source>
+        <translation>Directori de captures de vídeo</translation>
+    </message>
+    <message>
+        <source>Location where video recordings captured from the emulator are saved.</source>
+        <translation>Ubicació on es desen les gravacions de vídeo capturades de l'emulador.</translation>
+    </message>
+</context>
   <context>
     <name>FullscreenUI</name>
     <message>
@@ -12577,7 +13153,305 @@ Aquesta acció no es pot desfer.</translation>
       <source>Eject Card</source>
       <translation>Expulsa la targeta de memòria</translation>
     </message>
-  </context>
+      <message>
+        <source>Displays a modal dialog when a save state load/save operation fails.</source>
+        <translation>Mostra un diàleg modal quan falla una operació de càrrega o desament d'estat desat.</translation>
+    </message>
+    <message>
+        <source>Shows the game you are currently playing as part of your profile in Discord.</source>
+        <translation>Mostra el joc que estàs jugant com a part del teu perfil a Discord.</translation>
+    </message>
+    <message>
+        <source>Allows switching in and out of fullscreen mode by double-clicking the game window.</source>
+        <translation>Permet entrar i sortir del mode de pantalla completa fent doble clic a la finestra del joc.</translation>
+    </message>
+    <message>
+        <source>Patches the BIOS to skip the console&apos;s boot animation.</source>
+        <translation>Aplica un pedaç a la BIOS per ometre l'animació d'arrencada de la consola.</translation>
+    </message>
+    <message>
+        <source>Allows games and homebrew to access files / folders directly on the host computer.</source>
+        <translation>Permet que els jocs i el homebrew accedeixin directament a fitxers i carpetes de l'ordinador amfitrió.</translation>
+    </message>
+    <message>
+        <source>Fast disc access, shorter loading times. Check HDLoader compatibility lists for games that are known to have issues with this.</source>
+        <translation>Accés ràpid al disc i temps de càrrega més curts. Consulta les llistes de compatibilitat d'HDLoader per als jocs que se sap que tenen problemes amb aquesta opció.</translation>
+    </message>
+    <message>
+        <source>Manually set a real-time clock to use for the virtual PlayStation 2 instead of using your OS&apos; system clock.</source>
+        <translation>Estableix manualment un rellotge en temps real per a la PlayStation 2 virtual en lloc d'utilitzar el rellotge del sistema operatiu.</translation>
+    </message>
+    <message>
+        <source>Determines the deinterlacing method to be used on the interlaced screen of the emulated console.
+Automatic should be able to correctly deinterlace most games, but if you see visibly shaky graphics, try one of the other options.</source>
+        <translation>Determina el mètode de desentrellaçat que s'aplicarà a la pantalla entrellaçada de la consola emulada. El mode automàtic hauria de desentrellaçar correctament la majoria de jocs, però si veus gràfics clarament tremolosos, prova una altra opció.</translation>
+    </message>
+    <message>
+        <source>Automatically loads and applies widescreen patches on game start. Can cause issues.</source>
+        <translation>Carrega i aplica automàticament pedaços de pantalla ampla en iniciar el joc. Pot causar problemes.</translation>
+    </message>
+    <message>
+        <source>Automatically loads and applies no-interlacing patches on game start. Can cause issues.</source>
+        <translation>Carrega i aplica automàticament pedaços de desentrellaçat en iniciar el joc. Pot causar problemes.</translation>
+    </message>
+    <message>
+        <source>Enables internal Anti-Blur hacks. Less accurate than PS2 rendering but will make a lot of games look less blurry.</source>
+        <translation>Activa els pedaços interns antidesenfocament. És menys precís que el renderitzat de la PS2, però farà que molts jocs es vegin menys desenfocats.</translation>
+    </message>
+    <message>
+        <source>Reduces texture aliasing at extreme viewing angles.</source>
+        <translation>Redueix l'aliàsing de textures en angles de visió extrems.</translation>
+    </message>
+    <message>
+        <source>Enables AA1 (PS2 antialiasing), which some games require to render correctly. This may result in a heavy performance penalty.</source>
+        <translation>Activa l'AA1 (antialiàsing de la PS2), que alguns jocs necessiten per renderitzar-se correctament. Pot comportar una penalització important de rendiment.</translation>
+    </message>
+    <message>
+        <source>Enables mipmapping, which some games require to render correctly. Mipmapping uses progressively lower resolution variants of textures at progressively further distances to reduce processing load and avoid visual artifacts.</source>
+        <translation>Activa el mipmapping, que alguns jocs necessiten per renderitzar-se correctament. El mipmapping utilitza variants de textura de resolució progressivament menor a distàncies progressivament més grans per reduir la càrrega de processament i evitar artefactes visuals.</translation>
+    </message>
+    <message>
+        <source>The maximum target memory width that will allow the CPU Sprite Renderer to activate on.</source>
+        <translation>L'amplada màxima de memòria de destinació que permetrà activar el renderitzador d'sprites per CPU.</translation>
+    </message>
+    <message>
+        <source>Tries to detect when a game is drawing its own color palette and then renders it in software, instead of on the GPU.</source>
+        <translation>Intenta detectar quan un joc dibuixa la seva pròpia paleta de colors i llavors la renderitza per programari en lloc de fer-ho a la GPU.</translation>
+    </message>
+    <message>
+        <source>Tries to detect when a game is drawing its own color palette and then renders it on the GPU with special handling.</source>
+        <translation>Intenta detectar quan un joc dibuixa la seva pròpia paleta de colors i llavors la renderitza a la GPU amb un tractament especial.</translation>
+    </message>
+    <message>
+        <source>Completely skips drawing surfaces from the starting index up to the ending index.</source>
+        <translation>Omet completament el dibuix de superfícies des de l'índex inicial fins a l'índex final.</translation>
+    </message>
+    <message>
+        <source>Forces a primitive flush when a framebuffer is also an input texture. Fixes some processing effects such as the shadows in the Jak series and radiosity in GTA:SA.</source>
+        <translation>Força un buidatge de primitives quan un framebuffer també és una textura d'entrada. Corregeix alguns efectes de postprocessament, com les ombres de la saga Jak i la radiositat de GTA:SA.</translation>
+    </message>
+    <message>
+        <source>Rewrite Large ST</source>
+        <translation>Reescriu ST grans</translation>
+    </message>
+    <message>
+        <source>Rewrite large ST coordinates and clamp the values.</source>
+        <translation>Reescriu les coordenades ST grans i en limita els valors.</translation>
+    </message>
+    <message>
+        <source>Might fix some misaligned fog, bloom, or blend effect.</source>
+        <translation>Pot corregir alguns efectes de boira, bloom o barreja desalineats.</translation>
+    </message>
+    <message>
+        <source>Emulates native PS2 coordinate scaling behavior when upscaling to reduce misalignment artifacts and seams in games that draw custom 2D elements.</source>
+        <translation>Emula el comportament natiu d'escalat de coordenades de la PS2 en augmentar la resolució per reduir artefactes de desalineació i costures en jocs que dibuixen elements 2D personalitzats.</translation>
+    </message>
+    <message>
+        <source>Replaces post-processing multiple paving sprites by a single fat sprite. It reduces various upscaling lines.</source>
+        <translation>Reemplaça els múltiples sprites d'empedrat del postprocessament per un sol sprite gruixut. Redueix diverses línies d'escalat.</translation>
+    </message>
+    <message>
+        <source>Forces palette texture draws to render at native resolution.</source>
+        <translation>Força que els dibuixos de textures de paleta es renderitzin a la resolució nativa.</translation>
+    </message>
+    <message>
+        <source>Applies the FXAA anti-aliasing algorithm to improve the visual quality of games.</source>
+        <translation>Aplica l'algoritme d'antialiàsing FXAA per millorar la qualitat visual dels jocs.</translation>
+    </message>
+    <message>
+        <source>Applies a shader which replicates the visual effects of different styles of television sets.</source>
+        <translation>Aplica un shader que reprodueix els efectes visuals de diferents estils de televisors.</translation>
+    </message>
+    <message>
+        <source>Change the compression algorithm used when creating a GS dump.</source>
+        <translation>Canvia l'algoritme de compressió utilitzat en crear un abocament del GS.</translation>
+    </message>
+    <message>
+        <source>Scales the size of the onscreen OSD from 50% to 500%.</source>
+        <translation>Escala la mida de l'OSD en pantalla del 50% al 500%.</translation>
+    </message>
+    <message>
+        <source>Sets the distance in pixels from the edges of the screen for OSD elements.</source>
+        <translation>Estableix la distància en píxels respecte a les vores de la pantalla per als elements de l'OSD.</translation>
+    </message>
+    <message>
+        <source>Position of a variety of on-screen performance data points as selected by the user.</source>
+        <translation>Posició de diverses dades de rendiment en pantalla segons la selecció de l'usuari.</translation>
+    </message>
+    <message>
+        <source>Shows icon indicators for emulation states such as Pausing, Turbo, Fast-Forward, and Slow-Motion.</source>
+        <translation>Mostra icones indicadores d'estats d'emulació, com pausa, turbo, avançament ràpid i càmera lenta.</translation>
+    </message>
+    <message>
+        <source>Shows GPU vertex shader and pixels shader invocations.</source>
+        <translation>Mostra les invocacions de shaders de vèrtexs i de píxels de la GPU.</translation>
+    </message>
+    <message>
+        <source>Displays a graph showing the average frametimes.</source>
+        <translation>Mostra un gràfic amb els temps mitjans per fotograma.</translation>
+    </message>
+    <message>
+        <source>Displays various settings and the current values of those settings in the bottom-right corner of the display.</source>
+        <translation>Mostra diverses opcions i els seus valors actuals a la cantonada inferior dreta de la pantalla.</translation>
+    </message>
+    <message>
+        <source>Shows the amount of currently active patches/cheats in the bottom-right corner of the display.</source>
+        <translation>Mostra la quantitat de pedaços i trucs actius a la cantonada inferior dreta de la pantalla.</translation>
+    </message>
+    <message>
+        <source>Shows the status of the currently active video capture in the top-right corner of the display.</source>
+        <translation>Mostra l'estat de la captura de vídeo activa a la cantonada superior dreta de la pantalla.</translation>
+    </message>
+    <message>
+        <source>Shows the status of the currently active input recording in the top-right corner of the display.</source>
+        <translation>Mostra l'estat de la gravació d'entrada activa a la cantonada superior dreta de la pantalla.</translation>
+    </message>
+    <message>
+        <source>Shows the status of the number of dumped and loaded texture replacements in the top-right corner of the display.</source>
+        <translation>Mostra l'estat del nombre de reemplaçaments de textures abocats i carregats a la cantonada superior dreta de la pantalla.</translation>
+    </message>
+    <message>
+        <source>When the emulation isn&apos;t running at 100% speed, adjusts the tempo of the audio
+which produces much nicer sound during fast-forward/slowdown.</source>
+        <translation>Quan l'emulació no va al 100% de velocitat, ajusta el tempo de l'àudio, cosa que produeix un so molt més agradable durant l'avançament ràpid o la frenada.</translation>
+    </message>
+    <message>
+        <source>When enabled, PCSX2 will list achievements from unofficial sets. Please note that these achievements are not tracked by RetroAchievements, so they unlock every time.</source>
+        <translation>Quan s'activa, PCSX2 llistarà assoliments de conjunts no oficials. Tingues en compte que RetroAchievements no fa seguiment d'aquests assoliments, així que es desbloquegen cada vegada.</translation>
+    </message>
+    <message>
+        <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
+        <translation>Mostra missatges emergents en esdeveniments com desbloquejos d'assoliments i finalització de jocs.</translation>
+    </message>
+    <message>
+        <source>Determines the display duration for leaderboard notification popups.</source>
+        <translation>Determina la durada de visualització de les finestres emergents de notificació de la classificació.</translation>
+    </message>
+    <message>
+        <source>Enables emulation of the EE&apos;s hardware cache. Interpreter only, provided for diagnostics.</source>
+        <translation>Activa l'emulació de la memòria cau de maquinari de l'EE. Només intèrpret, per a diagnòstic.</translation>
+    </message>
+    <message>
+        <source>Performs just-in-time binary translation of Vector Unit 0 (VU0) microprograms to native code.</source>
+        <translation>Fa traducció binària just-in-time de microprogrames de la Unitat Vectorial 0 (VU0) a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Performs just-in-time binary translation of Vector Unit 1 (VU1) microprograms to native code.</source>
+        <translation>Fa traducció binària just-in-time de microprogrames de la Unitat Vectorial 1 (VU1) a codi nadiu.</translation>
+    </message>
+    <message>
+        <source>Advanced Frame Display</source>
+        <translation>Visualització avançada de fotogrames</translation>
+    </message>
+    <message>
+        <source>Container Format</source>
+        <translation>Format del contenidor</translation>
+    </message>
+    <message>
+        <source>Capture Video</source>
+        <translation>Captura vídeo</translation>
+    </message>
+    <message>
+        <source>Video Codec</source>
+        <translation>Còdec de vídeo</translation>
+    </message>
+    <message>
+        <source>Video Format</source>
+        <translation>Format de vídeo</translation>
+    </message>
+    <message>
+        <source>Video Bitrate</source>
+        <translation>Bitrate de vídeo</translation>
+    </message>
+    <message>
+        <source>Automatic Resolution</source>
+        <translation>Resolució automàtica</translation>
+    </message>
+    <message>
+        <source>Video Capture Width</source>
+        <translation>Amplada de captura de vídeo</translation>
+    </message>
+    <message>
+        <source>Video Capture Height</source>
+        <translation>Alçada de captura de vídeo</translation>
+    </message>
+    <message>
+        <source>Capture Audio</source>
+        <translation>Captura àudio</translation>
+    </message>
+    <message>
+        <source>Audio Codec</source>
+        <translation>Còdec d'àudio</translation>
+    </message>
+    <message>
+        <source>Audio Bitrate</source>
+        <translation>Bitrate d'àudio</translation>
+    </message>
+    <message>
+        <source>Media Capture</source>
+        <translation>Captura multimèdia</translation>
+    </message>
+    <message>
+        <source>Selects the media container file format for recordings.</source>
+        <translation>Selecciona el format de fitxer de contenidor multimèdia per a les gravacions.</translation>
+    </message>
+    <message>
+        <source>Includes video in recordings.</source>
+        <translation>Inclou vídeo a les gravacions.</translation>
+    </message>
+    <message>
+        <source>Selects the video codec used for recordings. If unsure, leave this set to Default.</source>
+        <translation>Selecciona el còdec de vídeo utilitzat per a les gravacions. Si no n'estàs segur, deixa-ho a Predeterminat.</translation>
+    </message>
+    <message>
+        <source>Selects the pixel format used for recordings. Unsupported formats fall back to a format supported by the codec.</source>
+        <translation>Selecciona el format de píxel utilitzat per a les gravacions. Els formats no compatibles es redueixen a un format admès pel còdec.</translation>
+    </message>
+    <message>
+        <source>Sets the video bitrate. Higher bitrates generally improve quality but increase file size.</source>
+        <translation>Estableix el bitrate de vídeo. Els bitrates més alts solen millorar la qualitat, però augmenten la mida del fitxer.</translation>
+    </message>
+    <message>
+        <source>%d kbps</source>
+        <translation>%d kbps</translation>
+    </message>
+    <message>
+        <source>When checked, the video capture resolution will follow the internal resolution of the running game.</source>
+        <translation>Quan està marcat, la resolució de captura de vídeo seguirà la resolució interna del joc en execució.</translation>
+    </message>
+    <message>
+        <source>Sets the recording width when Automatic Resolution is disabled.</source>
+        <translation>Estableix l'amplada de gravació quan la resolució automàtica està desactivada.</translation>
+    </message>
+    <message>
+        <source>Sets the recording height when Automatic Resolution is disabled.</source>
+        <translation>Estableix l'alçada de gravació quan la resolució automàtica està desactivada.</translation>
+    </message>
+    <message>
+        <source>Includes audio in recordings.</source>
+        <translation>Inclou àudio a les gravacions.</translation>
+    </message>
+    <message>
+        <source>Selects the audio codec used for recordings. If unsure, leave this set to Default.</source>
+        <translation>Selecciona el còdec d'àudio utilitzat per a les gravacions. Si no n'estàs segur, deixa-ho a Predeterminat.</translation>
+    </message>
+    <message>
+        <source>Sets the audio bitrate.</source>
+        <translation>Estableix el bitrate d'àudio.</translation>
+    </message>
+    <message>
+        <source>Stop Recording</source>
+        <translation>Atura la gravació</translation>
+    </message>
+    <message>
+        <source>Start Recording</source>
+        <translation>Inicia la gravació</translation>
+    </message>
+    <message>
+        <source>Displays the newest frame immediately at the beginning of the frame raster time, instead of at the end. Can reduce perceived input lag, but may cause problems with some games, such as Soulcalibur II and Baldur&apos;s Gate Dark Alliance II. </source>
+        <translation>Mostra el fotograma més recent immediatament a l'inici del temps de rastreig del fotograma, en lloc del final. Pot reduir la latència d'entrada percebuda, però pot causar problemes en alguns jocs, com Soulcalibur II i Baldur&amp;amp;apos;s Gate Dark Alliance II.</translation>
+    </message>
+</context>
   <context>
     <name>GS</name>
     <message>
@@ -12752,7 +13626,15 @@ Do not request support, please upgrade your hardware/drivers first.</source>
       <translation>El renderitzador Direct3D 11 està funcionant amb la versió 10.0. Aquesta és una configuració no suportada.
 No demanis ajuda, primer has d'actualitzar el teu maquinari i/o programari.</translation>
     </message>
-  </context>
+      <message>
+        <source>Started saving performance metrics{}</source>
+        <translation>S'ha començat a desar les mètriques de rendiment{}</translation>
+    </message>
+    <message>
+        <source>Logging saved performance metrics</source>
+        <translation>S'estan registrant les mètriques de rendiment desades</translation>
+    </message>
+</context>
   <context>
     <name>GSCapture</name>
     <message>
@@ -12979,7 +13861,15 @@ Per a més informació, llegeix la documentació oficial.</translation>
       <source>%1 unlabelled patch codes will automatically activate.</source>
       <translation>S'activaran automàticament els codis de pedaços %1 sense etiquetar.</translation>
     </message>
-  </context>
+      <message>
+        <source>Unchecked</source>
+        <translation>Desmarcat</translation>
+    </message>
+    <message>
+        <source>Enables loading cheats from pnach files.</source>
+        <translation>Activa la càrrega de trucs des de fitxers pnach.</translation>
+    </message>
+</context>
   <context>
     <name>GameDatabase</name>
     <message>
@@ -13820,7 +14710,21 @@ Escanejar de manera contínua tarda més temps, però trobarà jocs en les subca
       <source>Reset All Columns</source>
       <translation>Reinicia totes les columnes</translation>
     </message>
-  </context>
+      <message>
+        <source>.bin/.iso (ISO Disc Images)
+.mdf (Media Descriptor File)
+.chd (Compressed Hunks of Data)
+.cso (Compressed ISO)
+.zso (Compressed ISO)
+.gz (Gzip Compressed ISO)</source>
+        <translation>.bin/.iso (imatges de disc ISO)
+.mdf (fitxer descriptor de suport)
+.chd (dades comprimides CHD)
+.cso (ISO comprimida)
+.zso (ISO comprimida)
+.gz (ISO comprimida amb gzip)</translation>
+    </message>
+</context>
   <context>
     <name>GamePatchDetailsWidget</name>
     <message>
@@ -14314,7 +15218,19 @@ Escanejar de manera contínua tarda més temps, però trobarà jocs en les subca
       <source>Verified as %1 [%2].</source>
       <translation>Verificat com %1 [%2].</translation>
     </message>
-  </context>
+      <message>
+        <source>Input Profile</source>
+        <translation>Perfil d'entrada</translation>
+    </message>
+    <message>
+        <source>Shared (Default)</source>
+        <translation>Compartit (predeterminat)</translation>
+    </message>
+    <message>
+        <source>Selects the controller input profile to use for this game. Choosing a specific profile allows custom controller bindings without changing global settings.</source>
+        <translation>Selecciona el perfil d'entrada del comandament per a aquest joc. Triar un perfil específic permet assignacions de comandament personalitzades sense canviar la configuració global.</translation>
+    </message>
+</context>
   <context>
     <name>GlobalVariableTreeView</name>
     <message>
@@ -14965,7 +15881,11 @@ Escanejar de manera contínua tarda més temps, però trobarà jocs en les subca
       <source>CPU Sprite Render Size:</source>
       <translation>Mida de renderitzat de sprites a la CPU:</translation>
     </message>
-  </context>
+      <message>
+        <source>Rewrite Large ST</source>
+        <translation>Reescriu ST grans</translation>
+    </message>
+</context>
   <context>
     <name>GraphicsHardwareRenderingSettingsTab</name>
     <message>
@@ -16834,7 +17754,147 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
       <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
       <translation>Força l'ús de FIFO per sobre de la presentació Mailbox, és a dir, memòria intermèdia de doble entrada en comptes de triple. Acostuma a empitjorar el ritme de fotogrames.</translation>
     </message>
-  </context>
+      <message>
+        <source>Rewrite large ST coordinates and clamp the values (mainly for Ridge Racer V and Destruction Derby Arena).</source>
+        <translation>Reescriu les coordenades ST grans i en limita els valors (principalment per a Ridge Racer V i Destruction Derby Arena).</translation>
+    </message>
+    <message>
+        <source>Renderer</source>
+        <translation>Renderitzador</translation>
+    </message>
+    <message>
+        <source>Selects the graphics renderer. Automatic will select the best available renderer for your hardware.</source>
+        <translation>Selecciona el renderitzador gràfic. El mode automàtic triarà el millor renderitzador disponible per al teu maquinari.</translation>
+    </message>
+    <message>
+        <source>Graphics Adapter</source>
+        <translation>Adaptador gràfic</translation>
+    </message>
+    <message>
+        <source>Selects which GPU or adapter to use for graphics rendering on systems with multiple graphics devices.</source>
+        <translation>Selecciona quina GPU o adaptador s'utilitza per al renderitzat gràfic en sistemes amb diversos dispositius gràfics.</translation>
+    </message>
+    <message>
+        <source>Software Texture Filtering</source>
+        <translation>Filtratge de textures per programari</translation>
+    </message>
+    <message>
+        <source>Selects the texture filtering mode used by the software renderer.</source>
+        <translation>Selecciona el mode de filtratge de textures utilitzat pel renderitzador de programari.</translation>
+    </message>
+    <message>
+        <source>CPU Sprite Render Level</source>
+        <translation>Nivell de renderitzat d'sprites per CPU</translation>
+    </message>
+    <message>
+        <source>Determines filter level for CPU sprite render.</source>
+        <translation>Determina el nivell de filtre per al renderitzat d'sprites per CPU.</translation>
+    </message>
+    <message>
+        <source>Rewrite Large ST</source>
+        <translation>Reescriu ST grans</translation>
+    </message>
+    <message>
+        <source>Native Scaling</source>
+        <translation>Escalat natiu</translation>
+    </message>
+    <message>
+        <source>Emulates native PS2 coordinate scaling behavior when upscaling to reduce misalignment artifacts and seams in games that draw custom 2D elements.</source>
+        <translation>Emula el comportament natiu d'escalat de coordenades de la PS2 en augmentar la resolució per reduir artefactes de desalineació i costures en jocs que dibuixen elements 2D personalitzats.</translation>
+    </message>
+    <message>
+        <source>Textures Directory</source>
+        <translation>Directori de textures</translation>
+    </message>
+    <message>
+        <source>Directory where replacement texture packs are loaded from and where dumped textures are saved.</source>
+        <translation>Directori des d'on es carreguen els paquets de reemplaçament de textures i on es desen les textures abocades.</translation>
+    </message>
+    <message>
+        <source>Capture Video</source>
+        <translation>Captura vídeo</translation>
+    </message>
+    <message>
+        <source>Enables video recording during gameplay capture.</source>
+        <translation>Activa la gravació de vídeo durant la captura de joc.</translation>
+    </message>
+    <message>
+        <source>Container Format</source>
+        <translation>Format del contenidor</translation>
+    </message>
+    <message>
+        <source>MKV</source>
+        <translation>MKV</translation>
+    </message>
+    <message>
+        <source>Selects the media container file format for video recordings.</source>
+        <translation>Selecciona el format de fitxer de contenidor multimèdia per a les gravacions de vídeo.</translation>
+    </message>
+    <message>
+        <source>Video Capture Width</source>
+        <translation>Amplada de captura de vídeo</translation>
+    </message>
+    <message>
+        <source>1280</source>
+        <translation>1280</translation>
+    </message>
+    <message>
+        <source>Custom horizontal resolution width for video recordings when automatic resolution is unchecked.</source>
+        <translation>Amplada de resolució horitzontal personalitzada per a les gravacions de vídeo quan la resolució automàtica està desmarcada.</translation>
+    </message>
+    <message>
+        <source>Video Capture Height</source>
+        <translation>Alçada de captura de vídeo</translation>
+    </message>
+    <message>
+        <source>720</source>
+        <translation>720</translation>
+    </message>
+    <message>
+        <source>Custom vertical resolution height for video recordings when automatic resolution is unchecked.</source>
+        <translation>Alçada de resolució vertical personalitzada per a les gravacions de vídeo quan la resolució automàtica està desmarcada.</translation>
+    </message>
+    <message>
+        <source>Capture Audio</source>
+        <translation>Captura àudio</translation>
+    </message>
+    <message>
+        <source>Enables audio stream recording into video captures.</source>
+        <translation>Activa la gravació del flux d'àudio a les captures de vídeo.</translation>
+    </message>
+    <message>
+        <source>Override Texture Barriers</source>
+        <translation>Força les barreres de textura</translation>
+    </message>
+    <message>
+        <source>Forces texture barrier functionality to the specified value.</source>
+        <translation>Força la funcionalitat de barreres de textura al valor especificat.</translation>
+    </message>
+    <message>
+        <source>Disable Framebuffer Fetch</source>
+        <translation>Desactiva el framebuffer fetch</translation>
+    </message>
+    <message>
+        <source>Prevents the usage of framebuffer fetch when supported by host GPU.</source>
+        <translation>Impedeix l'ús de framebuffer fetch quan la GPU amfitriona el suporta.</translation>
+    </message>
+    <message>
+        <source>Disable Shader Cache</source>
+        <translation>Desactiva la memòria cau de shaders</translation>
+    </message>
+    <message>
+        <source>Prevents the loading and saving of shaders/pipelines to disk.</source>
+        <translation>Impedeix la càrrega i el desament de shaders i pipelines al disc.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Shader Expand</source>
+        <translation>Desactiva l'expansió de shaders de vèrtexs</translation>
+    </message>
+    <message>
+        <source>Falls back to the CPU for expanding sprites/lines.</source>
+        <translation>Recorre a la CPU per expandir sprites i línies.</translation>
+    </message>
+</context>
   <context>
     <name>GraphicsSettingsWidget::GraphicsSettingsWidget</name>
     <message>
@@ -17649,7 +18709,15 @@ Swap chain: see Microsoft&apos;s Terminology Portal.</extracomment>
       <source>Save slot {0} selected ({1}).</source>
       <translation>Desa estat {0} seleccionat ({1}).</translation>
     </message>
-  </context>
+      <message>
+        <source>Start Saving Performance Metrics (Press &amp; Hold)</source>
+        <translation>Comença a desar les mètriques de rendiment (mantén premut)</translation>
+    </message>
+    <message>
+        <source>Start Saving Performance Metrics (Capture Timer)</source>
+        <translation>Comença a desar les mètriques de rendiment (temporitzador de captura)</translation>
+    </message>
+</context>
   <context>
     <name>Hotkeys_BlendAcc</name>
     <message>
@@ -18686,7 +19754,43 @@ Clica al botó dret del ratolí per eliminar assignació</translation>
       <source>System Language [Default]</source>
       <translation>Idioma del sistema [Predeterminat]</translation>
     </message>
-  </context>
+      <message>
+        <source>Update Channel</source>
+        <translation>Canal d'actualitzacions</translation>
+    </message>
+    <message>
+        <source>stable</source>
+        <translation>estable</translation>
+    </message>
+    <message>
+        <source>Selects whether the automatic updater checks for stable or nightly builds.</source>
+        <translation>Selecciona si l'actualitzador automàtic comprova compilacions estables o nocturnes.</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Selects the color theme and styling for the PCSX2 user interface.</source>
+        <translation>Selecciona el tema de colors i l'estil de la interfície d'usuari de PCSX2.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>System Default</source>
+        <translation>Predeterminat del sistema</translation>
+    </message>
+    <message>
+        <source>Selects the display language for the PCSX2 interface, menus, and setting descriptions.</source>
+        <translation>Selecciona l'idioma de la interfície, els menús i les descripcions de configuració de PCSX2.</translation>
+    </message>
+</context>
   <context>
     <name>LayoutEditorDialog</name>
     <message>
@@ -20169,7 +21273,19 @@ Els estats desats no es podran recuperar.</translation>
       <source>Downloading Files</source>
       <translation>Descarregant arxius</translation>
     </message>
-  </context>
+      <message>
+        <source>&amp;Customize Toolbar...</source>
+        <translation>&amp;amp;Personalitza la barra d'eines...</translation>
+    </message>
+    <message>
+        <source>Controller &amp;Tester</source>
+        <translation>&amp;amp;Prova de comandaments</translation>
+    </message>
+    <message>
+        <source>Downloading Controller Tester</source>
+        <translation>S'està baixant la prova de comandaments</translation>
+    </message>
+</context>
   <context>
     <name>MemoryCard</name>
     <message>
@@ -20712,7 +21828,65 @@ Aquesta acció no es pot desfer, i es perdrà qualsevol partida desada que hi ha
       <source>PS2 (Folder)</source>
       <translation>PS2 (Carpeta)</translation>
     </message>
-  </context>
+      <message>
+        <source>Swap Memory Cards</source>
+        <translation>Intercanvia les targetes de memòria</translation>
+    </message>
+    <message>
+        <source>Slot %1</source>
+        <translation>Ranura %1</translation>
+    </message>
+    <message>
+        <source>Eject Memory Card</source>
+        <translation>Expulsa la targeta de memòria</translation>
+    </message>
+    <message>
+        <source>This Memory Card cannot be recognized or is not a valid file type.</source>
+        <translation>Aquesta targeta de memòria no es pot reconèixer o no és un tipus de fitxer vàlid.</translation>
+    </message>
+    <message>
+        <source>Delete Memory Card</source>
+        <translation>Elimina la targeta de memòria</translation>
+    </message>
+    <message>
+        <source>Are you sure you wish to delete the Memory Card &apos;%1&apos;?
+
+This action cannot be reversed, and you will lose any saves on the card.</source>
+        <translation>Segur que vols eliminar la targeta de memòria &amp;apos;%1&amp;apos;? Aquesta acció no es pot desfer i perdràs totes les partides de la targeta.</translation>
+    </message>
+    <message>
+        <source>Failed to delete the Memory Card. The log may have more information.</source>
+        <translation>No s'ha pogut eliminar la targeta de memòria. El registre pot tenir més informació.</translation>
+    </message>
+    <message>
+        <source>Rename Memory Card</source>
+        <translation>Canvia el nom de la targeta de memòria</translation>
+    </message>
+    <message>
+        <source>New Card Name</source>
+        <translation>Nom nou de la targeta</translation>
+    </message>
+    <message>
+        <source>New name is invalid, it must end with .ps2</source>
+        <translation>El nom nou no és vàlid; ha d'acabar en .ps2</translation>
+    </message>
+    <message>
+        <source>New name is invalid, a card with this name already exists.</source>
+        <translation>El nom nou no és vàlid; ja existeix una targeta amb aquest nom.</translation>
+    </message>
+    <message>
+        <source>Failed to rename Memory Card. The log may contain more information.</source>
+        <translation>No s'ha pogut canviar el nom de la targeta de memòria. El registre pot contenir més informació.</translation>
+    </message>
+    <message>
+        <source>Cannot convert an unformatted memory card.</source>
+        <translation>No es pot convertir una targeta de memòria sense formatar.</translation>
+    </message>
+    <message>
+        <source>Use for Slot %1</source>
+        <translation>Utilitza a la ranura %1</translation>
+    </message>
+</context>
   <context>
     <name>MemoryCardSlotWidget</name>
     <message>
@@ -22780,7 +23954,19 @@ Ejecting {2} and replacing it with {3}.</source>
       <translation>El port del controlador {0}, ranura {1} té un {2} connectat, però l'estat desat té un {3}.
 Expulsant {2} i reemplaçant-lo per {3}.</translation>
     </message>
-  </context>
+      <message>
+        <source>Sets the analog stick axis scaling factor. Modern controllers with square pickup zones, e.g. DualShock 4, Xbox One have better diagonal inputs at a range between 130-140%, but this will cause axes to reach max input early.</source>
+        <translation>Estableix el factor d'escala dels eixos del stick analògic. Els comandaments moderns amb zona de captació quadrada (p. ex. DualShock 4, Xbox One) tenen millors entrades diagonals en un rang del 130-140%, però això farà que els eixos arribin al màxim abans d'hora.</translation>
+    </message>
+    <message>
+        <source>Use Diagonal Scale Correction</source>
+        <translation>Utilitza la correcció d'escala diagonal</translation>
+    </message>
+    <message>
+        <source>Transforms analog stick pickup zone from a square to a circle, allows for full input at diagonals without also scaling the X and Y axes. Ideal for modern controllers with square pickup zones, e.g. DualShock 4, Xbox One. Setting Analog Sensitivity to 100% is recommended with this setting.</source>
+        <translation>Transforma la zona de captació del stick analògic de quadrat a cercle i permet entrada completa a les diagonals sense escalar també els eixos X i Y. Ideal per a comandaments moderns amb zona de captació quadrada (p. ex. DualShock 4, Xbox One). Amb aquesta opció es recomana posar la sensibilitat analògica al 100%.</translation>
+    </message>
+</context>
   <context>
     <name>Patch</name>
     <message>
@@ -27413,5 +28599,60 @@ PCSX2 s'executarà quan la BIOS estigui dins de la carpeta anomenada &quot;bios&
       <source>Texture dumping is enabled, this will continually dump textures to disk.</source>
       <translation>L'abocament de textures està activat, es volcaran de manera contínua.</translation>
     </message>
-  </context>
+      <message>
+        <source>Requested game config &apos;{}&apos; is not an INI file.</source>
+        <translation>La configuració de joc sol·licitada &amp;apos;{}&amp;apos; no és un fitxer INI.</translation>
+    </message>
+    <message>
+        <source>Requested game config &apos;{}&apos; does not exist.</source>
+        <translation>La configuració de joc sol·licitada &amp;apos;{}&amp;apos; no existeix.</translation>
+    </message>
+    <message>
+        <source>Rewrite large ST is enabled, this may reduce performance.</source>
+        <translation>La reescriptura d'ST grans està activada; això pot reduir el rendiment.</translation>
+    </message>
+</context>
+<context>
+    <name>ToolbarCustomizationDialog</name>
+    <message>
+        <source>Customize Toolbar</source>
+        <translation>Personalitza la barra d'eines</translation>
+    </message>
+    <message>
+        <source>Select actions to display on the toolbar and arrange their order.</source>
+        <translation>Selecciona les accions que es mostraran a la barra d'eines i n'ordena la disposició.</translation>
+    </message>
+    <message>
+        <source>Available Actions:</source>
+        <translation>Accions disponibles:</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Afegeix</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <source>Current Toolbar:</source>
+        <translation>Barra d'eines actual:</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Mou cap amunt</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Mou cap avall</translation>
+    </message>
+    <message>
+        <source>Add Separator</source>
+        <translation>Afegeix un separador</translation>
+    </message>
+    <message>
+        <source>--- Separator ---</source>
+        <translation>--- Separador ---</translation>
+    </message>
+</context>
 </TS>

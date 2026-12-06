@@ -29,6 +29,43 @@
 
 namespace SharedWord
 {
+#if defined(_MSC_VER)
+	// MSVC has no __atomic builtins. std::atomic_ref (C++20) does the same accesses on the same plain
+	// storage, so layout is unchanged and the memory orders map one to one.
+	template <typename T>
+	__forceinline_odr T LoadRelaxed(T& word)
+	{
+		static_assert(std::atomic_ref<T>::is_always_lock_free);
+		return std::atomic_ref<T>(word).load(std::memory_order_relaxed);
+	}
+
+	template <typename T>
+	__forceinline_odr void StoreRelaxed(T& word, T value)
+	{
+		static_assert(std::atomic_ref<T>::is_always_lock_free);
+		std::atomic_ref<T>(word).store(value, std::memory_order_relaxed);
+	}
+
+	__forceinline_odr u32 LoadAcquire(u32& word)
+	{
+		return std::atomic_ref<u32>(word).load(std::memory_order_acquire);
+	}
+
+	__forceinline_odr void StoreRelease(u32& word, u32 value)
+	{
+		std::atomic_ref<u32>(word).store(value, std::memory_order_release);
+	}
+
+	__forceinline_odr u32 FetchOr(u32& word, u32 bits)
+	{
+		return std::atomic_ref<u32>(word).fetch_or(bits, std::memory_order_acq_rel);
+	}
+
+	__forceinline_odr u32 FetchAnd(u32& word, u32 mask)
+	{
+		return std::atomic_ref<u32>(word).fetch_and(mask, std::memory_order_acq_rel);
+	}
+#else
 	template <typename T>
 	__forceinline_odr T LoadRelaxed(T& word)
 	{
@@ -64,6 +101,7 @@ namespace SharedWord
 	{
 		return __atomic_fetch_and(&word, mask, __ATOMIC_ACQ_REL);
 	}
+#endif
 
 	// A load through a const reference; the const is cast away only because the builtins take a plain pointer.
 	template <typename T>
@@ -120,10 +158,18 @@ namespace SharedWord
 	template <typename Fn>
 	__forceinline_odr u32 Update(u32& word, Fn&& fn)
 	{
+#if defined(_MSC_VER)
+		std::atomic_ref<u32> ref(word);
+		u32 old = ref.load(std::memory_order_relaxed);
+		while (!ref.compare_exchange_weak(old, fn(old), std::memory_order_acq_rel, std::memory_order_relaxed))
+		{
+		}
+#else
 		u32 old = __atomic_load_n(&word, __ATOMIC_RELAXED);
 		while (!__atomic_compare_exchange_n(&word, &old, fn(old), /*weak=*/true, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED))
 		{
 		}
+#endif
 		return old;
 	}
 } // namespace SharedWord

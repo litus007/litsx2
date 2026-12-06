@@ -125,7 +125,7 @@ void SettingsWindow::setupUi(const GameList::Entry* game)
 	{
 		addWidget(m_game_list_settings = new GameListSettingsWidget(this, m_ui.settingsContainer), tr("Game List"),
 			QStringLiteral("folder-open-line"),
-			tr("<strong>Game List Settings</strong><hr>The list above shows the directories which will be searched by ARMSX2 to populate "
+			tr("<strong>Game List Settings</strong><hr>The list above shows the directories which will be searched by Litsx2 to populate "
 			   "the game list. Search directories can be added, removed, and switched to recursive/non-recursive."));
 		addWidget(m_bios_settings = new BIOSSettingsWidget(this, m_ui.settingsContainer), tr("BIOS"), QStringLiteral("chip-line"),
 			tr("<strong>BIOS Settings</strong><hr>Configure your BIOS here.<br><br>Mouse over an option for additional information, "
@@ -194,14 +194,14 @@ void SettingsWindow::setupUi(const GameList::Entry* game)
 	{
 		addWidget(m_folder_settings = new FolderSettingsWidget(this, m_ui.settingsContainer), tr("Folders"),
 			QStringLiteral("folder-settings-line"),
-			tr("<strong>Folder Settings</strong><hr>These options control where ARMSX2 will save runtime data files."));
+			tr("<strong>Folder Settings</strong><hr>These options control where Litsx2 will save runtime data files."));
 	}
 
 #ifdef __linux__
 	if (!isPerGameSettings() && DriverPacksSettingsWidget::shouldOffer())
 	{
 		addWidget(new DriverPacksSettingsWidget(this, m_ui.settingsContainer), tr("GPU Drivers"), QStringLiteral("dashboard-line"),
-			tr("<strong>GPU Drivers</strong><hr>Download and choose the Vulkan driver ARMSX2 uses on supported devices. A choice takes effect when ARMSX2 restarts."
+			tr("<strong>GPU Drivers</strong><hr>Download and choose the Vulkan driver Litsx2 uses on supported devices. A choice takes effect when Litsx2 restarts."
 			   "<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
 	}
 #endif
@@ -335,7 +335,7 @@ void SettingsWindow::onCopyGlobalSettingsClicked()
 	if (!isPerGameSettings())
 		return;
 
-	if (QMessageBox::question(this, tr("ARMSX2 Settings"),
+	if (QMessageBox::question(this, tr("Litsx2 Settings"),
 			tr("The configuration for this game will be replaced by the current global settings.\n\nAny current setting values will be "
 			   "overwritten.\n\nOnly the settings that differ from the defaults, or from what the game database sets for this game, are "
 			   "written. Anything else keeps following your global settings.\n\nDo you want to continue?"),
@@ -360,7 +360,7 @@ void SettingsWindow::onClearSettingsClicked()
 	if (!isPerGameSettings())
 		return;
 
-	if (QMessageBox::question(this, tr("ARMSX2 Settings"),
+	if (QMessageBox::question(this, tr("Litsx2 Settings"),
 			tr("The configuration for this game will be cleared.\n\nAny current setting values will be lost.\n\nDo you want to continue?"),
 			QMessageBox::Yes, QMessageBox::No) != QMessageBox::Yes)
 	{
@@ -402,7 +402,7 @@ void SettingsWindow::reopen(const QString& message, const char* category)
 		close();
 		dlg->show();
 		if (!message.isEmpty())
-			QMessageBox::information(dlg, tr("ARMSX2 Settings"), message);
+			QMessageBox::information(dlg, tr("Litsx2 Settings"), message);
 	});
 }
 

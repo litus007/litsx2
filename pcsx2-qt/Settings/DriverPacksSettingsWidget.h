@@ -14,11 +14,11 @@
 #include <string>
 #include <vector>
 
-/// The GPU Drivers page (Linux, global settings only): which Vulkan driver ARMSX2 uses, and the
+/// The GPU Drivers page (Linux, global settings only): which Vulkan driver Litsx2 uses, and the
 /// driver packs (Turnip builds for Adreno) that can be downloaded, chosen and deleted.
 ///
 /// Everything it does is DriverPacks::Manager and the free functions of Catalog/DriverPacks.h. A
-/// choice takes effect only when ARMSX2 starts, because the Vulkan loader reads its environment
+/// choice takes effect only when Litsx2 starts, because the Vulkan loader reads its environment
 /// once, so the page's one action on a choice is "Apply & Restart": it stores the selection, quits
 /// the way File > Exit does, and the process starts again in its place.
 class DriverPacksSettingsWidget final : public SettingsWidget

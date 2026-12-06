@@ -14,7 +14,7 @@
    <bool>true</bool>
   </property>
   <property name="windowTitle">
-   <string>ARMSX2</string>
+   <string>Litsx2</string>
   </property>
   <property name="windowIcon">
    <iconset>
@@ -533,7 +533,7 @@
     <iconset theme="global-line"/>
    </property>
    <property name="text">
-    <string>ARMSX2 &amp;Website...</string>
+    <string>Litsx2 &amp;Website...</string>
    </property>
   </action>
   <action name="actionAbout">
@@ -542,7 +542,7 @@
      <normaloff>:/icons/AppIcon64.png</normaloff>:/icons/AppIcon64.png</iconset>
    </property>
    <property name="text">
-    <string>&amp;About ARMSX2...</string>
+    <string>&amp;About Litsx2...</string>
    </property>
   </action>
   <action name="actionToolbarChangeDisc">

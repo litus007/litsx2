@@ -296,10 +296,10 @@ static_assert(!DecideVulkanFramebufferFetch({.roaa_available = true, .is_adreno 
 // No extension, and the user's setting: both outrank everything, on every vendor.
 static_assert(!DecideVulkanFramebufferFetch({.is_mali = true}).enabled);
 static_assert(!DecideVulkanFramebufferFetch(
-	{.roaa_available = true, .is_mali = true, .user_disabled = true})
+	{.roaa_available = true, .user_disabled = true, .is_mali = true})
 				   .enabled);
-static_assert(!DecideVulkanFramebufferFetch({.roaa_available = true, .is_mali = true,
-	.user_disabled = true, .force_mali_fetch_key = true})
+static_assert(!DecideVulkanFramebufferFetch({.roaa_available = true,
+	.user_disabled = true, .is_mali = true, .force_mali_fetch_key = true})
 				   .enabled);
 
 // Deny list: an unnamed vendor gets the fast path on Android, which keeps PowerVR and others off the

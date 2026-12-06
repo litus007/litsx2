@@ -2190,7 +2190,9 @@ function(setup_main_executable target)
 			${DEPS_TO_COPY}
 		)
 		foreach(DEP_TO_COPY ${DEPS_TO_COPY})
-			install(FILES "${DEPS_BINDIR}/${DEP_TO_COPY}" DESTINATION "${CMAKE_SOURCE_DIR}/bin")
+			# Litsx2: optional, so a build without the debugger (no kddockwidgets) or with
+			# the in-tree rapidyaml (no ryml.dll) still installs cleanly.
+			install(FILES "${DEPS_BINDIR}/${DEP_TO_COPY}" DESTINATION "${CMAKE_SOURCE_DIR}/bin" OPTIONAL)
 		endforeach()
 
 		file(GLOB OPT_DEPS_FULL_PATHS

@@ -347,7 +347,7 @@ bool GSRendererHW::BurstMemoHit()
 	{
 		const char* p = static_cast<const char*>(next.Address(k + 1));
 		for (u32 i = 0; i < 1024; i += 64)
-			__builtin_prefetch(p + i);
+			__prefetch(p + i);
 	}
 	return true;
 }

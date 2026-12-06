@@ -406,13 +406,13 @@ endif()
 fixup_file_properties(pcsx2-qt)
 setup_main_executable(pcsx2-qt)
 
-# Ship the executable under the ARMSX2 brand name.
-# - Linux (AppImage): armsx2-qt
-# - Windows: ARMSX2.exe
+# Ship the executable under the Litsx2 brand name.
+# - Linux (AppImage): litsx2-qt
+# - Windows: Litsx2.exe
 # macOS keeps the default target name inside the PCSX2.app bundle to avoid
 # disturbing bundle layout/signing.
 if(UNIX AND NOT APPLE)
-	set_target_properties(pcsx2-qt PROPERTIES OUTPUT_NAME armsx2-qt)
+	set_target_properties(pcsx2-qt PROPERTIES OUTPUT_NAME litsx2-qt)
 elseif(WIN32)
-	set_target_properties(pcsx2-qt PROPERTIES OUTPUT_NAME ARMSX2)
+	set_target_properties(pcsx2-qt PROPERTIES OUTPUT_NAME Litsx2)
 endif()

@@ -60,7 +60,7 @@ bool SetupWizardDialog::canShowNextPage()
 			if (!m_ui.biosList->currentItem())
 			{
 				if (QMessageBox::question(this, tr("Warning"),
-						tr("A BIOS image has not been selected. ARMSX2 <strong>will not</strong> be able to run games "
+						tr("A BIOS image has not been selected. Litsx2 <strong>will not</strong> be able to run games "
 						   "without a BIOS image.<br><br>Are you sure you wish to continue without selecting a BIOS "
 						   "image?")) != QMessageBox::Yes)
 				{
@@ -124,9 +124,9 @@ void SetupWizardDialog::nextPage()
 	if (current_page == Page_Complete)
 	{
 		if (m_ui.createDesktopShortcut->isChecked())
-			QtUtils::CreateShortcut(this, "ARMSX2", std::string(), {}, std::string(), std::string(), true, false);
+			QtUtils::CreateShortcut(this, "Litsx2", std::string(), {}, std::string(), std::string(), true, false);
 		if (m_ui.addToApplicationMenu->isChecked())
-			QtUtils::CreateShortcut(this, "ARMSX2", std::string(), {}, std::string(), std::string(), false, false);
+			QtUtils::CreateShortcut(this, "Litsx2", std::string(), {}, std::string(), std::string(), false, false);
 
 		accept();
 		return;
@@ -197,8 +197,8 @@ void SetupWizardDialog::updatePageButtons()
 void SetupWizardDialog::confirmCancel()
 {
 	if (QMessageBox::question(this, tr("Cancel Setup"),
-			tr("Are you sure you want to cancel ARMSX2 setup?\n\nAny changes have been saved, and the wizard will run "
-			   "again next time you start ARMSX2.")) != QMessageBox::Yes)
+			tr("Are you sure you want to cancel Litsx2 setup?\n\nAny changes have been saved, and the wizard will run "
+			   "again next time you start Litsx2.")) != QMessageBox::Yes)
 	{
 		return;
 	}
@@ -256,7 +256,7 @@ void SetupWizardDialog::setupLanguagePage()
 	connect(
 		m_ui.language, &QComboBox::currentIndexChanged, this, &SetupWizardDialog::languageChanged);
 
-	// ARMSX2: auto-updater temporarily disabled — force the checkbox off and
+	// Litsx2: auto-updater temporarily disabled — force the checkbox off and
 	// non-interactive instead of binding it to the AutoUpdater setting.
 	m_ui.autoUpdateEnabled->setChecked(false);
 	m_ui.autoUpdateEnabled->setEnabled(false);
@@ -659,10 +659,10 @@ void SetupWizardDialog::finishDriverInstall(const DriverPacks::InstallResult& re
 
 	if (result.Ok())
 	{
-		// Selected now; it loads when ARMSX2 starts again, which the caller does after the wizard.
+		// Selected now; it loads when Litsx2 starts again, which the caller does after the wizard.
 		DriverPacks::SetSelectedPack(result.id);
 		m_driver_installed = true;
-		m_ui.driverStatus->setText(tr("Installed. It loads when ARMSX2 restarts, which happens when you finish setup."));
+		m_ui.driverStatus->setText(tr("Installed. It loads when Litsx2 restarts, which happens when you finish setup."));
 		m_ui.driverInstall->setText(tr("Installed"));
 		m_ui.driverInstall->setEnabled(false);
 		m_ui.driverRestartNote->setVisible(true);
@@ -680,7 +680,7 @@ void SetupWizardDialog::setupCompletePage()
 {
 #if defined(_WIN32)
 	const bool can_create_shortcuts = true;
-	m_ui.addToApplicationMenu->setText(tr("Add ARMSX2 to the Start Menu"));
+	m_ui.addToApplicationMenu->setText(tr("Add Litsx2 to the Start Menu"));
 #elif defined(__linux__)
 	// Only offer shortcuts for the AppImage since Flatpak creates its own launcher, and
 	// third-party builds (AUR, COPR, etc.) ship their own .desktop file.

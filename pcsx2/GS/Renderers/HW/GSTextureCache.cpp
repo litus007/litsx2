@@ -13,6 +13,7 @@
 #include "GSTargetRebase.h"
 #include "GSDepthFormatMove.h"
 
+#include "common/ByteSwap.h"
 #include "common/Console.h"
 #include "common/BitUtils.h"
 #include "common/HashCombine.h"
@@ -623,8 +624,8 @@ void GSTextureCache::BuildWrittenBlocks(const GSOffset& off, const GSVector4i& r
 				if (xor_mask)
 				{
 					// XOR with 0x18 flips bits 3 and 4 of the block number: the four bytes of a page mask reverse.
-					lo = __builtin_bswap32(lo);
-					hi = __builtin_bswap32(hi);
+					lo = ByteSwap(lo);
+					hi = ByteSwap(hi);
 				}
 				add(base >> 5, lo, 0);
 				if (hi)

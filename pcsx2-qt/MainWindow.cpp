@@ -894,7 +894,7 @@ void MainWindow::onShowAdvancedSettingsToggled(bool checked)
 					  "even corrupted save files. "
 					  "We do not recommend changing advanced settings unless you know what you are doing, and the implications of changing "
 					  "each setting.\n\n"
-					  "The ARMSX2 team will not provide any support for configurations that modify these settings, you are on your own.\n\n"
+					  "The Litsx2 team will not provide any support for configurations that modify these settings, you are on your own.\n\n"
 					  "Are you sure you want to continue?"));
 		mb.setIcon(QMessageBox::Warning);
 		mb.addButton(QMessageBox::Yes);
@@ -2114,7 +2114,7 @@ void MainWindow::checkForUpdates(bool display_message, bool force_check)
 
 			QString message;
 #ifdef _WIN32
-			message = tr("<p>Sorry, you are trying to update an ARMSX2 version which is not an official GitHub release. To "
+			message = tr("<p>Sorry, you are trying to update an Litsx2 version which is not an official GitHub release. To "
 						 "prevent incompatibilities, the auto-updater is only enabled on official builds.</p>"
 						 "<p>To obtain an official build, please download from the link below:</p>"
 						 "<p><a href=\"https://armsx2.net/\">https://armsx2.net/</a></p>");

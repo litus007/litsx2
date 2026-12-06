@@ -1314,7 +1314,7 @@ bool QtHost::InitializeConfig()
 
 	if (!EmuFolders::SetResourcesDirectory())
 	{
-		QMessageBox::critical(nullptr, QStringLiteral("ARMSX2"),
+		QMessageBox::critical(nullptr, QStringLiteral("Litsx2"),
 			QStringLiteral("Resources directory is missing, your installation is incomplete."));
 		return false;
 	}
@@ -1323,7 +1323,7 @@ bool QtHost::InitializeConfig()
 	{
 		// no point translating, config isn't loaded
 		QMessageBox::critical(
-			nullptr, QStringLiteral("ARMSX2"),
+			nullptr, QStringLiteral("Litsx2"),
 			QStringLiteral("Failed to create data directory at path\n\n%1\n\n"
 						   "The error was: %2\n"
 						   "Please ensure this directory is writable. You can also try portable mode "
@@ -1347,7 +1347,7 @@ bool QtHost::InitializeConfig()
 	{
 		// If the config file doesn't exist, assume this is a new install and don't prompt to overwrite.
 		if (FileSystem::FileExists(s_base_settings_interface->GetFileName().c_str()) &&
-			QMessageBox::question(nullptr, QStringLiteral("ARMSX2"),
+			QMessageBox::question(nullptr, QStringLiteral("Litsx2"),
 				QStringLiteral("Settings failed to load, or are the incorrect version. Clicking Yes will reset all settings to defaults. "
 							   "Do you want to continue?")) != QMessageBox::Yes)
 		{
@@ -1363,7 +1363,7 @@ bool QtHost::InitializeConfig()
 		if (!s_base_settings_interface->Save(&error))
 		{
 			QMessageBox::critical(
-				nullptr, QStringLiteral("ARMSX2"),
+				nullptr, QStringLiteral("Litsx2"),
 				QStringLiteral(
 					"Failed to save configuration to\n\n%1\n\nThe error was: %2\n\nPlease ensure this directory is writable. You "
 					"can also try portable mode by creating portable.txt in the same directory you installed PCSX2 into.")
@@ -1394,7 +1394,7 @@ bool QtHost::InitializeConfig()
 		if (!s_base_settings_interface->Save(&error))
 		{
 			QMessageBox::critical(
-				nullptr, QStringLiteral("ARMSX2"),
+				nullptr, QStringLiteral("Litsx2"),
 				QStringLiteral(
 					"Failed to save secrets to\n\n%1\n\nThe error was: %2\n\nPlease ensure this directory is writable. You "
 					"can also try portable mode by creating portable.txt in the same directory you installed PCSX2 into.")
@@ -1523,7 +1523,7 @@ bool Host::RequestResetSettings(bool folders, bool core, bool controllers, bool 
 
 QString QtHost::GetAppNameAndVersion()
 {
-	return QString("ARMSX2 %1").arg(BuildVersion::GitRev);
+	return QString("Litsx2 %1").arg(BuildVersion::GitRev);
 }
 
 QString QtHost::GetAppConfigSuffix()
@@ -1539,7 +1539,10 @@ QString QtHost::GetAppConfigSuffix()
 
 QIcon QtHost::GetAppIcon()
 {
-	return QIcon(QStringLiteral(":/icons/AppIcon64.png"));
+	// Two sizes so the taskbar/start-menu icon stays sharp on HiDPI displays.
+	QIcon icon(QStringLiteral(":/icons/AppIcon64.png"));
+	icon.addFile(QStringLiteral(":/icons/AppIcon256.png"));
+	return icon;
 }
 
 QString QtHost::GetResourcesBasePath()
@@ -2479,6 +2482,11 @@ int main(int argc, char* argv[])
 
 	PCSX2MainApplication app(argc, argv);
 
+	// Set the application icon from the embedded Qt resource, so every window (and the taskbar entry)
+	// uses the Litsx2 logo instead of relying on whatever icon the executable happened to be built with
+	// or on a stale Windows icon cache for the exe path.
+	QApplication::setWindowIcon(QtHost::GetAppIcon());
+
 	QtHost::InitializeClipboard();
 
 #ifndef _WIN32
@@ -2540,7 +2548,7 @@ int main(int argc, char* argv[])
 			goto shutdown_and_exit;
 		}
 		QMessageBox::warning(nullptr, QObject::tr("GPU Driver"),
-			QObject::tr("The GPU driver is installed and selected, but ARMSX2 cannot restart itself (%1). Close ARMSX2 and start it again to use it.")
+			QObject::tr("The GPU driver is installed and selected, but Litsx2 cannot restart itself (%1). Close Litsx2 and start it again to use it.")
 				.arg(QString::fromStdString(restart_error)));
 	}
 

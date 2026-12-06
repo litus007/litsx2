@@ -33,7 +33,7 @@ const char* InterfaceSettingsWidget::THEME_NAMES[] = {
 	//: Ignore what Crowdin says in this string about "[Light]/[Dark]" being untouchable here, these are not variables in this case and must be translated.
 	QT_TRANSLATE_NOOP("InterfaceSettingsWidget", "Pizza Time! (Brown-ish/Creamy White) [Light]"),
 	//: Ignore what Crowdin says in this string about "[Light]/[Dark]" being untouchable here, these are not variables in this case and must be translated.
-	QT_TRANSLATE_NOOP("InterfaceSettingsWidget", "ARMSX2 (White/Blue) [Light]"),
+	QT_TRANSLATE_NOOP("InterfaceSettingsWidget", "Litsx2 (White/Blue) [Light]"),
 	//: Ignore what Crowdin says in this string about "[Light]/[Dark]" being untouchable here, these are not variables in this case and must be translated.
 	QT_TRANSLATE_NOOP("InterfaceSettingsWidget", "Scarlet Devil (Red/Purple) [Dark]"),
 	//: Ignore what Crowdin says in this string about "[Light]/[Dark]" being untouchable here, these are not variables in this case and must be translated.
@@ -178,7 +178,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 	}
 	else
 	{
-		// ARMSX2: auto-updater temporarily disabled — keep the section visible but
+		// Litsx2: auto-updater temporarily disabled — keep the section visible but
 		// force the checkbox off and the whole group non-interactive.
 		m_ui.autoUpdateEnabled->setChecked(false);
 		m_ui.automaticUpdaterGroup->setEnabled(false);
@@ -229,7 +229,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 		tr("Shows the game you are currently playing as part of your profile in Discord."));
 	dialog()->registerWidgetHelp(
 		m_ui.mouseLock, tr("Enable Mouse Lock"), tr("Unchecked"),
-		tr("Locks the mouse cursor to the windows when ARMSX2 is in focus and all other windows are closed.<br><b>Unavailable on Linux Wayland.</b><br><b>Requires accessibility permissions on macOS.</b>"));
+		tr("Locks the mouse cursor to the windows when Litsx2 is in focus and all other windows are closed.<br><b>Unavailable on Linux Wayland.</b><br><b>Requires accessibility permissions on macOS.</b>"));
 	dialog()->registerWidgetHelp(
 		m_ui.doubleClickTogglesFullscreen, tr("Double-Click Toggles Fullscreen"), tr("Checked"),
 		tr("Allows switching in and out of fullscreen mode by double-clicking the game window."));
@@ -238,7 +238,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 		tr("Prevents the main window from being resized."));
 	dialog()->registerWidgetHelp(
 		m_ui.startFullscreenUI, tr("Start In Big Picture Mode"), tr("Unchecked"),
-		tr("Automatically starts Big Picture Mode instead of the regular Qt interface when ARMSX2 launches."));
+		tr("Automatically starts Big Picture Mode instead of the regular Qt interface when Litsx2 launches."));
 	dialog()->registerWidgetHelp(
 		m_ui.backgroundBrowse, tr("Game List Background"), tr("None"),
 		tr("Enable an animated/static background on the game list (where you launch your games).<br>"
