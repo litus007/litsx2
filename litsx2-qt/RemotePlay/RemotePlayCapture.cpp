@@ -4,7 +4,7 @@
 #include "RemotePlay/RemotePlayCapture.h"
 
 #include <QtCore/QBuffer>
-#include <QtCore/QImage>
+#include <QtGui/QImage>
 #include <QtGui/QImageWriter>
 
 #include <algorithm>
