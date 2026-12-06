@@ -123,8 +123,11 @@ oprofile_data/
 # Resources and docs copied from /bin
 /bin-arm64
 
-# Packaging output (portable folder, zip and installer built by dist/installer/Litsx2.iss)
+# Packaging output (portable folder, zip, APK and installer built by the Inno Setup script below)
 /dist/
+# ...but the installer script itself is source and must be kept
+!/dist/installer/
+!/dist/installer/Litsx2.iss
 
 # Agent/editor scratch directory
 /.freebuff/
