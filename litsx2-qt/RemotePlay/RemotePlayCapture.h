@@ -4,7 +4,6 @@
 #pragma once
 
 #include <QtCore/QByteArray>
-#include <QtCore/QMutex>
 #include <QtCore/QString>
 
 #include <atomic>
@@ -53,7 +52,7 @@ private:
 	bool m_start_success = false;
 	QString m_start_error;
 
-	QMutex m_frame_mutex;
+	std::mutex m_frame_mutex;
 	QByteArray m_frame;
 	quint64 m_frame_sequence = 0;
 	QString m_last_error;
