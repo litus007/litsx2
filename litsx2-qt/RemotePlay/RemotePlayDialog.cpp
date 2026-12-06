@@ -177,3 +177,5 @@ void RemotePlayDialog::updateUi()
 	m_url_label->setText(urls.join(QLatin1Char('\n')));
 	updateStatus();
 }
+
+#include "moc_RemotePlayDialog.cpp"

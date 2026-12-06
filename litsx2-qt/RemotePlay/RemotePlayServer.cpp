@@ -713,3 +713,5 @@ void RemotePlayServer::sendWebSocketFrame(QTcpSocket* socket, quint8 opcode, con
 
 	socket->write(MakeFrame(opcode, payload));
 }
+
+#include "moc_RemotePlayServer.cpp"
