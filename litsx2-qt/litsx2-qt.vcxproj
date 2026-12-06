@@ -175,6 +175,9 @@
     <ClCompile Include="AboutDialog.cpp" />
     <ClCompile Include="AutoUpdaterDialog.cpp" />
     <ClCompile Include="CoverDownloadDialog.cpp" />
+    <ClCompile Include="RemotePlay/RemotePlayCapture.cpp" />
+    <ClCompile Include="RemotePlay/RemotePlayDialog.cpp" />
+    <ClCompile Include="RemotePlay/RemotePlayServer.cpp" />
     <ClCompile Include="DisplayWidget.cpp" />
     <ClCompile Include="ShortcutCreationDialog.cpp" />
     <ClCompile Include="QtHost.cpp" />
@@ -278,6 +281,9 @@
     <QtMoc Include="AboutDialog.h" />
     <QtMoc Include="AutoUpdaterDialog.h" />
     <QtMoc Include="CoverDownloadDialog.h" />
+    <QtMoc Include="RemotePlay/RemotePlayDialog.h" />
+    <QtMoc Include="RemotePlay/RemotePlayServer.h" />
+    <ClInclude Include="RemotePlay/RemotePlayCapture.h" />
     <QtMoc Include="ShortcutCreationDialog.h" />
     <QtMoc Include="MainWindow.h" />
     <QtMoc Include="DisplayWidget.h" />

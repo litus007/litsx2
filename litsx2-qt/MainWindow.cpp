@@ -12,6 +12,7 @@
 #include "MainWindow.h"
 #include "QtHost.h"
 #include "QtUtils.h"
+#include "RemotePlay/RemotePlayDialog.h"
 #include "SettingWidgetBinder.h"
 #include "Debugger/Docking/DockManager.h"
 #include "Settings/AchievementLoginDialog.h"
@@ -568,6 +569,7 @@ void MainWindow::connectSignals()
 	connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
 	connect(m_ui.actionCoverDownloader, &QAction::triggered, this, &MainWindow::onToolsCoverDownloaderTriggered);
 	connect(m_ui.actionControllerTester, &QAction::triggered, this, &MainWindow::onToolsControllerTesterTriggered);
+	connect(m_ui.actionRemotePlay, &QAction::triggered, this, &MainWindow::onToolsRemotePlayTriggered);
 	connect(m_ui.actionShowFavoriteIcons, &QAction::triggered, this, &MainWindow::onShowFavoriteIconsTriggered);
 	connect(m_ui.actionShowCustomSettingsIcons, &QAction::triggered, this, &MainWindow::onShowCustomSettingsIconsTriggered);
 	connect(m_ui.actionGridViewShowTitles, &QAction::triggered, m_game_list_widget, &GameListWidget::setShowCoverTitles);
@@ -2317,6 +2319,29 @@ void MainWindow::onToolsControllerTesterTriggered()
 	}
 
 	startFile(QString::fromStdString(path));
+}
+
+void MainWindow::onToolsRemotePlayTriggered()
+{
+	RemotePlayDialog* existing = findChild<RemotePlayDialog*>(QString(), Qt::FindDirectChildrenOnly);
+	if (existing)
+	{
+		existing->show();
+		existing->raise();
+		existing->activateWindow();
+		return;
+	}
+
+	// Resolve the handle when the server starts, not here: the render window may
+	// not exist yet (or may be recreated) while the dialog is open.
+	auto window_handle_getter = [this]() -> quintptr {
+		const std::optional<WindowInfo> wi = getWindowInfo();
+		return (wi.has_value() && wi->window_handle) ? reinterpret_cast<quintptr>(wi->window_handle) : 0;
+	};
+
+	RemotePlayDialog* dialog = new RemotePlayDialog(window_handle_getter, this);
+	dialog->setAttribute(Qt::WA_DeleteOnClose);
+	dialog->show();
 }
 
 void MainWindow::onShowFavoriteIconsTriggered(bool enabled)

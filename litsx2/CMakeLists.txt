@@ -869,11 +869,13 @@ set(litsx2InputSources
 	Input/InputManager.cpp
 	Input/InputSource.cpp
 	Input/SDLInputSource.cpp
+	Input/NetworkInputSource.cpp
 )
 set(litsx2InputHeaders
 	Input/InputManager.h
 	Input/InputSource.h
 	Input/SDLInputSource.h
+	Input/NetworkInputSource.h
 )
 
 if(APPLE)

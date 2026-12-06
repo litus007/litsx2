@@ -201,6 +201,7 @@ private Q_SLOTS:
 	void onToolsOpenDataDirectoryTriggered();
 	void onToolsCoverDownloaderTriggered();
 	void onToolsControllerTesterTriggered();
+	void onToolsRemotePlayTriggered();
 	void onShowFavoriteIconsTriggered(bool enabled);
 	void onShowCustomSettingsIconsTriggered(bool enabled);
 #if !defined(__APPLE__)

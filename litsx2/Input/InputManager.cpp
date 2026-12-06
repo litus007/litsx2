@@ -711,6 +711,7 @@ static std::array<const char*, static_cast<u32>(InputSourceType::Count)> s_input
 	"DInput",
 	"XInput",
 #endif
+	"Network",
 }};
 
 InputSource* InputManager::GetInputSourceInterface(InputSourceType type)
@@ -739,6 +740,9 @@ bool InputManager::GetInputSourceDefaultEnabled(InputSourceType type)
 		case InputSourceType::XInput:
 			return false;
 #endif
+
+		case InputSourceType::Network:
+			return true;
 
 		default:
 			return false;
@@ -1879,6 +1883,7 @@ void InputManager::UpdateInputSourceState(SettingsInterface& si, std::unique_loc
 }
 
 #include "Input/SDLInputSource.h"
+#include "Input/NetworkInputSource.h"
 
 #ifdef _WIN32
 #include "Input/DInputSource.h"
@@ -1888,6 +1893,7 @@ void InputManager::UpdateInputSourceState(SettingsInterface& si, std::unique_loc
 void InputManager::ReloadSources(SettingsInterface& si, std::unique_lock<std::mutex>& settings_lock)
 {
 	UpdateInputSourceState<SDLInputSource>(si, settings_lock, InputSourceType::SDL);
+	UpdateInputSourceState<NetworkInputSource>(si, settings_lock, InputSourceType::Network);
 #ifdef _WIN32
 	UpdateInputSourceState<DInputSource>(si, settings_lock, InputSourceType::DInput);
 	UpdateInputSourceState<XInputSource>(si, settings_lock, InputSourceType::XInput);

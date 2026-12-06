@@ -28,6 +28,7 @@ enum class InputSourceType : u32
 	DInput,
 	XInput,
 #endif
+	Network,
 	Count,
 };
 

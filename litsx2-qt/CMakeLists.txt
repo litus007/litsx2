@@ -47,6 +47,12 @@ target_sources(litsx2-qt PRIVATE
 	QtProgressCallback.h
 	QtUtils.cpp
 	QtUtils.h
+	RemotePlay/RemotePlayCapture.cpp
+	RemotePlay/RemotePlayCapture.h
+	RemotePlay/RemotePlayDialog.cpp
+	RemotePlay/RemotePlayDialog.h
+	RemotePlay/RemotePlayServer.cpp
+	RemotePlay/RemotePlayServer.h
 	GameList/EmptyGameListWidget.ui
 	GameList/GameListModel.cpp
 	GameList/GameListModel.h
@@ -303,6 +309,7 @@ target_link_libraries(litsx2-qt PRIVATE
 	Qt6::Core
 	Qt6::Gui
 	Qt6::Widgets
+	Qt6::Network
 	KDAB::kddockwidgets
 )
 

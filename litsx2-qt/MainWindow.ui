@@ -207,6 +207,7 @@
     <addaction name="actionOpenDataDirectory"/>
     <addaction name="actionCoverDownloader"/>
     <addaction name="actionControllerTester"/>
+    <addaction name="actionRemotePlay"/>
     <addaction name="actionToggleSoftwareRendering"/>
     <addaction name="separator"/>
     <addaction name="actionEditCheats"/>
@@ -1082,6 +1083,14 @@
    </property>
    <property name="text">
     <string>Controller &amp;Tester</string>
+   </property>
+  </action>
+  <action name="actionRemotePlay">
+   <property name="icon">
+    <iconset theme="tv-2-line"/>
+   </property>
+   <property name="text">
+    <string>Remote &amp;Play (LAN)</string>
    </property>
   </action>
   <action name="actionShowAdvancedSettings">
