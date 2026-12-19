@@ -9,18 +9,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AboutDialog.ui" line="66"/>
+        <location filename="../AboutDialog.ui" line="72"/>
         <source>SCM Version</source>
         <extracomment>SCM= Source Code Management</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AboutDialog.ui" line="76"/>
+        <location filename="../AboutDialog.ui" line="82"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Litsx2 is a free and open-source PlayStation 2 (PS2) emulator based on PCSX2. Its purpose is to emulate the PS2&apos;s hardware, using a combination of MIPS CPU Interpreters, Recompilers and a Virtual Machine which manages hardware states and PS2 system memory. This allows you to play PS2 games on your PC, with many additional features and benefits.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AboutDialog.ui" line="113"/>
+        <location filename="../AboutDialog.ui" line="119"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;PlayStation 2 and PS2 are registered trademarks of Sony Interactive Entertainment. This application is not affiliated in any way with Sony Interactive Entertainment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2259,8 +2259,7 @@ Unread messages: {2}</source>
     <name>AutoUpdaterDialog</name>
     <message>
         <location filename="../AutoUpdaterDialog.ui" line="17"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="489"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="554"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="333"/>
         <source>Automatic Updater</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2285,83 +2284,58 @@ Unread messages: {2}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.ui" line="110"/>
-        <source>Download and Install...</source>
+        <location filename="../AutoUpdaterDialog.ui" line="89"/>
+        <source>SHA-256: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.ui" line="117"/>
+        <location filename="../AutoUpdaterDialog.ui" line="123"/>
+        <source>Open Download Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../AutoUpdaterDialog.ui" line="130"/>
         <source>Skip This Update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.ui" line="124"/>
+        <location filename="../AutoUpdaterDialog.ui" line="137"/>
         <source>Remind Me Later</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="172"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="683"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="182"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="477"/>
         <source>Updater Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="402"/>
-        <source>&lt;h2&gt;Changes:&lt;/h2&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="436"/>
-        <source>&lt;h2&gt;Save State Warning&lt;/h2&gt;&lt;p&gt;Installing this update will make your save states &lt;b&gt;incompatible&lt;/b&gt;. Please ensure you have saved your games to a Memory Card before installing this update or you will lose progress.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="446"/>
-        <source>&lt;h2&gt;Settings Warning&lt;/h2&gt;&lt;p&gt;Installing this update will reset your program configuration. Please note that you will have to reconfigure your settings after this update.&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="472"/>
-        <source>Savestate Warning</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="473"/>
-        <source>&lt;h1&gt;WARNING&lt;/h1&gt;&lt;p style=&apos;font-size:12pt;&apos;&gt;Installing this update will make your &lt;b&gt;save states incompatible&lt;/b&gt;, &lt;i&gt;be sure to save any progress to your memory cards before proceeding&lt;/i&gt;.&lt;/p&gt;&lt;p&gt;Do you wish to continue?&lt;/p&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="490"/>
-        <source>Downloading %1...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="555"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="334"/>
         <source>No updates are currently available. Please try again later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="573"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="351"/>
         <source>Current Version: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="574"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="352"/>
         <source>New Version: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="575"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="354"/>
         <source>Download Size: %1 MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="576"/>
-        <source>Loading...</source>
+        <location filename="../AutoUpdaterDialog.cpp" line="361"/>
+        <source>SHA-256: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="683"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="477"/>
         <source>Failed to remove updater exe after update.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4186,7 +4160,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="65"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="200"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="201"/>
         <source>Intercept DHCP</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4215,8 +4189,8 @@ You cannot undo this action.</source>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="111"/>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="135"/>
         <location filename="../Settings/DEV9SettingsWidget.cpp" line="40"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="212"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="216"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="213"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="217"/>
         <source>Auto</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4288,7 +4262,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="329"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="224"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="225"/>
         <source>Enable 48-Bit LBA</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4299,13 +4273,13 @@ You cannot undo this action.</source>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="340"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="700"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="723"/>
         <source>40</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.ui" line="369"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="696"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="719"/>
         <source>120</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4347,7 +4321,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.cpp" line="34"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="196"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="197"/>
         <source>Sockets</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4367,8 +4341,8 @@ You cannot undo this action.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="276"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="932"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="299"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="955"/>
         <source>Use Global Setting [%1]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4389,9 +4363,9 @@ You cannot undo this action.</source>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.cpp" line="194"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="200"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="220"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="224"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="201"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="221"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="225"/>
         <source>Unchecked</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4401,294 +4375,294 @@ You cannot undo this action.</source>
         <translation type="unfinished">Enables the network adapter for online functionality and LAN play. Some games which never use networking can misbehave or fail to boot while it is enabled, so leave it off unless you need it.</translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="196"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="197"/>
         <source>Device Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="197"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="198"/>
         <source>Selects the network emulation backend API (e.g. Sockets, TAP, PCAP Bridged, or PCAP Switched).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="198"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="199"/>
         <source>Adapter / Interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="198"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="199"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="199"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="200"/>
         <source>Selects the host network adapter interface to bind emulated network traffic to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="201"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="202"/>
         <source>When enabled, DHCP packets will be intercepted and replaced with internal responses.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="202"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="203"/>
         <source>PS2 IP Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="202"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="204"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="208"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="214"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="218"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="203"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="205"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="209"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="215"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="219"/>
         <source>N/A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="203"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="204"/>
         <source>IP address for the PS2 virtual network adapter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="204"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="205"/>
         <source>Subnet Mask</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="205"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="206"/>
         <source>Subnet mask for the PS2 virtual network adapter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="206"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="207"/>
         <source>Auto Subnet Mask</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="206"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="210"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="207"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="211"/>
         <source>Checked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="207"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="208"/>
         <source>Automatically determine the subnet mask based on the IP address class.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="208"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="209"/>
         <source>Gateway Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="209"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="210"/>
         <source>Gateway address for the PS2 virtual network adapter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="210"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="211"/>
         <source>Auto Gateway</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="211"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="212"/>
         <source>Automatically determine the gateway address based on the IP address.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="212"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="213"/>
         <source>DNS1 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="213"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="214"/>
         <source>Determines how primary DNS requests are handled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="214"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="215"/>
         <source>DNS1 Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="215"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="216"/>
         <source>Primary DNS server address for the PS2 virtual network adapter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="216"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="217"/>
         <source>DNS2 Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="217"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="218"/>
         <source>Determines how secondary DNS requests are handled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="218"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="219"/>
         <source>DNS2 Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="219"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="220"/>
         <source>Secondary DNS server address for the PS2 virtual network adapter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="220"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="221"/>
         <source>Enable HDD</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="221"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="222"/>
         <source>Enables the internal Hard Disk Drive for expanded storage.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="222"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="223"/>
         <source>DEV9hdd.raw</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="223"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="224"/>
         <source>Path to the raw virtual hard disk image file on disk.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="225"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="226"/>
         <source>Enables 48-bit Logical Block Addressing support for virtual hard drives larger than 128 GB.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="226"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="228"/>
-        <source>HDD Size</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="226"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="228"/>
-        <source>40 GB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/DEV9SettingsWidget.cpp" line="227"/>
         <location filename="../Settings/DEV9SettingsWidget.cpp" line="229"/>
+        <source>HDD Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="227"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="229"/>
+        <source>40 GB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="228"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="230"/>
         <source>Specifies the capacity in gigabytes when creating a new virtual PS2 hard disk image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="423"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="446"/>
         <source>New Host</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="460"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="494"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="483"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="517"/>
         <source>Hosts File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="461"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="495"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="484"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="518"/>
         <source>ini (*.ini)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="484"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="504"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="533"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="554"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="507"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="527"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="556"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="577"/>
         <source>DNS Hosts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="485"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="508"/>
         <source>Exported Successfully</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="505"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="528"/>
         <source>Failed to open file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="534"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="557"/>
         <source>No Hosts in file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="555"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="578"/>
         <source>Imported Successfully</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="564"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="592"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="587"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="615"/>
         <source>Per Game Host list</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="565"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="588"/>
         <source>Copy global settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="593"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="616"/>
         <source>Delete per game host list?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="222"/>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="646"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="223"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="669"/>
         <source>HDD Image File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="648"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="671"/>
         <source>HDD (*.raw)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="696"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="719"/>
         <source>2000</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="700"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="723"/>
         <source>100</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="726"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="749"/>
         <source>Overwrite File?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="727"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="750"/>
         <source>HDD image &quot;%1&quot; already exists.
 
 Do you want to overwrite?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="744"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="767"/>
         <source>HDD Creator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="745"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="768"/>
         <source>HDD image created</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="970"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="993"/>
         <source>Use Global</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="976"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="999"/>
         <source>Override</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6732,35 +6706,35 @@ Do you want to overwrite?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1623"/>
-        <location filename="../QtHost.cpp" line="1643"/>
+        <location filename="../QtHost.cpp" line="1631"/>
         <location filename="../QtHost.cpp" line="1651"/>
-        <location filename="../QtHost.cpp" line="1685"/>
+        <location filename="../QtHost.cpp" line="1659"/>
+        <location filename="../QtHost.cpp" line="1693"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1623"/>
+        <location filename="../QtHost.cpp" line="1631"/>
         <source>Failed to create HTTPDownloader.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1631"/>
+        <location filename="../QtHost.cpp" line="1639"/>
         <source>Downloading %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1644"/>
+        <location filename="../QtHost.cpp" line="1652"/>
         <source>Download failed with HTTP status code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1652"/>
+        <location filename="../QtHost.cpp" line="1660"/>
         <source>Download failed: Data is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1686"/>
+        <location filename="../QtHost.cpp" line="1694"/>
         <source>Failed to write downloaded data to file &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10593,11 +10567,6 @@ Do you want to shutdown anyway and IRREVERSIBLY CORRUPT YOUR MEMORY CARD?</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6506"/>
-        <source>Enables the network adapter for online functionality and LAN play. Some games which never use networking can misbehave or fail to boot while it is enabled, so leave it off unless you need it.</source>
-        <translation type="unfinished">Enables the network adapter for online functionality and LAN play. Some games which never use networking can misbehave or fail to boot while it is enabled, so leave it off unless you need it.</translation>
-    </message>
-    <message>
         <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6507"/>
         <source>Determines the simulated Ethernet adapter type.</source>
         <translation type="unfinished"></translation>
@@ -12263,6 +12232,11 @@ which produces much nicer sound during fast-forward/slowdown.</source>
     <message>
         <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6504"/>
         <source>Removes the current card from the slot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../litsx2/ImGui/FullscreenUI_Settings.cpp" line="6506"/>
+        <source>Enables the network adapter for online functionality and LAN play.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -20102,7 +20076,7 @@ Right click to clear binding</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Translations.cpp" line="250"/>
+        <location filename="../Translations.cpp" line="252"/>
         <source>System Language [Default]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20167,6 +20141,19 @@ Right click to clear binding</source>
     <message>
         <location filename="../Debugger/Docking/LayoutEditorDialog.ui" line="48"/>
         <source>Initial State:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Litsx2Config</name>
+    <message>
+        <location filename="../../litsx2/Litsx2Config.cpp" line="1215"/>
+        <source>Disabled (Noisy)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../litsx2/Litsx2Config.cpp" line="1216"/>
+        <source>TimeStretch (Recommended)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -21589,17 +21576,17 @@ The saves will not be recoverable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Translations.cpp" line="631"/>
+        <location filename="../Translations.cpp" line="633"/>
         <source>Missing Font File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Translations.cpp" line="637"/>
+        <location filename="../Translations.cpp" line="639"/>
         <source>The font file &apos;%1&apos; is required for the On-Screen Display and Big Picture Mode to show messages in your language.&lt;br&gt;&lt;br&gt;Do you want to download this file now? These files are usually less than 10 megabytes in size.&lt;br&gt;&lt;br&gt;&lt;strong&gt;If you do not download this file, on-screen messages will not be readable.&lt;/strong&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Translations.cpp" line="647"/>
+        <location filename="../Translations.cpp" line="649"/>
         <source>Downloading Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24332,19 +24319,6 @@ Ejecting {2} and replacing it with {3}.</source>
     </message>
 </context>
 <context>
-    <name>Litsx2Config</name>
-    <message>
-        <location filename="../../litsx2/Litsx2Config.cpp" line="1215"/>
-        <source>Disabled (Noisy)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../litsx2/Litsx2Config.cpp" line="1216"/>
-        <source>TimeStretch (Recommended)</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>PermissionsDialogCamera</name>
     <message>
         <location filename="../Translations.cpp" line="61"/>
@@ -24363,13 +24337,13 @@ Ejecting {2} and replacing it with {3}.</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="714"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="737"/>
         <location filename="../Settings/HddCreateQt.cpp" line="34"/>
         <source>HDD Creator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/DEV9SettingsWidget.cpp" line="715"/>
+        <location filename="../Settings/DEV9SettingsWidget.cpp" line="738"/>
         <location filename="../Settings/HddCreateQt.cpp" line="35"/>
         <source>Failed to create HDD image</source>
         <translation type="unfinished"></translation>
@@ -24418,40 +24392,40 @@ Ejecting {2} and replacing it with {3}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1591"/>
-        <location filename="../QtHost.cpp" line="1604"/>
+        <location filename="../QtHost.cpp" line="1599"/>
+        <location filename="../QtHost.cpp" line="1612"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1605"/>
+        <location filename="../QtHost.cpp" line="1613"/>
         <source>An error occurred while deleting empty game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1592"/>
+        <location filename="../QtHost.cpp" line="1600"/>
         <source>An error occurred while saving game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1768"/>
+        <location filename="../QtHost.cpp" line="1776"/>
         <source>Controller {} connected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1781"/>
+        <location filename="../QtHost.cpp" line="1789"/>
         <source>System paused because controller {} was disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1794"/>
+        <location filename="../QtHost.cpp" line="1802"/>
         <source>Controller {} disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="2037"/>
+        <location filename="../QtHost.cpp" line="2045"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
