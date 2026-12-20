@@ -71,6 +71,9 @@ fun NetworkTab(state: MutableState<Settings>) {
     val dns2Index = dnsModes.indexOf(s.network.dev9ModeDns2).let { if (it >= 0) it else 1 }
 
     fun apply(updated: Settings) = InGameOverlay.saveSettings(updated)
+    // iLink is a UDP socket on the Wi-Fi, so Android 17 refuses to open one without the local
+    // network grant. Ask when the mode is turned on; older Android has nothing to ask.
+    val askLocalNetwork = com.armsx2.remoteplay.rememberLocalNetworkAccess()
 
     Column(
         modifier = Modifier
@@ -392,6 +395,56 @@ fun NetworkTab(state: MutableState<Settings>) {
             onReset = { apply(s.copy(network = s.network.copy(dev9HddFile = "DEV9hdd.raw"))) },
         )
         HelpText(str("network.hddImage.help"))
+
+        SettingsDivider()
+        Text(
+            str("network.ilink.title"),
+            color = Colors.pasx2_blue,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+        )
+        HelpText(str("network.ilink.help"))
+        ToggleRow(str("network.ilink.enable"), s.network.iLinkEnabled, field = "iLinkEnabled") { on ->
+            apply(s.copy(network = s.network.copy(iLinkEnabled = on)))
+            if (on) askLocalNetwork { }
+        }
+        if (s.network.iLinkEnabled) {
+            SettingsDivider()
+            SegmentedRow(
+                label = str("network.ilink.role"),
+                options = listOf(str("network.mode.host"), str("network.mode.join")),
+                selectedIndex = if (s.network.iLinkHost) 0 else 1,
+                description = str("network.ilink.role.desc"),
+                onChange = { apply(s.copy(network = s.network.copy(iLinkHost = it == 0))) },
+            )
+            if (!s.network.iLinkHost) {
+                LocalLinkRow(
+                    controllerId = "network.ilink.address",
+                    label = str("network.localLink.address"),
+                    value = s.network.iLinkAddress,
+                    description = str("network.ilink.address.desc"),
+                    fieldLabel = str("network.address"),
+                ) { apply(s.copy(network = s.network.copy(iLinkAddress = it.ifEmpty { "127.0.0.1" }))) }
+            }
+            SettingsDivider()
+            LocalLinkRow(
+                controllerId = "network.ilink.port",
+                label = str("network.ilink.port"),
+                value = s.network.iLinkPort.toString(),
+                description = str("network.ilink.port.desc"),
+                fieldLabel = str("network.ilink.port"),
+            ) { apply(s.copy(network = s.network.copy(iLinkPort = it.toIntOrNull()?.coerceIn(1024, 65535) ?: 19073))) }
+            SettingsDivider()
+            LocalLinkRow(
+                controllerId = "network.ilink.peerId",
+                label = str("network.ilink.peerId"),
+                value = s.network.iLinkPeerId.toString(),
+                description = str("network.ilink.peerId.desc"),
+                fieldLabel = str("network.ilink.peerId"),
+            ) { apply(s.copy(network = s.network.copy(iLinkPeerId = it.toIntOrNull()?.coerceIn(1, 65533) ?: 2))) }
+        }
+        SettingsDivider()
 
         Spacer(Modifier.height(16.dp))
         Text(
