@@ -410,6 +410,12 @@ fun NetworkTab(state: MutableState<Settings>) {
             if (on) askLocalNetwork { }
         }
         if (s.network.iLinkEnabled) {
+            ToggleRow(str("network.ilink.auto"), s.network.iLinkAuto, field = "iLinkAuto") { on ->
+                apply(s.copy(network = s.network.copy(iLinkAuto = on)))
+            }
+            HelpText(str("network.ilink.auto.desc"))
+        }
+        if (s.network.iLinkEnabled && !s.network.iLinkAuto) {
             SettingsDivider()
             SegmentedRow(
                 label = str("network.ilink.role"),

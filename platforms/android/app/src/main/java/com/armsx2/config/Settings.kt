@@ -683,8 +683,10 @@ data class NetworkSettings(
      *  una opció de l'app: l'adaptador natiu ignora aquesta clau. */
     val localLinkOnline: Boolean = false,
     /** EmuCore/iLink/Enabled — emulated i.Link (IEEE 1394) port for Time Crisis 2/3 link play. */
-    val iLinkEnabled: Boolean = false,
-    /** EmuCore/iLink/Host — true = node 0 / host, false = node 1 / guest. */
+    val iLinkEnabled: Boolean = true,
+    /** EmuCore/iLink/Auto — finds the role and the other device on the local network by itself. */
+    val iLinkAuto: Boolean = true,
+    /** EmuCore/iLink/Host — manual mode: true = node 0 / host, false = node 1 / guest. */
     val iLinkHost: Boolean = false,
     /** EmuCore/iLink/Address — host IPv4 used by the guest. */
     val iLinkAddress: String = "127.0.0.1",
@@ -1163,6 +1165,7 @@ data class Settings(
         put("DEV9/Eth", "LocalLinkPeerId", "int", network.localLinkPeerId.coerceIn(1, 65533).toString())
         put("DEV9/Eth", "LocalLinkRoomCode", "string", network.localLinkRoomCode)
         put("EmuCore/iLink", "Enabled", "bool", network.iLinkEnabled.toString())
+        put("EmuCore/iLink", "Auto", "bool", network.iLinkAuto.toString())
         put("EmuCore/iLink", "Host", "bool", network.iLinkHost.toString())
         put("EmuCore/iLink", "Address", "string", network.iLinkAddress.ifEmpty { "127.0.0.1" })
         put("EmuCore/iLink", "Port", "int", network.iLinkPort.coerceIn(1024, 65535).toString())
@@ -1608,6 +1611,7 @@ data class Settings(
                 localLinkRoomCode = strAt("DEV9/Eth/LocalLinkRoomCode") ?: this.network.localLinkRoomCode,
                 localLinkOnline = boolAt("DEV9/Eth/LocalLinkOnline") ?: this.network.localLinkOnline,
                 iLinkEnabled = boolAt("EmuCore/iLink/Enabled") ?: this.network.iLinkEnabled,
+                iLinkAuto = boolAt("EmuCore/iLink/Auto") ?: this.network.iLinkAuto,
                 iLinkHost = boolAt("EmuCore/iLink/Host") ?: this.network.iLinkHost,
                 iLinkAddress = strAt("EmuCore/iLink/Address") ?: this.network.iLinkAddress,
                 iLinkPort = intAt("EmuCore/iLink/Port") ?: this.network.iLinkPort,

@@ -160,6 +160,7 @@ namespace EmuFolders
 	std::string DebuggerSettings;
 	std::string Bios;
 	std::string Snapshots;
+	std::string Videos;
 	std::string Savestates;
 	std::string MemoryCards;
 	std::string Logs;
@@ -322,6 +323,12 @@ bool TraceLogFilters::operator!=(const TraceLogFilters& right) const
 	return !this->operator==(right);
 }
 
+// A value from a settings file that is not one of the three is Auto.
+static ThreadSetting ValidThreadSetting(ThreadSetting value)
+{
+	return static_cast<u8>(value) <= static_cast<u8>(ThreadSetting::Off) ? value : ThreadSetting::Auto;
+}
+
 static constexpr const char* s_speed_hack_names[] = {
 	"mvuFlag",
 	"instantVU1",
@@ -332,6 +339,7 @@ static constexpr const char* s_speed_hack_names[] = {
 	// no entry can carry this one; it is here because GetSpeedHackName() is also the
 	// log and diagnostic spelling, and the table has to stay the length of the enum.
 	"dynamicEECycleRate",
+	"dynamicPacing",
 };
 
 const char* Pcsx2Config::SpeedhackOptions::GetSpeedHackName(SpeedHack id)
@@ -371,6 +379,9 @@ void Pcsx2Config::SpeedhackOptions::Set(SpeedHack id, int value)
 			break;
 		case SpeedHack::IOPThread:
 			iopThread = (value != 0);
+			break;
+		case SpeedHack::DynamicPacing:
+			DynamicPacing = (value != 0);
 			break;
 		case SpeedHack::DynamicEECycleRate:
 			DynamicEECycleRate = (value != 0);
@@ -432,9 +443,9 @@ void Pcsx2Config::SpeedhackOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapBitBool(IntcStat);
 	SettingsWrapBitBool(WaitLoop);
 	SettingsWrapBitBool(vuFlagHack);
-	SettingsWrapBitBool(vuThread);
+	SettingsWrapIntEnumEx(VU1ThreadChoice, "VU1ThreadChoice");
 	SettingsWrapBitBool(vu1Instant);
-	SettingsWrapBitBool(iopThread);
+	SettingsWrapIntEnumEx(IOPThreadChoice, "IOPThreadChoice");
 	SettingsWrapBitBool(iopThreadLockstep);
 	SettingsWrapBitBool(iopThreadDeferSif);
 	SettingsWrapEntry(iopThreadLag);
@@ -444,6 +455,8 @@ void Pcsx2Config::SpeedhackOptions::LoadSave(SettingsWrapper& wrap)
 	EECycleRate = std::clamp(EECycleRate, MIN_EE_CYCLE_RATE, MAX_EE_CYCLE_RATE);
 	EECycleSkip = std::min(EECycleSkip, MAX_EE_CYCLE_SKIP);
 	iopThreadLag = IopThread::ClampLag(iopThreadLag);
+	VU1ThreadChoice = ValidThreadSetting(VU1ThreadChoice);
+	IOPThreadChoice = ValidThreadSetting(IOPThreadChoice);
 }
 
 Pcsx2Config::ProfilerOptions::ProfilerOptions()
@@ -691,6 +704,13 @@ void Pcsx2Config::CpuOptions::LoadSave(SettingsWrapper& wrap)
 	Recompiler.LoadSave(wrap);
 }
 
+const char* Pcsx2Config::GSOptions::CaptureContainers[] = {
+	"mp4",
+	"mkv",
+	nullptr,
+};
+const char* Pcsx2Config::GSOptions::DEFAULT_CAPTURE_CONTAINER = "mp4";
+
 const char* Pcsx2Config::GSOptions::AspectRatioNames[(size_t)AspectRatioType::MaxCount + 1] = {
 	"Stretch",
 	"Auto 4:3/3:2",
@@ -811,6 +831,15 @@ Pcsx2Config::GSOptions::GSOptions()
 	OsdShowInputs = false;
 	OsdShowInputRec = true;
 	OsdShowTextureReplacements = false;
+	OsdShowVideoCapture = true;
+
+	// Video capture. Both streams are on by default; the recorder falls back to the
+	// encoder's own defaults when the codec/parameter strings stay empty.
+	EnableVideoCapture = true;
+	EnableVideoCaptureParameters = false;
+	VideoCaptureAutoResolution = false;
+	EnableAudioCapture = true;
+	EnableAudioCaptureParameters = false;
 
 	HWDownloadMode = GSHardwareDownloadMode::Enabled;
 	HWSpinGPUForReadbacks = false;
@@ -909,6 +938,7 @@ bool Pcsx2Config::GSOptions::OptionsAreEqual(const GSOptions& right) const
 		OpEqu(HWDownloadMode) &&
 		OpEqu(CASMode) &&
 		OpEqu(Upscaler) &&
+		OpEqu(MetalFXQuality) &&
 		OpEqu(Dithering) &&
 		OpEqu(MaxAnisotropy) &&
 		OpEqu(SWExtraThreads) &&
@@ -986,8 +1016,7 @@ bool Pcsx2Config::GSOptions::operator!=(const GSOptions& right) const
 bool Pcsx2Config::GSOptions::IsRestartOption(const char* ini_key)
 {
 	// INI key names for the fields compared in RestartOptionsAreEqual below; keep the
-	// two in sync. Names match the field names except BackThread, which is stored
-	// as "GSBackThreadMode".
+	// two in sync. Names match the field names.
 	static constexpr const char* keys[] = {
 		"Renderer",
 		"Adapter",
@@ -1002,7 +1031,6 @@ bool Pcsx2Config::GSOptions::IsRestartOption(const char* ini_key)
 		"ForceMaliFramebufferFetch",
 		"OverrideTextureBarriers",
 		"DepthFeedbackMode",
-		"GSBackThreadMode",
 		"HWAA1",
 		"ExclusiveFullscreenControl",
 	};
@@ -1032,7 +1060,6 @@ bool Pcsx2Config::GSOptions::RestartOptionsAreEqual(const GSOptions& right) cons
 		   OpEqu(ForceMaliFramebufferFetch) &&
 		   OpEqu(OverrideTextureBarriers) &&
 		   OpEqu(DepthFeedbackMode) &&
-		   OpEqu(BackThread) &&
 		   OpEqu(HWAA1) &&
 		   OpEqu(ExclusiveFullscreenControl);
 }
@@ -1107,6 +1134,7 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapBitBool(OsdShowHardwareInfo);
 	SettingsWrapBitBool(OsdShowInputRec);
 	SettingsWrapBitBool(OsdShowTextureReplacements);
+	SettingsWrapBitBool(OsdShowVideoCapture);
 	SettingsWrapBitBool(OsdBoldText);
 
 	SettingsWrapBitBool(HWSpinGPUForReadbacks);
@@ -1159,6 +1187,23 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapBitBool(LoadTextureReplacementsAsync);
 	SettingsWrapBitBool(PrecacheTextureReplacements);
 
+	SettingsWrapBitBool(EnableVideoCapture);
+	SettingsWrapBitBool(EnableVideoCaptureParameters);
+	SettingsWrapBitBool(VideoCaptureAutoResolution);
+	SettingsWrapBitBool(EnableAudioCapture);
+	SettingsWrapBitBool(EnableAudioCaptureParameters);
+	SettingsWrapBitBool(OrganizeVideoCaptureByGame);
+	SettingsWrapEntryEx(CaptureContainer, "CaptureContainer");
+	SettingsWrapEntryEx(VideoCaptureCodec, "VideoCaptureCodec");
+	SettingsWrapEntryEx(VideoCaptureFormat, "VideoCaptureFormat");
+	SettingsWrapEntryEx(VideoCaptureParameters, "VideoCaptureParameters");
+	SettingsWrapEntryEx(AudioCaptureCodec, "AudioCaptureCodec");
+	SettingsWrapEntryEx(AudioCaptureParameters, "AudioCaptureParameters");
+	SettingsWrapEntryEx(VideoCaptureBitrate, "VideoCaptureBitrate");
+	SettingsWrapEntryEx(VideoCaptureWidth, "VideoCaptureWidth");
+	SettingsWrapEntryEx(VideoCaptureHeight, "VideoCaptureHeight");
+	SettingsWrapEntryEx(AudioCaptureBitrate, "AudioCaptureBitrate");
+
 	SettingsWrapIntEnumEx(LinearPresent, "linear_present_mode");
 	SettingsWrapIntEnumEx(InterlaceMode, "deinterlace_mode");
 
@@ -1197,6 +1242,13 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapIntEnumEx(HWDownloadMode, "HWDownloadMode");
 	SettingsWrapIntEnumEx(CASMode, "CASMode");
 	SettingsWrapIntEnumEx(Upscaler, "Upscaler");
+	{
+		int quality = static_cast<int>(MetalFXQuality);
+		SettingsWrapEntryEx(quality, "MetalFXQuality");
+		if (quality < 0 || quality >= static_cast<int>(GSMetalFXQuality::MaxCount))
+			quality = static_cast<int>(DEFAULT_METALFX_QUALITY);
+		MetalFXQuality = static_cast<GSMetalFXQuality>(quality);
+	}
 	SettingsWrapBitfieldEx(CAS_Sharpness, "CASSharpness");
 	// Bitfield, not Entry: FSR_Sharpness is a u8, same as CAS_Sharpness above.
 	SettingsWrapBitfieldEx(FSR_Sharpness, "FSRSharpness");
@@ -1223,9 +1275,8 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapIntEnumEx(TriFilter, "TriFilter");
 	SettingsWrapBitfieldEx(OverrideTextureBarriers, "OverrideTextureBarriers");
 	SettingsWrapIntEnumEx(DepthFeedbackMode, "DepthFeedbackMode");
-	// An integer on disk: 0 is off, any other value on. Older builds stored a four-way mode whose
-	// "on" value was 3, and the settings UIs bind the key as an integer.
-	BackThread = wrap.EntryBitfield(CURRENT_SETTINGS_SECTION, "GSBackThreadMode", BackThread ? 1 : 0, BackThread ? 1 : 0) != 0;
+	SettingsWrapIntEnumEx(SplitChoice, "GSSplitChoice");
+	SplitChoice = ValidThreadSetting(SplitChoice);
 
 	SettingsWrapBitfield(ShadeBoost_Brightness);
 	SettingsWrapBitfield(ShadeBoost_Contrast);
@@ -1550,6 +1601,23 @@ const char* Pcsx2Config::DEV9Options::DnsModeNames[] = {
 Pcsx2Config::DEV9Options::DEV9Options()
 {
 	HddFile = "DEV9hdd.raw";
+}
+
+void Pcsx2Config::ILinkOptions::LoadSave(SettingsWrapper& wrap)
+{
+	SettingsWrapSection("EmuCore/iLink");
+	SettingsWrapEntry(Enabled);
+	SettingsWrapEntry(Auto);
+	SettingsWrapEntry(Host);
+	SettingsWrapEntry(Address);
+	SettingsWrapEntry(Port);
+	SettingsWrapEntry(PeerId);
+}
+
+bool Pcsx2Config::ILinkOptions::operator==(const ILinkOptions& right) const
+{
+	return Enabled == right.Enabled && Auto == right.Auto && Host == right.Host && Address == right.Address &&
+		Port == right.Port && PeerId == right.PeerId;
 }
 
 void Pcsx2Config::DEV9Options::LoadSave(SettingsWrapper& wrap)
@@ -2134,6 +2202,13 @@ Pcsx2Config::AchievementsOptions::AchievementsOptions()
 	EncoreMode = false;
 	SpectatorMode = false;
 	UnofficialTestMode = false;
+	// Off on Android, whose RetroAchievements settings have the switch to turn them on. The other
+	// front ends have no switch, so they keep the bonus sets the site gives them.
+#ifdef __ANDROID__
+	BonusSets = false;
+#else
+	BonusSets = true;
+#endif
 	Notifications = true;
 	LeaderboardNotifications = true;
 	SoundEffects = true;
@@ -2172,6 +2247,7 @@ void Pcsx2Config::AchievementsOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapBitBool(EncoreMode);
 	SettingsWrapBitBool(SpectatorMode);
 	SettingsWrapBitBool(UnofficialTestMode);
+	SettingsWrapBitBool(BonusSets);
 	SettingsWrapBitBool(Notifications);
 	SettingsWrapBitBool(LeaderboardNotifications);
 	SettingsWrapBitBool(SoundEffects);
@@ -2217,7 +2293,6 @@ Pcsx2Config::Pcsx2Config()
 	EnableFastBoot = true;
 	EnableRecordingTools = true;
 	EnableGameFixes = true;
-	EnablePrimeCorePlacement = true;
 	InhibitScreensaver = true;
 	UseSavestateSelector = true;
 	BackupSavestate = true;
@@ -2263,8 +2338,6 @@ void Pcsx2Config::LoadSaveCore(SettingsWrapper& wrap)
 	SettingsWrapBitBool(EnableNoInterlacingPatches);
 	SettingsWrapBitBool(EnableFastBoot);
 	SettingsWrapBitBool(EnableFastBootFastForward);
-	SettingsWrapBitBool(EnableThreadPinning);
-	SettingsWrapBitBool(EnablePrimeCorePlacement);
 	SettingsWrapBitBool(EnableRecordingTools);
 	SettingsWrapBitBool(EnableGameFixes);
 	SettingsWrapBitBool(SaveStateOnShutdown);
@@ -2290,6 +2363,7 @@ void Pcsx2Config::LoadSaveCore(SettingsWrapper& wrap)
 	GS.LoadSave(wrap);
 	SPU2.LoadSave(wrap);
 	DEV9.LoadSave(wrap);
+	ILink.LoadSave(wrap);
 	Gamefixes.LoadSave(wrap);
 	Profiler.LoadSave(wrap);
 	Savestate.LoadSave(wrap);
@@ -2445,6 +2519,7 @@ void Pcsx2Config::ClearConfiguration(SettingsInterface* dest_si)
 	Pcsx2Config temp;
 	SettingsClearWrapper wrapper(*dest_si);
 	temp.LoadSaveCore(wrapper);
+	dest_si->DeleteValue("EmuCore/Speedhacks", "DynamicPacing");
 }
 
 void Pcsx2Config::ClearInvalidPerGameConfiguration(SettingsInterface* si)
@@ -2603,6 +2678,7 @@ void EmuFolders::SetDefaults(SettingsInterface& si)
 {
 	si.SetStringValue("Folders", "Bios", "bios");
 	si.SetStringValue("Folders", "Snapshots", "snaps");
+	si.SetStringValue("Folders", "Videos", "videos");
 	si.SetStringValue("Folders", "Savestates", "sstates");
 	si.SetStringValue("Folders", "MemoryCards", "memcards");
 	si.SetStringValue("Folders", "Logs", "logs");
@@ -2628,6 +2704,7 @@ void EmuFolders::LoadConfig(SettingsInterface& si)
 {
 	Bios = LoadPathFromSettings(si, DataRoot, "Bios", "bios");
 	Snapshots = LoadPathFromSettings(si, DataRoot, "Snapshots", "snaps");
+	Videos = LoadPathFromSettings(si, DataRoot, "Videos", "videos");
 	Savestates = LoadPathFromSettings(si, DataRoot, "Savestates", "sstates");
 	MemoryCards = LoadPathFromSettings(si, DataRoot, "MemoryCards", "memcards");
 	Logs = LoadPathFromSettings(si, DataRoot, "Logs", "logs");
@@ -2644,6 +2721,7 @@ void EmuFolders::LoadConfig(SettingsInterface& si)
 
 	Console.WriteLn("BIOS Directory: %s", Bios.c_str());
 	Console.WriteLn("Snapshots Directory: %s", Snapshots.c_str());
+	Console.WriteLn("Videos Directory: %s", Videos.c_str());
 	Console.WriteLn("Savestates Directory: %s", Savestates.c_str());
 	Console.WriteLn("MemoryCards Directory: %s", MemoryCards.c_str());
 	Console.WriteLn("Logs Directory: %s", Logs.c_str());
@@ -2665,6 +2743,7 @@ bool EmuFolders::EnsureFoldersExist()
 	bool result = FileSystem::CreateDirectoryPath(Bios.c_str(), false);
 	result = FileSystem::CreateDirectoryPath(Settings.c_str(), false) && result;
 	result = FileSystem::CreateDirectoryPath(Snapshots.c_str(), false) && result;
+	result = FileSystem::CreateDirectoryPath(Videos.c_str(), false) && result;
 	result = FileSystem::CreateDirectoryPath(Savestates.c_str(), false) && result;
 	result = FileSystem::CreateDirectoryPath(MemoryCards.c_str(), false) && result;
 	result = FileSystem::CreateDirectoryPath(Logs.c_str(), false) && result;

@@ -13,6 +13,10 @@
 #include <optional>
 #include <vector>
 
+#ifdef __APPLE__
+#include <TargetConditionals.h>
+#endif
+
 // Macro used for removing some of the redtape involved in defining bitfield/union helpers.
 //
 #define BITFIELD32() \
@@ -193,6 +197,7 @@ enum class SpeedHack
 	// per-game file (an opt-in the governor must obey). Not a game database key:
 	// gamedb-schema.json's speedHacks object is closed (additionalProperties false).
 	DynamicEECycleRate,
+	DynamicPacing,
 	MaxCount,
 };
 
@@ -449,6 +454,16 @@ enum class SavestateCompressionLevel : u8
 	VeryHigh = 3,
 };
 
+/// The player's choice for a thread the thread placement can add or remove: the VU1 thread, the IOP thread and the GS
+/// split. Stored as an integer; a missing key is Auto. Auto leaves it to the placement (Placement/PlacementRuntime.h),
+/// On and Off force it.
+enum class ThreadSetting : u8
+{
+	Auto = 0,
+	On = 1,
+	Off = 2,
+};
+
 enum class GSHardwareDownloadMode : u8
 {
 	Enabled,
@@ -499,6 +514,16 @@ enum class GSUpscaler : u8
 	FSR1,          ///< AMD FidelityFX Super Resolution 1 (EASU + RCAS compute passes, Vulkan).
 	SGSR,          ///< Qualcomm Snapdragon Game Super Resolution 1 (single compute pass, Vulkan).
 	SGSREdge,      ///< SGSR's edge-direction variant: same pass, directional Lanczos, dearer.
+};
+
+/// How large a picture MetalFX makes, as a share of the size on screen. Its cost follows that size.
+/// Persisted as an integer under the INI key MetalFXQuality; append, never renumber.
+enum class GSMetalFXQuality : u8
+{
+	Sharpest, ///< 100% per side.
+	Balanced, ///< 85%.
+	Coolest,  ///< 70%.
+	MaxCount
 };
 
 /// Generates larger copies of game textures on the CPU, in the background, and feeds them to the
@@ -885,11 +910,23 @@ struct Pcsx2Config
 		static constexpr FMVAspectRatioSwitchType DEFAULT_FMV_ASPECT_RATIO = FMVAspectRatioSwitchType::Off;
 		static constexpr GSCASMode DEFAULT_CAS_MODE = GSCASMode::Disabled;
 		static constexpr GSUpscaler DEFAULT_UPSCALER = GSUpscaler::Off;
+#if defined(__APPLE__) && TARGET_OS_IPHONE
+		static constexpr GSMetalFXQuality DEFAULT_METALFX_QUALITY = GSMetalFXQuality::Balanced;
+#else
+		static constexpr GSMetalFXQuality DEFAULT_METALFX_QUALITY = GSMetalFXQuality::Sharpest;
+#endif
 
 		static constexpr float DEFAULT_UPSCALE_MULTIPLIER = 1.0f;
 		static constexpr AccBlendLevel DEFAULT_BLENDING_ACCURACY = AccBlendLevel::Basic;
 		static constexpr BiFiltering DEFAULT_TEXTURE_FILTERING_MODE = BiFiltering::PS2;
 		static constexpr TriFiltering DEFAULT_TRILINEAR_FILTERING_MODE = TriFiltering::Automatic;
+
+		static constexpr int DEFAULT_VIDEO_CAPTURE_BITRATE = 6000;
+		static constexpr int DEFAULT_VIDEO_CAPTURE_WIDTH = 640;
+		static constexpr int DEFAULT_VIDEO_CAPTURE_HEIGHT = 480;
+		static constexpr int DEFAULT_AUDIO_CAPTURE_BITRATE = 192;
+		static const char* CaptureContainers[];
+		static const char* DEFAULT_CAPTURE_CONTAINER;
 
 		static constexpr float DEFAULT_OSD_SCALE = 100.0f;
 		static constexpr float DEFAULT_OSD_MARGIN = 10.0f;
@@ -965,6 +1002,7 @@ struct Pcsx2Config
 					OsdShowInputs : 1,
 					OsdShowInputRec : 1,
 					OsdShowTextureReplacements : 1,
+					OsdShowVideoCapture : 1,
 					OsdBoldText : 1,
 					HWSpinGPUForReadbacks : 1,
 					HWSpinCPUForReadbacks : 1,
@@ -1021,7 +1059,13 @@ struct Pcsx2Config
 					LoadTextureReplacements : 1,
 					LoadTextureReplacementsAsync : 1,
 					PrecacheTextureReplacements : 1,
-					OrganizeSnapshotsByGame : 1;
+					OrganizeSnapshotsByGame : 1,
+					EnableVideoCapture : 1,
+					EnableVideoCaptureParameters : 1,
+					VideoCaptureAutoResolution : 1,
+					EnableAudioCapture : 1,
+					EnableAudioCaptureParameters : 1,
+					OrganizeVideoCaptureByGame : 1;
 			};
 		};
 
@@ -1069,6 +1113,7 @@ struct Pcsx2Config
 		GSHardwareDownloadMode HWDownloadMode = GSHardwareDownloadMode::Enabled;
 		GSCASMode CASMode = DEFAULT_CAS_MODE;
 		GSUpscaler Upscaler = DEFAULT_UPSCALER;
+		GSMetalFXQuality MetalFXQuality = DEFAULT_METALFX_QUALITY;
 		u8 Dithering = 2;
 		u8 MaxAnisotropy = 0;
 		u8 TVShader = 0;
@@ -1077,6 +1122,19 @@ struct Pcsx2Config
 		s16 MoveHandlerFunctionId = -1;
 		int SkipDrawStart = 0;
 		int SkipDrawEnd = 0;
+
+		// Video capture (PCSX2's FFmpeg recorder). The container decides the file extension and the
+		// muxer; empty codec/format/parameter strings keep the encoder's own defaults.
+		std::string CaptureContainer = DEFAULT_CAPTURE_CONTAINER;
+		std::string VideoCaptureCodec;
+		std::string VideoCaptureFormat;
+		std::string VideoCaptureParameters;
+		std::string AudioCaptureCodec;
+		std::string AudioCaptureParameters;
+		int VideoCaptureBitrate = DEFAULT_VIDEO_CAPTURE_BITRATE;
+		int VideoCaptureWidth = DEFAULT_VIDEO_CAPTURE_WIDTH;
+		int VideoCaptureHeight = DEFAULT_VIDEO_CAPTURE_HEIGHT;
+		int AudioCaptureBitrate = DEFAULT_AUDIO_CAPTURE_BITRATE;
 
 		GSHWAutoFlushLevel UserHacks_AutoFlush = GSHWAutoFlushLevel::Disabled;
 		GSHalfPixelOffset UserHacks_HalfPixelOffset = GSHalfPixelOffset::Off;
@@ -1094,9 +1152,11 @@ struct Pcsx2Config
 		TriFiltering TriFilter = DEFAULT_TRILINEAR_FILTERING_MODE;
 		s8 OverrideTextureBarriers = -1;
 		GSDepthFeedbackMode DepthFeedbackMode = GSDepthFeedbackMode::Auto;
-		/// GS multi-threading: a front thread parses GIF data while a back thread draws. The setting,
-		/// as the user or the game database asked for it; stored as the integer "GSBackThreadMode",
-		/// where 0 is off and any other value on (older builds wrote 3).
+		/// GS multi-threading: a front thread parses GIF data while a back thread draws. The player's
+		/// choice, stored as "GSSplitChoice".
+		ThreadSetting SplitChoice = ThreadSetting::Auto;
+		/// Whether this VM asks for the split. Not loaded or saved: Placement::ResolveStructure sets it
+		/// from SplitChoice, the game database and the thread placement at every settings load.
 		bool BackThread = false;
 		/// What BackThread resolved to for the open renderer (GSBackThreadPolicy.h). Derived, not
 		/// loaded or saved, and not compared -- set by OpenGSRenderer on GSConfig only, and read by
@@ -1424,11 +1484,11 @@ struct Pcsx2Config
 			IntcStat : 1, // tells Pcsx2 to fast-forward through intc_stat waits.
 			WaitLoop : 1, // enables constant loop detection and fast-forwarding
 			vuFlagHack : 1, // microVU specific flag hack
-			vuThread : 1, // Enable Threaded VU1
+			vuThread : 1, // The VU1 thread runs (set by Placement::ResolveStructure, not loaded)
 			vu1Instant : 1, // Enable Instant VU1 (Without MTVU only)
 			// JIT code tests vuThread by its bit position in this word (microVU-arm64.cpp), so the
 			// flags below stay after every older one.
-			iopThread : 1, // Run the IOP on its own thread (IopThread::ResolveMode decides whether it can)
+			iopThread : 1, // The IOP thread is asked for (set by Placement::ResolveStructure, not loaded; IopThread::ResolveMode decides whether it can run)
 			iopThreadLockstep : 1, // With iopThread: strict turns with the EE instead of concurrent. Testing only, no UI.
 			// Let the governor lower the EE cycle rate below EECycleRate, by up to two
 			// steps, when the host cannot hold the frame deadline. Never above it, and
@@ -1437,8 +1497,14 @@ struct Pcsx2Config
 			// With iopThread: EE-started SIF0/SIF1 DMA does not hold the IOP. The EE posts the pump as an item stamped
 			// with its cycle, and the IOP runs it when its own clock reaches the stamp (IopThread::DeferSifPump). INI
 			// only, no UI, experimental. After DynamicEECycleRate so that no existing bit moves.
-			iopThreadDeferSif : 1;
+			iopThreadDeferSif : 1,
+			DynamicPacing : 1;
 		BITFIELD_END
+
+		// The player's choices for the VU1 and IOP threads ("VU1ThreadChoice", "IOPThreadChoice"). Not compared: what
+		// they resolve to is vuThread and iopThread above.
+		ThreadSetting VU1ThreadChoice = ThreadSetting::Auto;
+		ThreadSetting IOPThreadChoice = ThreadSetting::Auto;
 
 		s8 EECycleRate; // EE cycle rate selector (1.0, 1.5, 2.0)
 		u8 EECycleSkip; // EE Cycle skip factor (0, 1, 2, or 3)
@@ -1639,6 +1705,7 @@ struct Pcsx2Config
 			EncoreMode : 1,
 			SpectatorMode : 1,
 			UnofficialTestMode : 1,
+			BonusSets : 1,
 			Notifications : 1,
 			LeaderboardNotifications : 1,
 			SoundEffects : 1,
@@ -1679,6 +1746,23 @@ struct Pcsx2Config
 	};
 
 	// ------------------------------------------------------------------------
+	// HLE i.Link port (sce1394): UDP transport between two emulator instances.
+	// INI section [EmuCore/iLink].
+	struct ILinkOptions
+	{
+		bool Enabled{true};        // expose the emulated i.Link adapter and open UDP
+		bool Auto{true};           // find the role and the peer on the local network by itself
+		bool Host{false};          // manual mode: true hosts (node 0), false joins (node 1)
+		std::string Address{"127.0.0.1"}; // host IPv4 used by the joining instance
+		u32 Port{19073};           // UDP port, same on both instances
+		u32 PeerId{2};             // identity used for the emulated EUI-64
+
+		void LoadSave(SettingsWrapper& wrap);
+		bool operator==(const ILinkOptions& right) const;
+		bool operator!=(const ILinkOptions& right) const { return !(*this == right); }
+	};
+
+	// ------------------------------------------------------------------------
 
 	BITFIELD32()
 	bool
@@ -1692,8 +1776,6 @@ struct Pcsx2Config
 		EnableNoInterlacingPatches : 1,
 		EnableFastBoot : 1,
 		EnableFastBootFastForward : 1,
-		EnableThreadPinning : 1,
-		EnablePrimeCorePlacement : 1, // GS multi-threading on a part with one prime core: the busiest thread gets it alone
 		// TODO - Vaser - where are these settings exposed in the Qt UI?
 		EnableRecordingTools : 1,
 		EnableGameFixes : 1, // enables automatic game fixes
@@ -1727,6 +1809,7 @@ struct Pcsx2Config
 	SavestateOptions Savestate;
 	SPU2Options SPU2;
 	DEV9Options DEV9;
+	ILinkOptions ILink;
 	USBOptions USB;
 	PadOptions Pad;
 
@@ -1819,6 +1902,7 @@ namespace EmuFolders
 	extern std::string Settings;
 	extern std::string Bios;
 	extern std::string Snapshots;
+	extern std::string Videos;
 	extern std::string Savestates;
 	extern std::string MemoryCards;
 	extern std::string Logs;

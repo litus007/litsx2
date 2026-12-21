@@ -29425,12 +29425,20 @@ PCSX2 s&apos;executarà quan la BIOS estigui dins de la carpeta anomenada &quot;
 <context>
     <name>ILinkSettingsWidget</name>
     <message>
-        <source>Link two copies of Litsx2 over UDP with an emulated i.Link port (HLE of the sce1394 API), for the link mode of Time Crisis 2 and 3. Enable it on both sides: one as host, one as guest. Both sides must use the same UDP port, and the guest needs the host&apos;s IPv4 address.</source>
-        <translation>Enllaça dues còpies de Litsx2 per UDP amb un port i.Link emulat (HLE de l&apos;API sce1394), per al mode Link de Time Crisis 2 i 3. Activa-ho als dos costats: un com a amfitrió i l&apos;altre com a convidat. Els dos costats han de fer servir el mateix port UDP, i el convidat necessita l&apos;adreça IPv4 de l&apos;amfitrió.</translation>
+        <source>Link two copies of Litsx2 over UDP with an emulated i.Link port (HLE of the sce1394 API), for the link mode of Time Crisis 2 and 3. It is on by default: start the game on both devices on the same network and they find each other. One becomes the host (node 0) and the other the guest (node 1) automatically.</source>
+        <translation>Enllaça dues còpies de Litsx2 per UDP amb un port i.Link emulat (HLE de l&apos;API sce1394), per al mode Link de Time Crisis 2 i 3. Ja ve activat: inicia el joc als dos dispositius de la mateixa xarxa i es trobaran sols. Un fa d&apos;amfitrió (node 0) i l&apos;altre de convidat (node 1) automàticament.</translation>
     </message>
     <message>
         <source>Enable the emulated i.Link port</source>
         <translation>Activa el port i.Link emulat</translation>
+    </message>
+    <message>
+        <source>Automatic connection</source>
+        <translation>Connexió automàtica</translation>
+    </message>
+    <message>
+        <source>Choose the role and find the other device on the local network by itself. Turn it off only if you need to set the role, address and port by hand.</source>
+        <translation>Tria el rol i troba l&apos;altre dispositiu a la xarxa local sol. Desactiva-ho només si necessites posar el rol, l&apos;adreça i el port a mà.</translation>
     </message>
     <message>
         <source>Connection role</source>
