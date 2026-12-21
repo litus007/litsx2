@@ -86,6 +86,7 @@ set(pcsx2Sources
 	FW.cpp
 	FiFo.cpp
 	FPU.cpp
+	GSPace.cpp
 	GameList.cpp
 	Gif.cpp
 	Gif_Logger.cpp
@@ -105,6 +106,7 @@ set(pcsx2Sources
 	IopDma.cpp
 	IopGte.cpp
 	IopHw.cpp
+	IopILink.cpp
 	IopIrq.cpp
 	IopMem.cpp
 	IopThread/IopChannels.cpp
@@ -120,11 +122,22 @@ set(pcsx2Sources
 	MMI.cpp
 	MTGS.cpp
 	MTVU.cpp
+	NetShare.cpp
 	no-jit-improvements.cpp
 	Patch.cpp
 	Pcsx2Config.cpp
 	PerformanceMetrics.cpp
+	Placement/HostView.cpp
+	Placement/ThreadObserver.cpp
 	PerGameOverrides.cpp
+	Placement/Placement.cpp
+	Placement/PlacementApplier.cpp
+	Placement/PlacementRuntime.cpp
+	Placement/PlacementStore.cpp
+	Placement/PlacementController.cpp
+	Placement/PlacementDemand.cpp
+	Placement/PlacementScore.cpp
+	Placement/WaitPolicy.cpp
 	PrecompiledHeader.cpp
 	R3000A.cpp
 	R3000AInterpreter.cpp
@@ -202,6 +215,7 @@ set(pcsx2Headers
 	GameDatabase.h
 	Elfheader.h
 	FW.h
+	GSPace.h
 	GameList.h
 	Gif.h
 	Gif_Unit.h
@@ -231,12 +245,23 @@ set(pcsx2Headers
 	Mdec.h
 	MTGS.h
 	MTVU.h
+	NetShare.h
 	Memory.h
 	MemoryTypes.h
 	no-jit-improvements.h
 	Patch.h
 	PerformanceMetrics.h
+	Placement/HostView.h
+	Placement/ThreadObserver.h
 	PerGameOverrides.h
+	Placement/Placement.h
+	Placement/PlacementApplier.h
+	Placement/PlacementRuntime.h
+	Placement/PlacementStore.h
+	Placement/PlacementController.h
+	Placement/PlacementDemand.h
+	Placement/PlacementScore.h
+	Placement/WaitPolicy.h
 	PrecompiledHeader.h
 	R3000A.h
 	R5900.h
@@ -289,6 +314,8 @@ set(pcsx2CDVDSources
 	CDVD/IsoReader.cpp
 	CDVD/OutputIsoFile.cpp
 	CDVD/ChdFileReader.cpp
+	CDVD/ChdWriter.cpp
+	CDVD/ChdWriterImage.cpp
 	CDVD/CsoFileReader.cpp
 	CDVD/GzippedFileReader.cpp
 	CDVD/ThreadedFileReader.cpp
@@ -303,6 +330,7 @@ set(pcsx2CDVDHeaders
 	CDVD/CDVD_internal.h
 	CDVD/CDVDdiscReader.h
 	CDVD/ChdFileReader.h
+	CDVD/ChdWriter.h
 	CDVD/CsoFileReader.h
 	CDVD/FlatFileReader.h
 	CDVD/GzippedFileReader.h
@@ -558,6 +586,7 @@ set(pcsx2PADSources
 set(pcsx2PADHeaders
 	SIO/Pad/Pad.h
 	SIO/Pad/PadBase.h
+	SIO/Pad/PadButtons.h
 	SIO/Pad/PadDualshock2.h
 	SIO/Pad/PadGuitar.h
 	SIO/Pad/PadJogcon.h
@@ -604,6 +633,7 @@ set(pcsx2GSSources
 	GS/GSDumpBundle.cpp
 	GS/GSLocalMemory.cpp
 	GS/GSLzma.cpp
+	GS/GSCapture.cpp
 	GS/GSPerfMon.cpp
 	GS/GSPng.cpp
 	GS/GSRingHeap.cpp
@@ -680,6 +710,10 @@ set(pcsx2GSHeaders
 	GS/GSDump.h
 	GS/GSDumpBundle.h
 	GS/GSExtra.h
+	GS/GSFieldShow.h
+	GS/PanelClock.h
+	GS/PanelRequest.h
+	GS/PanelWorkClock.h
 	GS/GSGL.h
 	GS/GSRegs.h
 	GS/GS.h
@@ -687,6 +721,7 @@ set(pcsx2GSHeaders
 	GS/GSLocalMemory.h
 	GS/GSLzma.h
 	GS/GSPerfMon.h
+	GS/GSCapture.h
 	GS/GSPng.h
 	GS/GSRingHeap.h
 	GS/GSSpriteCover.h
@@ -741,6 +776,7 @@ set(pcsx2GSHeaders
 	GS/Renderers/Common/GSStreamRingMemoryPolicy.h
 	GS/Renderers/Common/GSTexture.h
 	GS/Renderers/Common/GSVertex.h
+	GS/Renderers/Common/LibretroHandoff.h
 	GS/Renderers/Common/GSVertexTrace.h
 	GS/Renderers/Null/GSDeviceNone.h
 	GS/Renderers/Null/GSNullDeviceProfile.h
@@ -948,6 +984,7 @@ if(USE_VULKAN)
 		GS/Renderers/Vulkan/VKShaderCache.h
 		GS/Renderers/Vulkan/VKStreamBuffer.h
 		GS/Renderers/Vulkan/VKSwapChain.h
+		GS/Renderers/Vulkan/VKPanelPolicy.h
 	)
 	target_link_libraries(PCSX2_FLAGS INTERFACE vulkan-headers)
 	target_include_directories(PCSX2_FLAGS INTERFACE ${SHADERC_INCLUDE_DIR})
@@ -1059,9 +1096,36 @@ elseif(APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "tvOS")
 	list(APPEND pcsx2USBHeaders
 		USB/usb-eyetoy/cam-macos.h
 	)
+elseif(ANDROID AND NOT ENABLE_LIBRETRO)
+	# The app's EyeToy sees through the device's camera (the NDK's camera2). The libretro
+	# core keeps the no-op backend: the frontend owns the camera there.
+	list(APPEND pcsx2USBSources
+		USB/usb-eyetoy/cam-android.cpp
+	)
+	list(APPEND pcsx2USBHeaders
+		USB/usb-eyetoy/cam-android.h
+		USB/usb-eyetoy/cam-android-util.h
+	)
+	target_link_libraries(PCSX2_FLAGS INTERFACE camera2ndk mediandk)
 else()
 	list(APPEND pcsx2USBSources
 		USB/usb-eyetoy/cam-noop.cpp
+	)
+endif()
+
+# The libretro core's EyeToy films what the FRONTEND hands it through the
+# libretro camera interface (cam-libretro.cpp), on every platform, and never
+# opens a webcam of its own. It takes the place of the platform backend above;
+# a configure with ENABLE_LIBRETRO is a libretro build (the Qt/SDL frontends are
+# configured off in it), so the swap is made for the whole PCSX2 library.
+if(ENABLE_LIBRETRO)
+	list(FILTER pcsx2USBSources EXCLUDE REGEX "USB/usb-eyetoy/cam-(windows|linux|macos|noop)\\.")
+	list(FILTER pcsx2USBHeaders EXCLUDE REGEX "USB/usb-eyetoy/cam-(windows|linux|macos)\\.")
+	list(APPEND pcsx2USBSources
+		USB/usb-eyetoy/cam-libretro.cpp
+	)
+	list(APPEND pcsx2USBHeaders
+		USB/usb-eyetoy/cam-libretro.h
 	)
 endif()
 
@@ -1991,6 +2055,9 @@ target_include_directories(PCSX2_FLAGS INTERFACE
 	"${CMAKE_CURRENT_SOURCE_DIR}"
 	"${CMAKE_BINARY_DIR}/pcsx2"
 	"${CMAKE_BINARY_DIR}/common/include"
+	# FFmpeg headers for the video capture (GSCapture). Loaded as DLLs at runtime; only the
+	# headers are needed at build time. Absent on non-Windows dependency layouts.
+	"${CMAKE_SOURCE_DIR}/deps/include"
 )
 
 set_source_files_properties(PrecompiledHeader.cpp PROPERTIES HEADER_FILE_ONLY TRUE)
@@ -2013,8 +2080,16 @@ set_source_files_properties(PrecompiledHeader.cpp PROPERTIES HEADER_FILE_ONLY TR
 # FPU.cpp has no fusion sites left: its COP1 arithmetic no longer runs through
 # host floats (eeMulAccumulate and friends). It stays on the list to keep that
 # true.
+#
+# The recompilers call the float model in these two files mid-block and spill
+# only the vector registers each function is declared to reach
+# (EeFpuModelCall-arm64.h), none at all for the multiply. clang 22's SLP
+# vectoriser turns the integer code of eeMulArray into q0-q5 and overwrites the
+# caller's live floats. -mno-implicit-float keeps vector registers out of code
+# that does not ask for them. It is an attribute on each function, so it holds
+# in the LTO link, where -fno-slp-vectorize is forgotten.
 if(NOT MSVC)
-	set_source_files_properties(VUops.cpp FPU.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+	set_source_files_properties(VUops.cpp FPU.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off;-mno-implicit-float")
 endif()
 
 # The RAISR upscaler's scalar and NEON paths must round identically, so the only fused
@@ -2217,6 +2292,23 @@ function(setup_main_executable target)
 		foreach(AGILITY_DEP_TO_COPY ${AGILITY_DEPS_TO_COPY})
 			install(FILES "${DEPS_BINDIR}/D3D12/${AGILITY_DEP_TO_COPY}" DESTINATION "${CMAKE_SOURCE_DIR}/bin/D3D12" OPTIONAL)
 		endforeach()
+
+		# windeployqt runs with --no-compiler-runtime, but the exe does link MSVCP140 and
+		# VCRUNTIME140: without these next to it, a machine with no "Visual C++ Redistributable"
+		# fails at load time with a missing-DLL error before main() runs. Take them from the
+		# toolset that built the binary (the MSVC license allows it), never from System32.
+		# VCToolsRedistDir is set by vcvars; without it this is skipped.
+		if(MSVC AND DEFINED ENV{VCToolsRedistDir})
+			file(TO_CMAKE_PATH "$ENV{VCToolsRedistDir}" _vc_redist_root)
+			file(GLOB _vc_crt_dirs "${_vc_redist_root}/x64/Microsoft.VC*.CRT")
+			if(_vc_crt_dirs)
+				list(GET _vc_crt_dirs 0 _vc_crt_dir)
+				set(_vc_crt_dlls msvcp140.dll msvcp140_1.dll msvcp140_2.dll vcruntime140.dll vcruntime140_1.dll)
+				foreach(_crt_dll ${_vc_crt_dlls})
+					install(FILES "${_vc_crt_dir}/${_crt_dll}" DESTINATION "${CMAKE_SOURCE_DIR}/bin" OPTIONAL)
+				endforeach()
+			endif()
+		endif()
 
 		get_target_property(WINDEPLOYQT_EXE Qt6::windeployqt IMPORTED_LOCATION)
 		install(CODE "execute_process(COMMAND \"${WINDEPLOYQT_EXE}\" \"${CMAKE_SOURCE_DIR}/bin/$<TARGET_FILE_NAME:${target}>\" --plugindir \"${CMAKE_SOURCE_DIR}/bin/QtPlugins\" --pdb --no-compiler-runtime --no-system-d3d-compiler --no-system-dxc-compiler --no-translations --no-network COMMAND_ERROR_IS_FATAL ANY)")

@@ -33,6 +33,9 @@ class Pasx2Application : Application(), ImageLoaderFactory {
 		super.onCreate()
 		com.armsx2.bugreport.BugReport.init(this)
 		installCrashLogging()
+		// Shared game folders: only starts when the player turned it on, and then keeps running for as
+		// long as the process does, so the other device finds this one with the app in the background.
+		com.armsx2.net.GameShareServer.apply(this)
 	}
 
 	override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {

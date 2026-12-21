@@ -99,6 +99,13 @@
         </property>
        </widget>
       </item>
+      <item row="5" column="0">
+       <widget class="QCheckBox" name="lightInterface">
+        <property name="text">
+         <string>Light interface (no background picture or animation)</string>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -403,6 +410,7 @@
   <tabstop>savestateSelector</tabstop>
   <tabstop>promptOnStateLoadSaveFailure</tabstop>
   <tabstop>preferEnglishGameList</tabstop>
+  <tabstop>lightInterface</tabstop>
   <tabstop>mouseLock</tabstop>
   <tabstop>startFullscreen</tabstop>
   <tabstop>doubleClickTogglesFullscreen</tabstop>

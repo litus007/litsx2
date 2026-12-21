@@ -33,6 +33,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.armsx2.data.library.LibraryRefresh
 import com.armsx2.i18n.str
+import com.armsx2.net.GameShareDiscovery
+import com.armsx2.net.GameShareServer
+import com.armsx2.net.NearbyShare
 import com.armsx2.net.NetDocumentsProvider
 import com.armsx2.net.NetFailure
 import com.armsx2.net.NetProbe
@@ -46,6 +49,8 @@ import com.armsx2.ui.common.ArmsTopBar
 import com.armsx2.ui.common.GlassPanel
 import com.armsx2.ui.common.PadModal
 import com.armsx2.ui.common.RoundAction
+import com.armsx2.ui.settings.HelpText
+import com.armsx2.ui.settings.ToggleRow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,6 +70,37 @@ fun NetworkSharesScreen(onBack: () -> Unit) {
     var dialogOpen by remember { mutableStateOf(false) }
     var statuses by remember { mutableStateOf<Map<String, ShareStatus>>(emptyMap()) }
     val folders = MainActivityRuntime.romsDirs.value
+    // This device offering its own folders, and the devices found that offer theirs.
+    var sharing by remember { mutableStateOf(GameShareServer.isEnabled(context)) }
+    var finding by remember { mutableStateOf(false) }
+    var nearby by remember { mutableStateOf<List<NearbyShare>?>(null) }
+    val askLocalNetwork = com.armsx2.remoteplay.rememberLocalNetworkAccess()
+
+    fun setSharing(enabled: Boolean) {
+        if (!enabled) {
+            GameShareServer.setEnabled(context, false)
+            sharing = false
+            return
+        }
+        // Reading and writing the Wi-Fi needs Android 17's local network grant; ask for it here
+        // rather than switch sharing on and let the server fail to open a socket.
+        askLocalNetwork { granted ->
+            if (granted) {
+                GameShareServer.setEnabled(context, true)
+                sharing = GameShareServer.isRunning()
+            }
+        }
+    }
+
+    fun findNearby() {
+        finding = true
+        nearby = null
+        scope.launch {
+            val found = withContext(Dispatchers.IO) { GameShareDiscovery.browse() }
+            finding = false
+            nearby = found
+        }
+    }
 
     /**
      * Lists the share's root on a background thread and remembers the outcome. A share is only put
@@ -78,6 +114,25 @@ fun NetworkSharesScreen(onBack: () -> Unit) {
             statuses = statuses + (share.id to ShareStatus.Done(result))
             if (result is NetProbeResult.Ok)
                 onSuccess?.invoke()
+        }
+    }
+
+    /**
+     * A device found nearby becomes an ordinary network folder in one tap: saved, tested, and put
+     * into the library only if its folders answer.
+     */
+    fun addNearby(device: NearbyShare) {
+        val share = device.toShare()
+        if (!NetShares.add(context, share))
+            return
+        shares = NetShares.load(context)
+        probe(share) {
+            val tree = NetDocumentsProvider.treeUri(share.id).toString()
+            if (tree !in MainActivityRuntime.romsDirs.value) {
+                MainActivityRuntime.setRomsDirs(MainActivityRuntime.romsDirs.value + tree)
+                LibraryRefresh.request()
+            }
+            nearby = nearby?.filterNot { it.host == device.host && it.port == device.port }
         }
     }
 
@@ -99,6 +154,53 @@ fun NetworkSharesScreen(onBack: () -> Unit) {
                 contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                item {
+                    GlassPanel(Modifier.fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(str("lan.share.title"), style = MaterialTheme.typography.titleMedium)
+                            HelpText(str("lan.share.help"))
+                            ToggleRow(str("lan.share.enable"), sharing, field = "lanShareEnabled") { setSharing(it) }
+                            if (sharing)
+                                Text(
+                                    str("lan.share.folders").format(GameShareServer.folderNames(context).size)
+                                        + " · " + str("lan.share.port") + " " + GameShareServer.port(context),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            TextButton(onClick = { findNearby() }, enabled = !finding) {
+                                Text(str(if (finding) "lan.finding" else "lan.find"))
+                            }
+                            HelpText(str("lan.findHelp"))
+                            val results = nearby
+                            when {
+                                results == null -> {}
+                                results.isEmpty() -> Text(
+                                    str("lan.findNone"),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                else -> {
+                                    Text(str("lan.found"), style = MaterialTheme.typography.bodySmall)
+                                    results.forEach { device ->
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        ) {
+                                            Text(
+                                                "${device.name} · ${device.host}",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                modifier = Modifier.weight(1f, fill = true),
+                                            )
+                                            TextButton(onClick = { addNearby(device) }) {
+                                                Text(str("lan.libraryAdd"))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
                 if (shares.isEmpty())
                     item { Text(str("lan.empty"), style = MaterialTheme.typography.bodyMedium) }
                 items(shares, key = { it.id }) { share ->

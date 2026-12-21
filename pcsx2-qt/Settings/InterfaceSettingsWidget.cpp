@@ -102,6 +102,10 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.discordPresence, "EmuCore", "EnableDiscordPresence", false);
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.preferEnglishGameList, "UI", "PreferEnglishGameList", false);
 	connect(m_ui.preferEnglishGameList, &QCheckBox::checkStateChanged, this, [this] { emit preferEnglishGameListChanged(); });
+	// Light interface: the game list stops drawing its background picture or movie. Same signal as
+	// the background options, because it is the same thing being switched off.
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.lightInterface, "UI", "LightInterface", false);
+	connect(m_ui.lightInterface, &QCheckBox::checkStateChanged, this, [this] { emit backgroundChanged(); });
 
 #ifdef __linux__ // Mouse locking is only supported on X11
 	const bool mouse_lock_supported = QGuiApplication::platformName().toLower() == "xcb";
@@ -178,10 +182,9 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 	}
 	else
 	{
-		// Litsx2: auto-updater temporarily disabled — keep the section visible but
-		// force the checkbox off and the whole group non-interactive.
-		m_ui.autoUpdateEnabled->setChecked(false);
-		m_ui.automaticUpdaterGroup->setEnabled(false);
+		// Litsx2: no updater, so the whole section goes away rather than sitting there greyed out.
+		m_ui.verticalLayout->removeWidget(m_ui.automaticUpdaterGroup);
+		m_ui.automaticUpdaterGroup->hide();
 	}
 
 	if (dialog()->isPerGameSettings())
@@ -212,6 +215,8 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 		tr("Checked"), tr("Displays a modal dialog when a save state load/save operation fails."));
 	dialog()->registerWidgetHelp(m_ui.preferEnglishGameList, tr("Prefer English Game Titles"), tr("Unchecked"),
 		tr("For games with both a title in the game's native language and one in English, prefer the English title. Affects how game titles are displayed on the game list, window title and Discord Presence"));
+	dialog()->registerWidgetHelp(m_ui.lightInterface, tr("Light Interface"), tr("Unchecked"),
+		tr("For slow computers: leaves out the picture or animation behind the game list, which is the heaviest thing the main window draws."));
 	dialog()->registerWidgetHelp(m_ui.startFullscreen, tr("Start Fullscreen"), tr("Unchecked"),
 		tr("Automatically switches to fullscreen mode when a game is started."));
 	dialog()->registerWidgetHelp(m_ui.hideMouseCursor, tr("Hide Cursor In Fullscreen"), tr("Unchecked"),

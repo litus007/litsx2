@@ -398,6 +398,10 @@ void GameListWidget::setCustomBackground()
 
 	// Get the path to the custom background
 	std::string path = Host::GetBaseStringSettingValue("UI", "GameListBackgroundPath");
+	// Light interface: no picture or movie behind the game list. Decoding and painting it every
+	// frame is the heaviest thing the main window does, so a slow machine keeps the plain one.
+	if (Host::GetBaseBoolSettingValue("UI", "LightInterface", false))
+		path.clear();
 	if (!Path::IsAbsolute(path))
 		path = Path::Combine(EmuFolders::DataRoot, path);
 

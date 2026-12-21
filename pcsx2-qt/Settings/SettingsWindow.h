@@ -127,6 +127,7 @@ private:
 	};
 
 	void setupUi(const GameList::Entry* game);
+	void fitToScreen();
 
 	void addWidget(QWidget* widget, QString title, QString icon, QString help_text);
 	bool handleWheelEvent(QWheelEvent* event);

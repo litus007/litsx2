@@ -29,6 +29,7 @@
 #include "pcsx2/GS/GS.h"
 #include "pcsx2/GSDumpReplayer.h"
 #include "pcsx2/GameList.h"
+#include "pcsx2/NetShare.h"
 #include "pcsx2/Host.h"
 #include "pcsx2/IopThread/OwnerAsserts.h"
 #include "pcsx2/INISettingsInterface.h"
@@ -97,6 +98,11 @@ static QTimer* s_settings_save_timer = nullptr;
 static std::unique_ptr<INISettingsInterface> s_base_settings_interface;
 static std::unique_ptr<INISettingsInterface> s_secrets_settings_interface;
 static bool s_batch_mode = false;
+// -capture / -capture-seconds: start recording when the VM starts, stop after N seconds.
+// Read by MainWindow::onVMStarted().
+QString s_auto_capture_path;
+int s_auto_capture_seconds = 0;
+int s_auto_capture_delay = 0;
 static bool s_nogui_mode = false;
 static bool s_start_big_picture_mode = false;
 static bool s_start_fullscreen = false;
@@ -1138,6 +1144,7 @@ void Host::OnAchievementsLoginSuccess(const char* username, u32 points, u32 sc_p
 
 bool Host::HasNativeAchievementNotifications() { return false; }
 void Host::OnAchievementNotification(const char*, float, const char*, const char*, const char*) {}
+void Host::OnAchievementIndicatorsChanged() {}
 
 void Host::OnAchievementsRefreshed()
 {
@@ -1412,6 +1419,10 @@ bool QtHost::InitializeConfig()
 
 	VMManager::Internal::LoadStartupSettings();
 	InstallTranslator(nullptr);
+
+	// The shared game folders are a plain local-network service, not part of the emulated console, so
+	// they follow the setting while the program is open rather than starting with a game.
+	NetShare::ApplySettings();
 	return true;
 }
 
@@ -1441,6 +1452,10 @@ void QtHost::SaveSettings()
 		if (!s_base_settings_interface->Save(&error))
 			Console.ErrorFmt("Failed to save settings: {}", error.GetDescription());
 	}
+
+	// Cheap and idempotent: a change to the shared-folders setting (or to the folders themselves)
+	// takes effect the moment it is written.
+	NetShare::ApplySettings();
 
 	if (s_settings_save_timer)
 	{
@@ -2130,6 +2145,9 @@ void QtHost::PrintCommandLineHelp(const std::string_view progname)
 	std::fprintf(stderr, "  -nogui: Hides main window while running (implies batch mode).\n");
 	std::fprintf(stderr, "  -portable: Force enable portable mode to store data in local PCSX2 path instead of the default configuration path. Overrides '-datapath'.\n");
 	std::fprintf(stderr, "  -datapath <path>: Specify the directory to be used for all application data.\n");
+	std::fprintf(stderr, "  -capture <path>: Starts recording video (FFmpeg) as soon as the VM starts.\n");
+	std::fprintf(stderr, "  -capture-seconds <n>: Stops the recording after n seconds and shuts the VM down (use with -batch).\n");
+	std::fprintf(stderr, "  -capture-delay <n>: Starts the recording n seconds after the VM starts.\n");
 	std::fprintf(stderr, "  -elf <file>: Overrides the boot ELF with the specified filename.\n");
 	std::fprintf(stderr, "  -gameargs <string>: Passes the specified quoted space-delimited string of launch arguments.\n");
 	std::fprintf(stderr, "  -gamecfg <file>: Overrides the game settings with the ones in the specified INI file.\n");
@@ -2207,6 +2225,21 @@ bool QtHost::ParseCommandLineOptions(const QStringList& args, std::shared_ptr<VM
 			else if (CHECK_ARG(QStringLiteral("-portable")))
 			{
 				EmuConfig.IsPortableMode = true;
+				continue;
+			}
+			else if (CHECK_ARG_PARAM(QStringLiteral("-capture")))
+			{
+				s_auto_capture_path = *(++it);
+				continue;
+			}
+			else if (CHECK_ARG_PARAM(QStringLiteral("-capture-seconds")))
+			{
+				s_auto_capture_seconds = (++it)->toInt();
+				continue;
+			}
+			else if (CHECK_ARG_PARAM(QStringLiteral("-capture-delay")))
+			{
+				s_auto_capture_delay = (++it)->toInt();
 				continue;
 			}
 			else if (CHECK_ARG_PARAM(QStringLiteral("-datapath")))

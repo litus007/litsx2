@@ -248,6 +248,8 @@
     <ClCompile Include="CDVD\CDVDdiscReader.cpp" />
     <ClCompile Include="CDVD\CDVDdiscThread.cpp" />
     <ClCompile Include="CDVD\ChdFileReader.cpp" />
+    <ClCompile Include="CDVD\ChdWriter.cpp" />
+    <ClCompile Include="CDVD\ChdWriterImage.cpp" />
     <ClCompile Include="CDVD\CsoFileReader.cpp" />
     <ClCompile Include="CDVD\FlatFileReader.cpp" />
     <ClCompile Include="CDVD\GzippedFileReader.cpp" />
@@ -426,6 +428,8 @@
     <ClCompile Include="PINE.cpp" />
     <ClCompile Include="FW.cpp" />
     <ClCompile Include="PerformanceMetrics.cpp" />
+    <ClCompile Include="Placement\HostView.cpp" />
+    <ClCompile Include="Placement\ThreadObserver.cpp" />
     <ClCompile Include="Recording\InputRecording.cpp" />
     <ClCompile Include="Recording\InputRecordingControls.cpp" />
     <ClCompile Include="Recording\InputRecordingFile.cpp" />
@@ -615,6 +619,7 @@
     </ClCompile>
     <ClCompile Include="vtlb.cpp" />
     <ClCompile Include="MTVU.cpp" />
+    <ClCompile Include="NetShare.cpp" />
     <ClCompile Include="VUmicro.cpp" />
     <ClCompile Include="VUmicroMem.cpp" />
     <ClCompile Include="x86\microVU.cpp">
@@ -732,6 +737,7 @@
     <ClCompile Include="Ipu\IPU_MultiISA.cpp" />
     <ClCompile Include="Ipu\yuv2rgb.cpp" />
     <ClCompile Include="GS.cpp" />
+    <ClCompile Include="GSPace.cpp" />
     <ClCompile Include="MTGS.cpp" />
     <ClCompile Include="VU1Trace.cpp" />
     <ClCompile Include="ee_divtrace.cpp" />
@@ -739,6 +745,14 @@
     <ClCompile Include="no-jit-improvements.cpp" />
     <ClCompile Include="vu_capture.cpp" />
     <ClCompile Include="PerGameOverrides.cpp" />
+    <ClCompile Include="Placement\Placement.cpp" />
+    <ClCompile Include="Placement\PlacementApplier.cpp" />
+    <ClCompile Include="Placement\PlacementRuntime.cpp" />
+    <ClCompile Include="Placement\PlacementStore.cpp" />
+    <ClCompile Include="Placement\PlacementController.cpp" />
+    <ClCompile Include="Placement\PlacementDemand.cpp" />
+    <ClCompile Include="Placement\PlacementScore.cpp" />
+    <ClCompile Include="Placement\WaitPolicy.cpp" />
     <ClCompile Include="DebugTools\DisR3000A.cpp" />
     <ClCompile Include="DebugTools\DisR5900asm.cpp" />
     <ClCompile Include="DebugTools\DisVU0Micro.cpp" />
@@ -812,6 +826,7 @@
     <ClInclude Include="CDVD\CDVDdiscReader.h" />
     <ClInclude Include="CDVD\CsoFileReader.h" />
     <ClInclude Include="CDVD\ChdFileReader.h" />
+    <ClInclude Include="CDVD\ChdWriter.h" />
     <ClInclude Include="CDVD\FlatFileReader.h" />
     <ClInclude Include="CDVD\GzippedFileReader.h" />
     <ClInclude Include="CDVD\IsoReader.h" />
@@ -934,6 +949,9 @@
     <ClInclude Include="GS\Renderers\Vulkan\VKSwapChain.h">
       <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="GS\Renderers\Vulkan\VKPanelPolicy.h">
+      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="Host\AudioStream.h" />
     <ClInclude Include="Host\AudioStreamTypes.h" />
     <ClInclude Include="ImGui\FullscreenUI.h" />
@@ -979,6 +997,8 @@
     <ClInclude Include="PINE.h" />
     <ClInclude Include="FW.h" />
     <ClInclude Include="PerformanceMetrics.h" />
+    <ClInclude Include="Placement\HostView.h" />
+    <ClInclude Include="Placement\ThreadObserver.h" />
     <ClInclude Include="Recording\InputRecording.h" />
     <ClInclude Include="Recording\InputRecordingControls.h" />
     <ClInclude Include="Recording\InputRecordingFile.h" />
@@ -991,6 +1011,7 @@
     <ClInclude Include="SIO\Memcard\MemoryCardProtocol.h" />
     <ClInclude Include="SIO\Multitap\MultitapProtocol.h" />
     <ClInclude Include="SIO\Pad\PadBase.h" />
+    <ClInclude Include="SIO\Pad\PadButtons.h" />
     <ClInclude Include="SIO\Pad\Pad.h" />
     <ClInclude Include="SIO\Pad\PadDualshock2.h" />
     <ClInclude Include="SIO\Pad\PadGuitar.h" />
@@ -1016,6 +1037,10 @@
     </ClInclude>
     <ClInclude Include="GS\GS.h" />
     <ClInclude Include="GS\GSExtra.h" />
+    <ClInclude Include="GS\GSFieldShow.h" />
+    <ClInclude Include="GS\PanelClock.h" />
+    <ClInclude Include="GS\PanelRequest.h" />
+    <ClInclude Include="GS\PanelWorkClock.h" />
     <ClInclude Include="GS\GSGL.h" />
     <ClInclude Include="GS\GSRegs.h" />
     <ClInclude Include="GS\GSAlignedClass.h" />
@@ -1026,6 +1051,7 @@
     <ClInclude Include="GS\GSClut.h" />
     <ClInclude Include="GS\Renderers\Common\GSShaderEnums.h" />
     <ClInclude Include="GS\Renderers\Common\GSDevice.h" />
+    <ClInclude Include="GS\Renderers\Common\LibretroHandoff.h" />
     <ClInclude Include="GS\Renderers\Common\GSHeadlessPresent.h" />
     <ClInclude Include="GS\Renderers\DX11\GSDevice11.h" />
     <ClInclude Include="GS\Renderers\OpenGL\GSDeviceOGL.h">
@@ -1219,6 +1245,7 @@
     <ClInclude Include="VMManager.h" />
     <ClInclude Include="vtlb.h" />
     <ClInclude Include="MTVU.h" />
+    <ClInclude Include="NetShare.h" />
     <ClInclude Include="VU.h" />
     <ClInclude Include="VUmicro.h" />
     <ClInclude Include="x86\iR5900Analysis.h" />
@@ -1300,6 +1327,7 @@
     <ClInclude Include="x86\BaseblockEx.h" />
     <ClInclude Include="ps2\BiosTools.h" />
     <ClInclude Include="MemoryTypes.h" />
+    <ClInclude Include="GSPace.h" />
     <ClInclude Include="MTGS.h" />
     <ClInclude Include="VU1Trace.h" />
     <ClInclude Include="ee_divtrace.h" />
@@ -1310,6 +1338,14 @@
     <ClInclude Include="EeFpuModel.h" />
     <ClInclude Include="VuEfuModel.h" />
     <ClInclude Include="PerGameOverrides.h" />
+    <ClInclude Include="Placement\Placement.h" />
+    <ClInclude Include="Placement\PlacementApplier.h" />
+    <ClInclude Include="Placement\PlacementRuntime.h" />
+    <ClInclude Include="Placement\PlacementStore.h" />
+    <ClInclude Include="Placement\PlacementController.h" />
+    <ClInclude Include="Placement\PlacementDemand.h" />
+    <ClInclude Include="Placement\PlacementScore.h" />
+    <ClInclude Include="Placement\WaitPolicy.h" />
     <ClInclude Include="x86\iCore.h" />
   </ItemGroup>
   <ItemGroup>

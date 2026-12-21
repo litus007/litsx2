@@ -81,6 +81,14 @@ target_sources(pcsx2-qt PRIVATE
 	Settings/AdvancedSettingsWidget.ui
 	Settings/ArcadeControlsSettingsWidget.cpp
 	Settings/ArcadeControlsSettingsWidget.h
+	Settings/ILinkSettingsWidget.cpp
+	Settings/ILinkSettingsWidget.h
+	Settings/LowSpecPreset.cpp
+	Settings/LowSpecPreset.h
+	Settings/LowSpecSettingsWidget.cpp
+	Settings/LowSpecSettingsWidget.h
+	Settings/NetShareSettingsWidget.cpp
+	Settings/NetShareSettingsWidget.h
 	Settings/AudioExpansionSettingsDialog.ui
 	Settings/AudioSettingsWidget.cpp
 	Settings/AudioSettingsWidget.h

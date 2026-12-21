@@ -476,6 +476,7 @@
     <ClCompile Include="MTVU.cpp">
       <Filter>System\Ps2\EmotionEngine\VU</Filter>
     </ClCompile>
+    <ClCompile Include="NetShare.cpp" />
     <ClCompile Include="VUmicro.cpp">
       <Filter>System\Ps2\EmotionEngine\VU</Filter>
     </ClCompile>
@@ -705,6 +706,9 @@
       <Filter>System\Ps2\IPU</Filter>
     </ClCompile>
     <ClCompile Include="GS.cpp">
+      <Filter>System\Ps2\GS\GIF</Filter>
+    </ClCompile>
+    <ClCompile Include="GSPace.cpp">
       <Filter>System\Ps2\GS\GIF</Filter>
     </ClCompile>
     <ClCompile Include="MTGS.cpp">
@@ -1103,6 +1107,12 @@
     <ClCompile Include="CDVD\ChdFileReader.cpp">
       <Filter>System\ISO</Filter>
     </ClCompile>
+    <ClCompile Include="CDVD\ChdWriter.cpp">
+      <Filter>System\ISO</Filter>
+    </ClCompile>
+    <ClCompile Include="CDVD\ChdWriterImage.cpp">
+      <Filter>System\ISO</Filter>
+    </ClCompile>
     <ClCompile Include="GS\Renderers\DX11\GSDevice11.cpp">
       <Filter>System\Ps2\GS\Renderers\Direct3D11</Filter>
     </ClCompile>
@@ -1457,6 +1467,12 @@
     <ClCompile Include="PerformanceMetrics.cpp">
       <Filter>Tools</Filter>
     </ClCompile>
+    <ClCompile Include="Placement\HostView.cpp">
+      <Filter>Tools</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\ThreadObserver.cpp">
+      <Filter>Tools</Filter>
+    </ClCompile>
     <ClCompile Include="Input\InputSource.cpp">
       <Filter>Misc\Input</Filter>
     </ClCompile>
@@ -1775,6 +1791,7 @@
     <ClInclude Include="MTVU.h">
       <Filter>System\Ps2\EmotionEngine\VU</Filter>
     </ClInclude>
+    <ClInclude Include="NetShare.h" />
     <ClInclude Include="VU.h">
       <Filter>System\Ps2\EmotionEngine\VU</Filter>
     </ClInclude>
@@ -1994,6 +2011,9 @@
     <ClInclude Include="CDVD\ChdFileReader.h">
       <Filter>System\ISO</Filter>
     </ClInclude>
+    <ClInclude Include="CDVD\ChdWriter.h">
+      <Filter>System\ISO</Filter>
+    </ClInclude>
     <ClInclude Include="CDVD\CsoFileReader.h">
       <Filter>System\ISO</Filter>
     </ClInclude>
@@ -2210,6 +2230,18 @@
     <ClInclude Include="GS\GSExtra.h">
       <Filter>System\Ps2\GS</Filter>
     </ClInclude>
+    <ClInclude Include="GS\GSFieldShow.h">
+      <Filter>System\Ps2\GS</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\PanelClock.h">
+      <Filter>System\Ps2\GS</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\PanelRequest.h">
+      <Filter>System\Ps2\GS</Filter>
+    </ClInclude>
+    <ClInclude Include="GS\PanelWorkClock.h">
+      <Filter>System\Ps2\GS</Filter>
+    </ClInclude>
     <ClInclude Include="GS\GSGL.h">
       <Filter>System\Ps2\GS</Filter>
     </ClInclude>
@@ -2405,6 +2437,9 @@
     <ClInclude Include="GS\Renderers\Common\GSDevice.h">
       <Filter>System\Ps2\GS\Renderers\Common</Filter>
     </ClInclude>
+    <ClInclude Include="GS\Renderers\Common\LibretroHandoff.h">
+      <Filter>System\Ps2\GS\Renderers\Common</Filter>
+    </ClInclude>
     <ClInclude Include="GS\Renderers\Common\GSHeadlessPresent.h">
       <Filter>System\Ps2\GS\Renderers\Common</Filter>
     </ClInclude>
@@ -2436,6 +2471,12 @@
       <Filter>System\Ps2\GS\Renderers\Direct3D11</Filter>
     </ClInclude>
     <ClInclude Include="PerformanceMetrics.h">
+      <Filter>System\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\HostView.h">
+      <Filter>System\Include</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\ThreadObserver.h">
       <Filter>System\Include</Filter>
     </ClInclude>
     <ClInclude Include="GS\Renderers\Vulkan\GSRunEmitterVK.h">
@@ -2658,6 +2699,9 @@
     <ClInclude Include="GS\Renderers\Vulkan\VKSwapChain.h">
       <Filter>System\Ps2\GS\Renderers\Vulkan</Filter>
     </ClInclude>
+    <ClInclude Include="GS\Renderers\Vulkan\VKPanelPolicy.h">
+      <Filter>System\Ps2\GS\Renderers\Vulkan</Filter>
+    </ClInclude>
     <ClInclude Include="ps2\pgif.h">
       <Filter>System\Ps2\Iop</Filter>
     </ClInclude>
@@ -2859,6 +2903,9 @@
     <ClInclude Include="SIO\Pad\PadBase.h">
       <Filter>System\Ps2\Iop\SIO\PAD</Filter>
     </ClInclude>
+    <ClInclude Include="SIO\Pad\PadButtons.h">
+      <Filter>System\Ps2\Iop\SIO\PAD</Filter>
+    </ClInclude>
     <ClInclude Include="SIO\Pad\PadDualshock2.h">
       <Filter>System\Ps2\Iop\SIO\PAD</Filter>
     </ClInclude>
@@ -3006,6 +3053,30 @@
       <Filter>Misc</Filter>
     </ClCompile>
     <ClCompile Include="PerGameOverrides.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\Placement.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementApplier.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementRuntime.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementStore.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementController.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementDemand.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\PlacementScore.cpp">
+      <Filter>Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="Placement\WaitPolicy.cpp">
       <Filter>Misc</Filter>
     </ClCompile>
     <ClInclude Include="GS\GSBackQueue.h">
@@ -3173,6 +3244,9 @@
     <ClInclude Include="GS\Renderers\Null\GSNullDeviceProfile.h">
       <Filter>System\Ps2\GS\Renderers\Null</Filter>
     </ClInclude>
+    <ClInclude Include="GSPace.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
     <ClInclude Include="MTGS.h">
       <Filter>Misc</Filter>
     </ClInclude>
@@ -3201,6 +3275,30 @@
       <Filter>Misc</Filter>
     </ClInclude>
     <ClInclude Include="PerGameOverrides.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\Placement.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementApplier.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementRuntime.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementStore.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementController.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementDemand.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\PlacementScore.h">
+      <Filter>Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="Placement\WaitPolicy.h">
       <Filter>Misc</Filter>
     </ClInclude>
   </ItemGroup>

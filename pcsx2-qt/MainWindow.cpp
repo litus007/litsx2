@@ -22,6 +22,7 @@
 #include "Settings/AchievementLoginDialog.h"
 #include "Settings/ControllerSettingsWindow.h"
 #include "Settings/GameListSettingsWidget.h"
+#include "Settings/LowSpecPreset.h"
 #include "Settings/InterfaceSettingsWidget.h"
 #include "Settings/MemoryCardCreateDialog.h"
 #include "Tools/InputRecording/InputRecordingViewer.h"
@@ -38,6 +39,7 @@
 #include "pcsx2/CDVD/CDVDdiscReader.h"
 #include "pcsx2/GS.h"
 #include "pcsx2/GS/GS.h"
+#include "pcsx2/GS/GSCapture.h"
 #include "pcsx2/GSDumpReplayer.h"
 #include "pcsx2/GameList.h"
 #include "pcsx2/Host.h"
@@ -188,6 +190,27 @@ void MainWindow::initialize()
 
 	if (Host::GetBoolSettingValue("EmuCore", "EnableMouseLock", false))
 		setupMouseMoveHandler();
+
+	// A machine with little RAM or few cores will not hold full speed with the usual settings. Offer
+	// the low-resource profile once, on the first start; Settings > Performance changes it later.
+	if (!Host::GetBaseBoolSettingValue("UI", "LowSpecAsked", false))
+	{
+		const LowSpecPreset::Machine machine = LowSpecPreset::Detect();
+		if (machine.low_end)
+		{
+			Host::SetBaseBoolSettingValue("UI", "LowSpecAsked", true);
+			const QString question = tr(
+				"This computer has %1 GB of RAM and %2 CPU threads. Litsx2 can run on it, but many games will "
+				"not hold full speed.\n\nTurn on low-resource mode? It lowers the emulated CPU clock, keeps the "
+				"extra threads off, draws at the console's own resolution and turns on automatic performance "
+				"tuning. You can change it later in Settings > Performance.")
+									   .arg(machine.memory_mb / 1024.0, 0, 'f', 1)
+									   .arg(machine.threads);
+			if (QMessageBox::question(this, tr("Litsx2"), question) == QMessageBox::Yes)
+				LowSpecPreset::ApplyToBase(true);
+			Host::CommitBaseSettingChanges();
+		}
+	}
 }
 
 // TODO: Figure out how to set this in the .ui file
@@ -561,11 +584,14 @@ void MainWindow::connectSignals()
 	connect(m_ui.actionViewGameGrid, &QAction::triggered, this, &MainWindow::onViewGameGridActionTriggered);
 	connect(m_ui.actionViewSystemDisplay, &QAction::triggered, this, &MainWindow::onViewSystemDisplayTriggered);
 	connect(m_ui.actionViewGameProperties, &QAction::triggered, this, &MainWindow::onViewGamePropertiesActionTriggered);
-	connect(m_ui.actionGitHubRepository, &QAction::triggered, this, &MainWindow::onGitHubRepositoryActionTriggered);
-	connect(m_ui.actionWebsite, &QAction::triggered, this, &MainWindow::onWebsiteActionTriggered);
+	// Litsx2: hidden, not removed from the .ui: these opened the upstream project's repository and
+	// site, and this build is not theirs.
+	m_ui.actionGitHubRepository->setVisible(false);
+	m_ui.actionWebsite->setVisible(false);
 	connect(m_ui.actionAbout, &QAction::triggered, this, &MainWindow::onAboutActionTriggered);
 	connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
 	connect(m_ui.actionCoverDownloader, &QAction::triggered, this, &MainWindow::onToolsCoverDownloaderTriggered);
+	connect(m_ui.actionVideoCapture, &QAction::triggered, this, &MainWindow::onVideoCaptureActionTriggered);
 	connect(m_ui.actionControllerTester, &QAction::triggered, this, &MainWindow::onToolsControllerTesterTriggered);
 	connect(m_ui.actionArcadeSetup, &QAction::triggered, this, &MainWindow::onToolsArcadeSetupTriggered);
 	connect(m_ui.actionGridViewShowTitles, &QAction::triggered, m_game_list_widget, &GameListWidget::setShowCoverTitles);
@@ -851,6 +877,31 @@ void MainWindow::onScreenshotActionTriggered()
 	g_emu_thread->queueSnapshot(0);
 }
 
+void MainWindow::onVideoCaptureActionTriggered()
+{
+	if (!s_vm_valid)
+		return;
+
+	// Running capture: this action stops it.
+	if (GSCapture::IsCapturing())
+	{
+		MTGS::RunOnGSThread(&GSEndCapture);
+		return;
+	}
+
+	const QString container = QString::fromStdString(GSConfig.CaptureContainer).toLower();
+	const QString filter(tr("%1 Files (*.%2)").arg(container.toUpper()).arg(container));
+	QString path(QStringLiteral("%1.%2")
+					 .arg(QString::fromStdString(GSGetBaseVideoFilename()))
+					 .arg(container));
+	path = QDir::toNativeSeparators(QFileDialog::getSaveFileName(this, tr("Video Capture"), path, filter));
+	if (path.isEmpty())
+		return;
+
+	const std::string spath(path.toStdString());
+	MTGS::RunOnGSThread([spath]() { GSBeginCapture(spath); });
+}
+
 void MainWindow::onSaveGSDumpActionTriggered()
 {
 	g_emu_thread->queueSnapshot(1);
@@ -1089,6 +1140,7 @@ void MainWindow::updateEmulationActions(bool starting, bool running, bool stoppi
 	m_ui.actionReset->setEnabled(running);
 	m_ui.actionPause->setEnabled(running);
 	m_ui.actionScreenshot->setEnabled(running);
+	m_ui.actionVideoCapture->setEnabled(running);
 	m_ui.menuChangeDisc->setEnabled(running);
 	m_ui.menuLoadState->setEnabled(running && !Achievements::IsHardcoreModeActive());
 	m_ui.menuSaveState->setEnabled(running);
@@ -2085,16 +2137,6 @@ void MainWindow::onViewGamePropertiesActionTriggered()
 	doGameSettings(nullptr);
 }
 
-void MainWindow::onGitHubRepositoryActionTriggered()
-{
-	QtUtils::OpenURL(this, AboutDialog::getGitHubRepositoryUrl());
-}
-
-void MainWindow::onWebsiteActionTriggered()
-{
-	QtUtils::OpenURL(this, AboutDialog::getWebsiteUrl());
-}
-
 void MainWindow::onAboutActionTriggered()
 {
 	AboutDialog about(this);
@@ -2103,32 +2145,11 @@ void MainWindow::onAboutActionTriggered()
 
 void MainWindow::checkForUpdates(bool display_message, bool force_check)
 {
+	// Litsx2 has no update channel of its own, so there is nothing to check and nothing to say:
+	// a new build is installed over the old one and the data folder (language pack included)
+	// stays where it is.
 	if (!AutoUpdaterDialog::isSupported())
-	{
-		if (display_message)
-		{
-			QMessageBox mbox(this);
-			mbox.setWindowTitle(tr("Updater Error"));
-			mbox.setWindowIcon(QtHost::GetAppIcon());
-			mbox.setTextFormat(Qt::RichText);
-
-			QString message;
-#ifdef _WIN32
-			message = tr("<p>Sorry, you are trying to update an Litsx2 version which is not an official GitHub release. To "
-						 "prevent incompatibilities, the auto-updater is only enabled on official builds.</p>"
-						 "<p>To obtain an official build, please download from the link below:</p>"
-						 "<p><a href=\"https://armsx2.net/\">https://armsx2.net/</a></p>");
-#else
-			message = tr("Automatic updating is not supported on the current platform.");
-#endif
-
-			mbox.setText(message);
-			mbox.setIcon(QMessageBox::Critical);
-			mbox.exec();
-		}
-
 		return;
-	}
 
 	if (m_auto_updater_dialog)
 		return;
@@ -2440,6 +2461,38 @@ void MainWindow::onVMStarting()
 void MainWindow::onVMStarted()
 {
 	s_vm_valid = true;
+
+	// Command-line recording (used for automated tests): start now, stop and quit after N seconds.
+	if (!s_auto_capture_path.isEmpty())
+	{
+		const std::string capture_path = s_auto_capture_path.toStdString();
+		s_auto_capture_path.clear();
+
+		// The game sets its video mode after booting, and the recording takes its frame rate from
+		// that mode, so a delayed start avoids a file that drifts against the audio.
+		const int delay = s_auto_capture_delay;
+		if (delay > 0)
+		{
+			QTimer::singleShot(delay * 1000, this, [capture_path]() {
+				MTGS::RunOnGSThread([capture_path]() { GSBeginCapture(capture_path); });
+			});
+		}
+		else
+		{
+			MTGS::RunOnGSThread([capture_path]() { GSBeginCapture(capture_path); });
+		}
+
+		const int seconds = s_auto_capture_seconds;
+		if (seconds > 0)
+		{
+			QTimer::singleShot((delay + seconds) * 1000, this, []() {
+				MTGS::RunOnGSThread(&GSEndCapture);
+				// Give the encoder thread time to write the trailer and close the file before the
+				// VM (and with it the renderer) is destroyed.
+				QTimer::singleShot(3000, qApp, []() { g_emu_thread->shutdownVM(false); });
+			});
+		}
+	}
 	m_was_disc_change_request = false;
 	updateEmulationActions(true, true, false);
 	updateGameDependentActions();

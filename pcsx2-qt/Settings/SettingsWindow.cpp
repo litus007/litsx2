@@ -21,6 +21,9 @@
 #include "Settings/OSDSettingsWidget.h"
 #include "Settings/TexturePacksSettingsWidget.h"
 #include "Settings/HotkeySettingsWidget.h"
+#include "Settings/ILinkSettingsWidget.h"
+#include "Settings/LowSpecSettingsWidget.h"
+#include "Settings/NetShareSettingsWidget.h"
 #include "Settings/InterfaceSettingsWidget.h"
 #include "Settings/MemoryCardSettingsWidget.h"
 #include "Settings/DebugSettingsWidget.h"
@@ -38,6 +41,8 @@
 #include "common/Path.h"
 #include "common/StringUtil.h"
 
+#include <QtGui/QGuiApplication>
+#include <QtGui/QScreen>
 #include <QtGui/QWheelEvent>
 #include <QtWidgets/QMessageBox>
 #include <QtWidgets/QScrollBar>
@@ -50,6 +55,7 @@ SettingsWindow::SettingsWindow()
 	, m_disc_crc(0)
 {
 	setupUi(nullptr);
+	fitToScreen();
 }
 
 SettingsWindow::SettingsWindow(std::unique_ptr<INISettingsInterface> sif, const GameList::Entry* game,
@@ -62,8 +68,26 @@ SettingsWindow::SettingsWindow(std::unique_ptr<INISettingsInterface> sif, const 
 	, m_disc_crc(disc_crc)
 {
 	setupUi(game);
+	fitToScreen();
 
 	s_open_game_properties_dialogs.push_back(this);
+}
+
+void SettingsWindow::fitToScreen()
+{
+	// The default layout is 900x800, taller than the screen of a 1366x768 laptop once the taskbar
+	// is out of the way, and the buttons at the bottom would never be reachable. Keep the window
+	// inside the screen it opens on; it stays resizable and remembers its size afterwards.
+	const QScreen* screen = QGuiApplication::primaryScreen();
+	if (!screen)
+		return;
+	const QRect available = screen->availableGeometry();
+	if (available.width() <= 0 || available.height() <= 0)
+		return;
+	const int width = std::min(this->width(), available.width() - 40);
+	const int height = std::min(this->height(), available.height() - 60);
+	resize(width, height);
+	move(available.center() - QPoint(width / 2, height / 2));
 }
 
 SettingsInterface* SettingsWindow::getSettingsInterface() const
@@ -192,6 +216,15 @@ void SettingsWindow::setupUi(const GameList::Entry* game)
 
 	if (!isPerGameSettings())
 	{
+		addWidget(new LowSpecSettingsWidget(this, m_ui.settingsContainer), tr("Performance"),
+			QStringLiteral("speedometer-line"),
+			tr("Cheap settings for old computers with little memory, such as a 2 GB laptop with an Intel Atom."));
+		addWidget(new NetShareSettingsWidget(this, m_ui.settingsContainer), tr("Shared Games"),
+			QStringLiteral("folder-shared-line"),
+			tr("Share this computer's game folders with the other Litsx2 instances on the local network."));
+		addWidget(new ILinkSettingsWidget(this, m_ui.settingsContainer), tr("i.Link"), QStringLiteral("global-line"),
+			tr("<strong>i.Link Settings</strong><hr>Link two copies of Litsx2 over UDP with an emulated i.Link port, "
+			   "for the link mode of Time Crisis 2 and 3.<br><br>Changes apply when a game or the BIOS starts."));
 		addWidget(m_folder_settings = new FolderSettingsWidget(this, m_ui.settingsContainer), tr("Folders"),
 			QStringLiteral("folder-settings-line"),
 			tr("<strong>Folder Settings</strong><hr>These options control where Litsx2 will save runtime data files."));
@@ -732,8 +765,8 @@ void SettingsWindow::openGamePropertiesDialog(const GameList::Entry* game, const
 	}
 
 	std::unique_ptr<INISettingsInterface> sif = std::make_unique<INISettingsInterface>(filename);
-	if (FileSystem::FileExists(sif->GetFileName().c_str()))
-		sif->Load();
+	if (FileSystem::FileExists(sif->GetFileName().c_str()) && sif->Load() && VMManager::Internal::MigrateGameSettings(*sif))
+		QtHost::SaveGameSettings(sif.get(), false);
 
 	SettingsWindow* dialog = new SettingsWindow(std::move(sif), game, std::move(serial), disc_crc, QtUtils::StringViewToQString(Path::GetFileName(filename)));
 	dialog->setWindowTitle(QtUtils::StringViewToQString(title));
